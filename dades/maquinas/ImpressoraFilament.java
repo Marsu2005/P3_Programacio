@@ -1,4 +1,7 @@
 package maquinas;
+
+import excepciones.TrabajoNoValidoException;
+
 public class ImpressoraFilament extends Maquina {
     private static final int DURADA_MAXIMA = 24; // hores
     private static final double PREU_HORA = 1.5; // €/hora
@@ -71,13 +74,19 @@ public class ImpressoraFilament extends Maquina {
         return super.toFitxer() + ";" + amplada + ";" + profunditat + ";" + altura + ";" + diametreFilament;
     }
 
-    /*public void validarTreball(double hores, double quantitatMaterial) throws TreballNoValidException {
+    /**
+     * Mètode per validar si un treball és vàlid per a la impressora
+     * @param hores hores d'ús de la impressora
+     * @param quantitatMaterial quantitat de material utilitzat
+     * @throws TrabajoNoValidoException si el treball no és vàlid
+     */
+    public void validarTreball(double hores, double quantitatMaterial) throws TrabajoNoValidoException {
         if (hores <= 0 || hores > DURADA_MAXIMA) {
-            throw new TreballNoValidException("El nombre d'hores ha d'estar entre 0 i " + DURADA_MAXIMA + " hores.");
+            throw new TrabajoNoValidoException("El nombre d'hores ha d'estar entre 0 i " + DURADA_MAXIMA + " hores.");
         }
         if (quantitatMaterial <= 0) {
-            throw new TreballNoValidException("La quantitat de material ha de ser positiva.");
+            throw new TrabajoNoValidoException("La quantitat de material ha de ser positiva.");
         }
-    } */
+    } 
 
 }

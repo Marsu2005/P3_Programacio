@@ -1,4 +1,7 @@
 package maquinas;
+
+import excepciones.TrabajoNoValidoException;
+
 public abstract class Maquina {
     private String id;
     private String model;
@@ -22,7 +25,7 @@ public abstract class Maquina {
      */
     public String getId() { return id; }
     public String getModel() { return model; }
-    public String getLab() { return lab; }
+    public String getLaboratori() { return lab; }
 
 
     /**
@@ -53,7 +56,6 @@ public abstract class Maquina {
                 '}';
     }
 
-
     /**
      * Mètode per obtenir una línia de text amb la informació de la màquina per guardar en un fitxer
      * @return informació de la màquina en format String per fitxer
@@ -61,8 +63,12 @@ public abstract class Maquina {
     public String toFitxer() {
         return id + "," + model + "," + lab;
     }
-    // He pensado que estaría bien una función que te devuelva una línia para ponerla directamente en el fichero
 
-    // He pensado que podría ser útil tener un método para validar el trabajo antes de calcular el costo. Por ahora, lo dejo comentado.
-    // public abstract void validarTreball(double hores, double quantitatMaterial) throws TreballNoValidException;
+    /**
+     * Mètode abstracte per validar si un treball és vàlid per a la màquina
+     * @param hores hores d'ús de la màquina
+     * @param quantitatMaterial quantitat de material utilitzat
+     * @throws TrabajoNoValidoException si el treball no és vàlid
+     */
+    public abstract void validarTreball(double hores, double quantitatMaterial) throws TrabajoNoValidoException;
 }
