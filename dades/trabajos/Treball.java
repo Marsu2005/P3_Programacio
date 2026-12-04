@@ -275,8 +275,8 @@ public class Treball implements Serializable{
      */
     public double calcularImporte(Maquina m, Usuari u) {
         if(m == null || u == null) throw new IllegalArgumentException("maquina o usuario null");
-        if(!esDeUsuario(u.getId())) throw new IllegalArgumentException("el usuario introducido no coincide con el usuario del trabajo");
-        return u.calcularImport(calcularCoste(m));
+        if(!esDeUsuario(u.getAlies())) throw new IllegalArgumentException("el usuario introducido no coincide con el usuario del trabajo");
+        return u.calcularImportFinal(calcularCoste(m));
     }
 
     @Override 

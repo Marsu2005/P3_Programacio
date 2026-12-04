@@ -155,23 +155,10 @@ public class LlistaMaquines {
     public LlistaMaquines filtrarLaser() {
         LlistaMaquines resultat = new LlistaMaquines(numMaquines);
         for (int i = 0; i < numMaquines; i++) {
-            if (llista[i] instanceof ImpressoraLaser) {
+            if (llista[i] instanceof TalladoraLaser) {
                 resultat.llista[resultat.numMaquines++] = llista[i];
             }
         }
         return resultat;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
