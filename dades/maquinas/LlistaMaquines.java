@@ -42,6 +42,13 @@ public class LlistaMaquines {
     }
 
     /**
+     * Mètodes per comprovar si la llista està buida o plena
+     * @return true si està buida, false si no; true si està plena, false si no
+     */
+    public boolean esBuida() { return numMaquines == 0; }
+    public boolean esPlena() { return numMaquines == llista.length; }
+
+    /**
      * Cerca la posició d'una màquina a la llista pel seu id
      * @param id codi únic de la màquina
      * @return posició de la màquina a la llista o -1 si no es troba
@@ -56,12 +63,25 @@ public class LlistaMaquines {
     }
 
     /**
+     * Cerca la posició on s'hauria d'inserir una màquina a la llista mantenint l'ordre per codi
+     * @param id codi únic de la màquina
+     * @return posició on s'hauria d'inserir la màquina
+     */
+    public int posicioInsercio(String id) {
+        int i = 0;
+        while (i < numMaquines && llista[i].getId().compareTo(id) < 0) {
+            i++;
+        }
+        return i;
+    }
+
+    /**
      * Cerca una màquina a la llista pel seu codi
      * @param codi codi únic de la màquina
      * @return màquina trobada o null si no es troba
      */
     public Maquina cercarMaquina(String codi) {
-        int pos = cercarPosicio(codi);
+        int pos = posicioInsercio(codi);
         return (pos >= 0) ? llista[pos] : null;
     }
 
@@ -73,19 +93,18 @@ public class LlistaMaquines {
      */
     public void afegirMaquina(Maquina maquina)
             throws ListaLlenaException, CodigoRepetidoException {
-        if (numMaquines == llista.length) {
+        if (esPlena()) {
             throw new ListaLlenaException("La llista de màquines està plena");
         }
-        int pos = cercarPosicio(maquina.getId());
-        if (pos >= 0) {
+        int pos = posicioInsercio(maquina.getId());
+        if (pos < numMaquines && llista[pos].getId().equals(maquina.getId())) {
             throw new CodigoRepetidoException("Ja existeix la màquina " + maquina.getId());
         }
-        int posInsercio = -pos - 1;
-        for (int i = numMaquines; i > posInsercio; i--) {
-            llista[i] = llista[i - 1];
-        }
-        llista[posInsercio] = maquina;
-        numMaquines++;
+        for (int i = numMaquines; i > pos; i--) {
+                llista[i] = llista[i - 1];
+            }
+            llista[pos] = maquina;
+            numMaquines++;
     }
 
     /**
@@ -94,8 +113,8 @@ public class LlistaMaquines {
      * @throws MaquinaNoEncontradaException si no existeix cap màquina amb aquest codi
      */
     public void eliminarMaquina(String codi) throws MaquinaNoEncontradaException {
-        int pos = cercarPosicio(codi);
-        if (pos < 0) {
+        int pos = posicioInsercio(codi);
+        if (pos >= numMaquines || !llista[pos].getId().equals(codi)) {
             throw new MaquinaNoEncontradaException("No existeix la màquina " + codi);
         }
         for (int i = pos; i < numMaquines - 1; i++) {
@@ -160,5 +179,65 @@ public class LlistaMaquines {
             }
         }
         return resultat;
+    }
+
+    /**
+     * Carrega la llista de màquines des d'un fitxer de text
+     * @param nomFitxer nom del fitxer a carregar
+     * @throws IOException si hi ha un error d'entrada/sortida
+     */
+    public void carregarFitxer(String nomFitxer) throws IOException {
+        if (nomFitxer == null) throw new IllegalArgumentException("Nom del fitxer null");
+        BufferedReader br = new BufferedReader(new FileReader(nomFitxer));
+        String linea;
+        int numLinia = 0;
+        while ((linea = br.readLine()) != null) {
+            numLinia++;
+            String[] parts = linea.split(";");
+            if (parts.length < 3) {
+                throw new IOException("Línia invàlida: " + linea);
+            }
+            try {
+                Maquina maquina;
+                switch (parts[0]) {
+                    case "ImpressoraFilament":
+                        maquina = new ImpressoraFilament(parts[1], parts[2], parts[3],
+                            Double.parseDouble(parts[4]), Double.parseDouble(parts[5]),
+                            Double.parseDouble(parts[6]), Double.parseDouble(parts[7]));
+                            break;
+                    case "ImpressoraResina":
+                        maquina = new ImpressoraResina(parts[1], parts[2], parts[3],
+                            Double.parseDouble(parts[4]), Integer.parseInt(parts[5]));
+                        break;
+                    case "TalladoraLaser":
+                        maquina = new TalladoraLaser(parts[1], parts[2], parts[3],
+                            Double.parseDouble(parts[4]), Double.parseDouble(parts[5]),
+                            Double.parseDouble(parts[6]));
+                        break;
+                    default:
+                        throw new IllegalArgumentException("Tipus de màquina desconegut: " + parts[0]);     
+                }
+                afegirMaquina(maquina);
+            } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException 
+                    | ListaLlenaException | CodigoRepetidoException e) {
+                        System.err.println("Línia " + numLinia + " ignorada: " + e.getMessage());
+                    }
+        }
+        br.close();
+    }
+
+    /**
+     * Guarda la llista de màquines en un fitxer de text
+     * @param nomFitxer nom del fitxer on guardar la llista
+     * @throws IOException si hi ha un error d'entrada/sortida
+     */
+    public void guardarFitxer(String nomFitxer) throws IOException {
+        if (nomFitxer == null) throw new IllegalArgumentException("Nom del fitxer null");
+        BufferedWriter bw = new BufferedWriter(new FileWriter(nomFitxer));
+        for (int i = 0; i < numMaquines; i++) {
+            bw.write(llista[i].toFitxer());
+            bw.newLine();
+        }
+        bw.close();
     }
 }

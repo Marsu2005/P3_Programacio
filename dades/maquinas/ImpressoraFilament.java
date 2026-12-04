@@ -71,7 +71,8 @@ public class ImpressoraFilament extends Maquina {
      */
     @Override
     public String toFitxer() {
-        return super.toFitxer() + ";" + amplada + ";" + profunditat + ";" + altura + ";" + diametreFilament;
+        return "ImpressoraFilament;" + getId() + ";" + getModel() + ";" + getLaboratori() + ";"
+                + amplada + ";" + profunditat + ";" + altura + ";" + diametreFilament;
     }
 
     /**
@@ -89,4 +90,19 @@ public class ImpressoraFilament extends Maquina {
         }
     } 
 
+    /**
+     * Mètode toString per mostrar la informació de la impressora
+     * @return informació de la impressora en format String
+     */
+    public String toString() {
+        return "ImpressoraFilament{" +
+                "id='" + getId() + '\'' +
+                ", model='" + getModel() + '\'' +
+                ", lab='" + getLaboratori() + '\'' +
+                ", amplada=" + amplada +
+                ", profunditat=" + profunditat +
+                ", altura=" + altura +
+                ", diametreFilament=" + diametreFilament +
+                '}';
+    }
 }

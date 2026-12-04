@@ -48,21 +48,14 @@ public abstract class Maquina {
      * Mètode toString per mostrar la informació de la màquina
      * @return informació de la màquina en format String
      */
-    public String toString() {
-        return "Maquina{" +
-                "id='" + id + '\'' +
-                ", model='" + model + '\'' +
-                ", lab='" + lab + '\'' +
-                '}';
-    }
+    public abstract String toString();
 
     /**
-     * Mètode per obtenir una línia de text amb la informació de la màquina per guardar en un fitxer
-     * @return informació de la màquina en format String per fitxer
+     * Retorna la línia que representa la màquina al fitxer de text,
+     * amb els atributs separats per ';'.
+     * @return línia per guardar al fitxer
      */
-    public String toFitxer() {
-        return id + "," + model + "," + lab;
-    }
+    public abstract String toFitxer();
 
     /**
      * Mètode abstracte per validar si un treball és vàlid per a la màquina
