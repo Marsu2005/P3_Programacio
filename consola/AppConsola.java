@@ -451,4 +451,32 @@ public class AppConsola {
         }
 
     }
+
+    /**
+     * Finaliza el trabajo que está en curso de una máquina.
+     * @param llistaMaquines lista de máquinas
+     * @param llistaTreballs lista de trabajos
+     * @param ara fecha y hora actual
+     */
+    public static void opcion11(LlistaMaquines llistaMaquines, LlistaTreballs llistaTreballs, LocalDateTime ara) {
+        System.out.println("Indicar identificador de la maquina");
+        String identificador = teclado.nextLine();
+        Maquina maquina = llistaMaquines.cercarMaquina(identificador);
+        if(maquina == null) {
+            System.out.println("El codigo introducido no se corresponde con el de ninguna maquina registrada");
+            return;
+        }
+
+        try {
+            Treball trabajoFinalizado = llistaTreballs.finalizarEnCurso(maquina.getId(), ara);
+            System.out.println("Trabajo finalizado: " +trabajoFinalizado);
+        } catch(EstadoTrabajoIncorrectoException e) {
+            System.out.println(e.getMessage());
+        } catch (MaquinaVaciaException e) {
+            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
 }
