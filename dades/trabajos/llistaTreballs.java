@@ -384,6 +384,21 @@ public class LlistaTreballs {
     }
 
     /**
+     * Devuelve una instancia de la clase LlistaTreballs con todos los trabajos en espera del taller.
+     * @return lista de trabajos en espera
+     * @throws ListaTrabajosLlenaException si la lista de trabajos pendientes se llena
+     */
+    public LlistaTreballs getEnEspera() throws ListaTrabajosLlenaException {
+        LlistaTreballs sublista = new LlistaTreballs(lista.length);
+        for(int i = 0; i < numElem; i++) {
+            if(lista[i].estaEnEspera()) {
+                sublista.afegir(lista[i].copia());
+            }
+        }
+        return sublista;
+    }
+
+    /**
      * Devuelve una instancia de LlistaTreballs con todos los trabajos acabados en un determinado intervalo de tiempo en el taller
      * @param ini fecha inicial
      * @param fin fecha final
@@ -452,5 +467,17 @@ public class LlistaTreballs {
             afegir((Treball) fitxer.readObject());
         }
         fitxer.close();
+    }
+
+    /**
+     * Devuelve un String con toda la información de la lista de trabajos
+     * @return String con toda la info
+     */
+    public String toString() {
+        String txt = "";
+        for(int i = 0; i < numElem; i++) {
+            txt += lista[i] + "\n";
+        }
+        return txt;
     }
 }

@@ -41,8 +41,9 @@ public class AppConsola {
                 break;
             case 7:
 
-            case 8:
-                
+            case 8: // añadir un trabajo a la lista
+                opcion8(llistaTreballs, llistaMaquines, llistaUsuaris, ara);
+                break;
             case 9:
 
             case 10:
@@ -220,6 +221,16 @@ public class AppConsola {
         
     }
 
+    /**
+     * Añade un trabajo a la lista de trabajos, haciendo todas las comprobaciones pertinentes:
+     *  - Si el alias no está registrado, pide todos los datos y lo registra
+     *  - Comprueba que los datos de la máquina sean correctos
+     *  - Añade el trabajo y el usuario (si es nuevo) a su lista.
+     * @param llistaTreballs lista de trabajos
+     * @param llistaMaquines lista de máquinas
+     * @param llistaUsuaris lista de usuarios
+     * @param ara tiempo actual
+     */
     public static void opcion8(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris, LocalDateTime ara) {     // afegir treball
 
         Usuari usuario = null;
@@ -375,4 +386,35 @@ public class AppConsola {
 
         System.out.println(String.format("Importe: %.2f euros", trabajo.calcularImporte(maquina, usuario)));
     }
+
+    public static void opcion9(LlistaTreballs llistaTreballs) {
+        System.out.println("Lista de trabajos pendientes: ");
+        LlistaTreballs listaPendientes = null;
+        try {
+            listaPendientes = llistaTreballs.getEnEspera();
+            System.out.println(listaPendientes);
+        } catch (ListaTrabajosLlenaException e) {
+            System.out.println(e.getMessage());
+        }
+        System.out.println("Introduce el codigo del trabajo a cancelar:");
+        boolean correcto = false;
+        int codigo = 0;
+        while(!correcto) {
+            try {
+                codigo = Integer.parseInt(teclado.nextLine());
+                correcto = true;
+            } catch (NumberFormatException e) {
+                System.out.println("Introduce un codigo valido");
+            }
+        }
+        try {
+            llistaTreballs.cancelar(codigo);
+            System.out.println("Trabajo cancelado correctamente");
+        } catch (EstadoTrabajoIncorrectoException e) {
+            System.out.println("El trabajo que has intentado cancelar está en curso o acabado");
+        } catch (TrabajoInexistenteException e) {
+            System.out.println("El codigo indicado no se corresponde con ningun trabajo de la lista");
+        }
+    }
 }
+
