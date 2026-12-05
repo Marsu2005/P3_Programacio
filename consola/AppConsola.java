@@ -387,6 +387,10 @@ public class AppConsola {
         System.out.println(String.format("Importe: %.2f euros", trabajo.calcularImporte(maquina, usuario)));
     }
 
+    /**
+     * Cancela un trabajo que está en espera, es decir, no está en curso ni está acabado.
+     * @param llistaTreballs lista de trabajos
+     */
     public static void opcion9(LlistaTreballs llistaTreballs) {
         System.out.println("Lista de trabajos pendientes: ");
         LlistaTreballs listaPendientes = null;
@@ -416,5 +420,35 @@ public class AppConsola {
             System.out.println("El codigo indicado no se corresponde con ningun trabajo de la lista");
         }
     }
-}
 
+    /**
+     * Inicia el siguiente trabajo en espera que hay en una máquina
+     * @param llistaMaquines lista de máquinas
+     * @param llistaTreballs lista de trabajos
+     * @param ara fecha y hora actual
+     */
+    public static void opcion10(LlistaMaquines llistaMaquines, LlistaTreballs llistaTreballs, LocalDateTime ara) {
+        System.out.println("Indicar identificador de la maquina");
+        String identificador = teclado.nextLine();
+        Maquina maquina = llistaMaquines.cercarMaquina(identificador);
+        if(maquina == null) {
+            System.out.println("El codigo introducido no se corresponde con el de ninguna maquina registrada");
+            return;
+        }
+
+        try {
+            Treball trabajoIniciado = null;
+            trabajoIniciado = llistaTreballs.iniciarSiguiente(maquina.getId(), ara);
+            System.out.println("Trabajo iniciado: " +trabajoIniciado);
+        } catch (EstadoTrabajoIncorrectoException e) {
+            System.out.println(e.getMessage());
+        } catch(MaquinaSaturadaException e) {
+            System.out.println("Ya hay un trabajo en curso");
+        } catch(MaquinaVaciaException e) {
+            System.out.println("No hay ningun trabajo en espera que iniciar");
+        } catch(IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+    }
+}
