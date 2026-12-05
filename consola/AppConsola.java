@@ -2,7 +2,6 @@ package consola;
 
 import excepciones.*;
 import maquinas.*;
-import trabajos.LlistaTreballs;
 import usuarios.*;
 import trabajos.*;
 
@@ -221,35 +220,35 @@ public class AppConsola {
         
     }
 
-    public static void opcion8(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris) {     // afegir treball
+    public static void opcion8(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris, LocalDateTime ara) {     // afegir treball
 
-        Usuari usuario;
+        Usuari usuario = null;
 
         boolean correcto = false;
 
         // primero, pide el alias del usuario
         System.out.println("Indicar alies del usuari:");
-        String alias = teclado.next();
+        String alias = teclado.nextLine();
         int i = 0;
         boolean found = false;
         while(i < llistaUsuaris.getNumUsuaris() && !found) {
-            if(llistaUsuaris[i].getAlies().equalsIgnoreCase(alias)) {
+            if(llistaUsuaris.getUsuari(i).getAlies().equals(alias)) {
                 found = true;
-                usuario = llistaUsuaris[i].copia();
+                usuario = llistaUsuaris.getUsuari(i).copia();
             } else {
                 i++;
             }
         }
-        if(found) {        // si el usuario no esá registrado, pide todos los datos
+        if(!found) {        // si el usuario no esá registrado, pide todos los datos
             System.out.println("Indica el nombre:");       // primero pide datos generales
-            String nombre = teclado.next();
+            String nombre = teclado.nextLine();
             System.out.println("Indica el correo:");
-            String correo = teclado.next();
+            String correo = teclado.nextLine();
             System.out.println("Indica el tipo de usuario: empresa (1), estudiante (2) o investigador (3)");
             int tipo = 0;
             while(!correcto) {
                 try {
-                    tipo = Integer.parseInt(teclado.next());
+                    tipo = Integer.parseInt(teclado.nextLine());
                     if(tipo < 1 || tipo > 3) throw new NumberFormatException();
                     correcto = true;
                 } catch (NumberFormatException e) {
@@ -259,21 +258,21 @@ public class AppConsola {
             switch(tipo) {              // pide datos específicos del tipo de usuario
                 case 1:                 // empresa
                     System.out.println("Introduce cif");
-                    String cif = teclado.next();
+                    String cif = teclado.nextLine();
                     System.out.println("Introduce contacto personal:");
-                    String contactoPersonal = teclado.next();
+                    String contactoPersonal = teclado.nextLine();
                     usuario = new Empresa(alias, nombre, correo, cif, contactoPersonal);
                     break;
 
                 case 2:                 // estudiante
                     System.out.println("Introduce ensenyament:");
-                    String ensenyament = teclado.next();
+                    String ensenyament = teclado.nextLine();
                     System.out.println("Introduce any de inicio:");
                     correcto = false;
                     int any = 0;
                     while(!correcto) {
                         try {
-                            any = Integer.parseInt(teclado.next());
+                            any = Integer.parseInt(teclado.nextLine());
                             correcto = true;
                         } catch (NumberFormatException e) {
                             System.out.println("Introduce un numero");
@@ -284,23 +283,23 @@ public class AppConsola {
 
                 case 3:                 // investigador
                     System.out.println("Introduce departamento:");
-                    String departamento = teclado.next();
+                    String departamento = teclado.nextLine();
                     System.out.println("Introduce el codigo del proyecto:");
-                    String codi = teclado.next();
+                    String codi = teclado.nextLine();
                     usuario = new Investigador(alias, nombre, correo, departamento, codi);
                     break;
             
             }
             
         } else {  // si el usuario sí que está registrado, hay que comprobar que no excede el límite de trabajos pendientes
-            if(llistaTreballs.getNumPendientesUsuario(alias) > usuario.getMaxPendents()) {
+            if(llistaTreballs.getNumPendientesUsuario(alias) >= usuario.getMaxPendents()) {
                 System.out.println("Este usuario ya tiene el maximo de trabajos pendientes");
                 return; // sale de la opción
             }
         }
 
         System.out.println("Introduce el codigo de maquina:");      // pide el código de la máquina
-        String codigoMaquina = teclado.next();
+        String codigoMaquina = teclado.nextLine();
         Maquina maquina = llistaMaquines.cercarMaquina(codigoMaquina);
         if(maquina == null) {       // si la máquina no está registrada, sale
             System.out.println("Ninguna maquina esta registrada con ese codigo");
@@ -312,7 +311,7 @@ public class AppConsola {
         correcto = false;
         while(!correcto) {
             try {
-                codMaterial = Integer.parseInt(teclado.next());
+                codMaterial = Integer.parseInt(teclado.nextLine());
                 if(codMaterial < 0 || codMaterial > 2) throw new NumberFormatException();
                 correcto = true;
             } catch (NumberFormatException e) {
@@ -326,8 +325,8 @@ public class AppConsola {
         correcto = false;
         while(!correcto) {
             try {
-                duracion = Double.parseDouble(teclado.next());
-                if(duracion < 0) throw new NumberFormatException();
+                duracion = Double.parseDouble(teclado.nextLine());
+                if(duracion <= 0) throw new NumberFormatException();
                 correcto = true;
             } catch (NumberFormatException e) {
                 System.out.println("Introduce una duracion valida");
@@ -341,7 +340,7 @@ public class AppConsola {
             correcto = false;
             while(!correcto) {
                 try {
-                    cantidadMaterial = Double.parseDouble(teclado.next());
+                    cantidadMaterial = Double.parseDouble(teclado.nextLine());
                     if(cantidadMaterial <= 0) throw new NumberFormatException();
                     correcto = true;
                 } catch (NumberFormatException e) {
@@ -357,7 +356,23 @@ public class AppConsola {
             return;     //sale 
         }
 
+        int codigo = llistaTreballs.siguienteCodigo();
+        Treball trabajo = new Treball(codigo, maquina.getId(), alias, material, ara, duracion, cantidadMaterial);
+        try {       // añade el trabajo a la lista de trabajos
 
+            llistaTreballs.afegir(trabajo);
+        } catch (ListaTrabajosLlenaException e) {
+            System.out.println("Lista de trabajos llena");
+            return;
+        }       // si el usuario es nuevo, lo añade a la lista de usuarios
+        if(!found) llistaUsuaris.afegir(usuario);
 
+        try {
+            System.out.println("Tiempo de espera: " +llistaTreballs.getHorasRestantes(codigo)+ "h");
+        } catch (TrabajoInexistenteException e) {
+            System.out.println(e.getMessage());
+        }  // siempre existirá el trabajo
+
+        System.out.println(String.format("Importe: %.2f euros", trabajo.calcularImporte(maquina, usuario)));
     }
 }
