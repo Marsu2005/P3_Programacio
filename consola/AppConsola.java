@@ -23,7 +23,6 @@ public class AppConsola {
         opcion = Integer.parseInt(teclado.nextLine());
         while (opcion != 17) {
             switch(opcion) {
-            case 0:
 
             case 1:
 
@@ -60,6 +59,12 @@ public class AppConsola {
             case 15:
 
             case 16:
+
+            case 17:
+
+            default:
+
+                System.out.println("Opcio inexistent");
 
             }
 
