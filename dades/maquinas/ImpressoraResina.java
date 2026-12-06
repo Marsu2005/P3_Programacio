@@ -18,7 +18,7 @@ public class ImpressoraResina extends Maquina {
      * @param lab laboratorio donde se encuentra la impresora
      * @param capacidadTanque capacidad del tanque de resina en ml
      * @param resolucion resolución de la impresora en micras
-     
+     * @throws IllegalArgumentException si la copacidad o la resolución no son mayores a 0
      */
 
     public ImpressoraResina(String id, String model, String lab, double capacidadTanque, double resolucion) {
@@ -67,7 +67,7 @@ public class ImpressoraResina extends Maquina {
      * Método para validar si un trabajo es válido para la impresora.
      * @param horas uso de la impresora en horas
      * @param cantidadDeMaterial cantidad de resina en ml
-     * throws TrabajoNoValidoException si el trabajo no es válido
+     * @throws  TrabajoNoValidoException si el trabajo no es válido
      */
     public void validarTreball(double horas, double cantidadDeMaterial) throws TrabajoNoValidoException {
         if (horas <= 0 || horas > DURADA_MAXIMA) {
@@ -82,6 +82,11 @@ public class ImpressoraResina extends Maquina {
         }
     }
 
+    /**
+     * Méodo toString para mostrar la información de la impresora
+     * @return información de la impresora en formato String
+     */
+    @Override 
     public String toString() {
         return "ImpressoraFilament{" +
                 "id='" + getId() + '\'' +
