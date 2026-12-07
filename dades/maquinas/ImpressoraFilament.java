@@ -53,6 +53,7 @@ public class ImpressoraFilament extends Maquina {
      * @param quantitatMaterial quantitat de material utilitzat
      * @return cost de la impressora
      */
+    @Override 
     public double calcularCost(double hores, double quantitatMaterial) {
         return (hores * PREU_HORA) + (quantitatMaterial * PREU_MATERIAL);
     }
@@ -61,6 +62,7 @@ public class ImpressoraFilament extends Maquina {
      * Mètode per obtenir la durada màxima de la impressora
      * @return durada màxima de la impressora
      */
+    @Override
     public double getDuradaMaxima() {
         return DURADA_MAXIMA;
     }
@@ -81,6 +83,7 @@ public class ImpressoraFilament extends Maquina {
      * @param quantitatMaterial quantitat de material utilitzat
      * @throws TrabajoNoValidoException si el treball no és vàlid
      */
+    @Override 
     public void validarTreball(double hores, double quantitatMaterial) throws TrabajoNoValidoException {
         if (hores <= 0 || hores > DURADA_MAXIMA) {
             throw new TrabajoNoValidoException("El nombre d'hores ha d'estar entre 0 i " + DURADA_MAXIMA + " hores.");
@@ -94,6 +97,7 @@ public class ImpressoraFilament extends Maquina {
      * Mètode toString per mostrar la informació de la impressora
      * @return informació de la impressora en format String
      */
+    @Override 
     public String toString() {
         return "ImpressoraFilament{" +
                 "id='" + getId() + '\'' +
