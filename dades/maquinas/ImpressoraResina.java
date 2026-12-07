@@ -4,6 +4,10 @@ package maquinas;
 import excepciones.TrabajoNoValidoException;
 import trabajos.Treball;
 
+/**
+ * Clase que representa una impresora de resina.
+ * Hereda de la clase abstracta Maquina.
+ */
 public class ImpressoraResina extends Maquina {
     private static final int DURADA_MAXIMA = 12;        // horas
     private static final double PREU_HORA = 2.5;        // €/hora
@@ -93,7 +97,7 @@ public class ImpressoraResina extends Maquina {
      */
     @Override 
     public String toString() {
-        return "ImpressoraFilament{" +
+        return "ImpressoraResina{" +
                 "id='" + getId() + '\'' +
                 ", model='" + getModel() + '\'' +
                 ", lab='" + getLaboratori() + '\'' +

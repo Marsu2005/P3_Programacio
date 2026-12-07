@@ -3,6 +3,10 @@ package maquinas;
 import excepciones.TrabajoNoValidoException;
 import trabajos.Treball;    
 
+/**
+ * Clase TalladoraLaser que representa una máquina de corte por láser.
+ * Hereda de la clase Maquina y añade atributos específicos para este tipo de máquina.
+ */
 public class TalladoraLaser extends Maquina {
     private static final int DURADA_MAXIMA = 2;        // horas
     private static final double PREU_HORA = 15;        // €/hora
@@ -37,7 +41,7 @@ public class TalladoraLaser extends Maquina {
      */
     public double getPotencia() { return potencia; }
     public double getAnchura() { return anchura; }
-    public double getProfuncidad() { return profundidad; }
+    public double getProfundidad() { return profundidad; }
  
     /**
      * Método para calcular el área de trabajo de la talladora en mm cuadrados
@@ -94,12 +98,12 @@ public class TalladoraLaser extends Maquina {
     }
 
     /**
-     * Méodo toString para mostrar la información de la impresora
-     * @return información de la impresora en formato String
+     * Método toString para mostrar la información de la talladora
+     * @return información de la talladora en formato String
      */
     @Override 
     public String toString() {
-        return "ImpressoraFilament{" +
+        return "TalladoraLaser{" +
                 "id='" + getId() + '\'' +
                 ", model='" + getModel() + '\'' +
                 ", lab='" + getLaboratori() + '\'' +

@@ -98,6 +98,7 @@ public class AppConsola {
 
     /**
      * Mètode per afegir una nova impressora 3D de resina a la llista de màquines.
+     * Es pregunta per les dades de la màquina i es comprova que són vàlides abans d'afegir-la a la llista.
      * @param llistaMaquines llista de màquines on s'afegirà la nova impressora
      */
     public static void opcion3(LlistaMaquines llistaMaquines) {
@@ -138,6 +139,7 @@ public class AppConsola {
 
     /**
      * Afegeix una nova màquina a la llista de màquines.
+     * Es pregunta per les dades de la màquina i es comprova que són vàlides abans d'afegir-la a la llista.
      * @param llistaMaquines llista de màquines on s'afegirà la nova màquina
      */
     public static void opcion4(LlistaMaquines llistaMaquines) {
@@ -174,6 +176,7 @@ public class AppConsola {
 
     /**
      * Afegeix una nova màquina a la llista de màquines.
+     * Es pregunta per les dades de la màquina i es comprova que són vàlides abans d'afegir-la a la llista.
      * @param llistaMaquines llista de màquines on s'afegirà la nova màquina
      */
     public static void opcion5(LlistaMaquines llistaMaquines) {
@@ -211,17 +214,33 @@ public class AppConsola {
     }
 
     /**
-     * Mostra la informació d'una màquina pel seu codi.
+     * Mostra la informació d'una màquina pel seu codi. 
+     * La seva informació inclou la informació de la màquina, el treball en curs i els treballs pendents.
+     * Tambés es mostra el temps estimat de cada treball pendent i el temps total estimat per acabar tots els treballs, incloent el treball en curs.
      * @param llistaTreballs llista de treballs on es buscarà la màquina
      * @param llistaMaquines llista de màquines on es buscarà la màquina
      */
-    public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) {
+    public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) throws MaquinaNoEncontradaException, ListaTrabajosLlenaException {
+        double horasTotals = 0.0;
         System.out.println("Indica el codi de la màquina:");
         String codi = teclado.nextLine();
+        System.out.println("Informació de la màquina:");
+        Maquina maquina = llistaMaquines.cercarMaquina(codi);
+        if (maquina == null) throw new MaquinaNoEncontradaException("No existeix cap màquina amb aquest codi");
+        System.out.println(maquina);
+        System.out.println("Treball en curs:");
         Treball treballEnCurs = llistaTreballs.getEnCurso(codi);
-        
+        horasTotals += treballEnCurs.getDuracion();
+        System.out.println(treballEnCurs);
+        System.out.println("Treballs pendents:");
+        LlistaTreballs treballsPendents = llistaTreballs.getPendientesDeMaquina(codi);
+        for (int i = 0; i < treballsPendents.getNumTrabajos(); i++) {
+            System.out.println(treballsPendents.getTrabajo(i));
+            System.out.println("Temp estimat: " + treballsPendents.getTrabajo(i).getDuracion() + "h");
+            horasTotals += treballsPendents.getTrabajo(i).getDuracion();
+        }
+        System.out.println("Temps total estimat per acabar tots els treballs, incloent el treball en curs: " + horasTotals + "h");
     }
-    // utilizo getEnCurso(), getPendientesDeMaquina() y getHorasDelante().
 
     /**
      * Añade un trabajo a la lista de trabajos, haciendo todas las comprobaciones pertinentes:

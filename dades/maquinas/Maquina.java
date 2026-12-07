@@ -3,6 +3,11 @@ package maquinas;
 import excepciones.TrabajoNoValidoException;
 import trabajos.Treball;
 
+/**
+ * Clase abstracta Maquina que representa una máquina genérica.
+ * Contiene atributos comunes a todas las máquinas y métodos abstractos
+ * que deben ser implementados por las subclases.
+ */
 public abstract class Maquina {
     private String id;
     private String model;

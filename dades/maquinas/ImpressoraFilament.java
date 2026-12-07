@@ -3,6 +3,10 @@ package maquinas;
 import excepciones.TrabajoNoValidoException;
 import trabajos.Treball;
 
+/**
+ * Clase que representa una impresora de filamento.
+ * Hereda de la clase Maquina y añade atributos específicos de la impresora.
+ */
 public class ImpressoraFilament extends Maquina {
     private static final int DURADA_MAXIMA = 24; // hores
     private static final double PREU_HORA = 1.5; // €/hora
