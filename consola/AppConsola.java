@@ -220,21 +220,28 @@ public class AppConsola {
      * @param llistaTreballs llista de treballs on es buscarà la màquina
      * @param llistaMaquines llista de màquines on es buscarà la màquina
      */
-    public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) throws MaquinaNoEncontradaException, ListaTrabajosLlenaException {
+    public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) throws TrabajoInexistenteException, MaquinaNoEncontradaException, ListaTrabajosLlenaException {
         double horasTotals = 0.0;
         System.out.println("Indica el codi de la màquina:");
         String codi = teclado.nextLine();
+
         System.out.println("Informació de la màquina:");
         Maquina maquina = llistaMaquines.cercarMaquina(codi);
-        if (maquina == null) throw new MaquinaNoEncontradaException("No existeix cap màquina amb aquest codi");
+        if (maquina == null) throw new MaquinaNoEncontradaException("No existeix cap màquina amb aquest codi"); // comprova que la màquina existeix
         System.out.println(maquina);
+
         System.out.println("Treball en curs:");
         Treball treballEnCurs = llistaTreballs.getEnCurso(codi);
+        if (treballEnCurs == null) throw new TrabajoInexistenteException("No hi ha cap treball en curs per aquesta màquina");
         horasTotals += treballEnCurs.getDuracion();
         System.out.println(treballEnCurs);
+
         System.out.println("Treballs pendents:");
         LlistaTreballs treballsPendents = llistaTreballs.getPendientesDeMaquina(codi);
         for (int i = 0; i < treballsPendents.getNumTrabajos(); i++) {
+            if (treballsPendents.getTrabajo(i) == null) {
+                throw new TrabajoInexistenteException("Error: trabajo nulo en la lista de trabajos pendientes");
+            }
             System.out.println(treballsPendents.getTrabajo(i));
             System.out.println("Temp estimat: " + treballsPendents.getTrabajo(i).getDuracion() + "h");
             horasTotals += treballsPendents.getTrabajo(i).getDuracion();
