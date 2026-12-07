@@ -1,6 +1,7 @@
 package maquinas;
 
 import excepciones.TrabajoNoValidoException;
+import trabajos.Treball;
 
 public class ImpressoraFilament extends Maquina {
     private static final int DURADA_MAXIMA = 24; // hores
@@ -81,15 +82,19 @@ public class ImpressoraFilament extends Maquina {
      * Mètode per validar si un treball és vàlid per a la impressora
      * @param hores hores d'ús de la impressora
      * @param quantitatMaterial quantitat de material utilitzat
+     * @param material material utilitzat
      * @throws TrabajoNoValidoException si el treball no és vàlid
      */
     @Override 
-    public void validarTreball(double hores, double quantitatMaterial) throws TrabajoNoValidoException {
+    public void validarTreball(double hores, double quantitatMaterial, Treball.Material material) throws TrabajoNoValidoException {
         if (hores <= 0 || hores > DURADA_MAXIMA) {
             throw new TrabajoNoValidoException("El nombre d'hores ha d'estar entre 0 i " + DURADA_MAXIMA + " hores.");
         }
         if (quantitatMaterial <= 0) {
             throw new TrabajoNoValidoException("La quantitat de material ha de ser positiva.");
+        }
+        if (material != Treball.Material.FILAMENTO) {
+            throw new TrabajoNoValidoException("El material ha de ser FILAMENT per a una impressora de filament.");
         }
     } 
 

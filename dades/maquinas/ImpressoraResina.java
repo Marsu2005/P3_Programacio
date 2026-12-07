@@ -2,6 +2,7 @@ package maquinas;
 
 
 import excepciones.TrabajoNoValidoException;
+import trabajos.Treball;
 
 public class ImpressoraResina extends Maquina {
     private static final int DURADA_MAXIMA = 12;        // horas
@@ -67,9 +68,10 @@ public class ImpressoraResina extends Maquina {
      * Método para validar si un trabajo es válido para la impresora.
      * @param horas uso de la impresora en horas
      * @param cantidadDeMaterial cantidad de resina en ml
-     * @throws  TrabajoNoValidoException si el trabajo no es válido
+     * @param material material utilizado en el trabajo
+     * @throws TrabajoNoValidoException si el trabajo no es válido
      */
-    public void validarTreball(double horas, double cantidadDeMaterial) throws TrabajoNoValidoException {
+    public void validarTreball(double horas, double cantidadDeMaterial, Treball.Material material) throws TrabajoNoValidoException {
         if (horas <= 0 || horas > DURADA_MAXIMA) {
             throw new TrabajoNoValidoException("Él número de horas debe estar entre 0  " + DURADA_MAXIMA + " horas.");
         }
@@ -79,6 +81,9 @@ public class ImpressoraResina extends Maquina {
         // Específico de la resina
         if (cantidadDeMaterial > capacidadTanque) {
             throw new TrabajoNoValidoException("La cantidad de resina (" + cantidadDeMaterial + " ml) supera la capacidad del tanque (" + capacidadTanque + "ml).");
+        }
+        if (material != Treball.Material.RESINA) {
+            throw new TrabajoNoValidoException("El material debe ser RESINA para una impresora de resina.");
         }
     }
 

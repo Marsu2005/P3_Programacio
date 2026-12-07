@@ -63,9 +63,7 @@ public class AppConsola {
             case 17:
 
             default:
-
                 System.out.println("Opcio inexistent");
-
             }
 
             mostraMenu();
@@ -218,8 +216,12 @@ public class AppConsola {
      * @param llistaMaquines llista de màquines on es buscarà la màquina
      */
     public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) {
+        System.out.println("Indica el codi de la màquina:");
+        String codi = teclado.nextLine();
+        Treball treballEnCurs = llistaTreballs.getEnCurso(codi);
         
     }
+    // utilizo getEnCurso(), getPendientesDeMaquina() y getHorasDelante().
 
     /**
      * Añade un trabajo a la lista de trabajos, haciendo todas las comprobaciones pertinentes:
@@ -478,5 +480,4 @@ public class AppConsola {
             System.out.println(e.getMessage());
         }
     }
-
 }

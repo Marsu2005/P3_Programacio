@@ -1,6 +1,7 @@
 package maquinas;
 
 import excepciones.TrabajoNoValidoException;
+import trabajos.Treball;    
 
 public class TalladoraLaser extends Maquina {
     private static final int DURADA_MAXIMA = 2;        // horas
@@ -72,19 +73,23 @@ public class TalladoraLaser extends Maquina {
      */
     @Override
     public String toFitxer() {
-        return ("TalladoraLasser;" + getId() + ";" + getModel() + ";" + getLaboratori() + ";" + potencia + ";" + anchura + ";" + profundidad);
+        return ("TalladoraLaser;" + getId() + ";" + getModel() + ";" + getLaboratori() + ";" + potencia + ";" + anchura + ";" + profundidad);
     }
 
     /**
      * Método para validar si un trabajo es válido para la talladora.
      * @param horas uso de la talladora en horas
      * @param cantidadDeMaterial no se usa
+     * @param material material utilizado en el trabajo
      * @throws  TrabajoNoValidoException si el trabajo no es válido
      */
     @Override 
-    public void validarTreball(double horas, double canidadDeMaterial) throws TrabajoNoValidoException {
+    public void validarTreball(double horas, double canidadDeMaterial, Treball.Material material) throws TrabajoNoValidoException {
         if (horas <= 0 || horas > DURADA_MAXIMA) {
             throw new TrabajoNoValidoException("Él número de horas debe estar entre 0  " + DURADA_MAXIMA + " horas.");
+        }
+        if (material != Treball.Material.NINGUNO) {
+            throw new TrabajoNoValidoException("El material debe ser MADERA o METAL para una talladora de láser.");
         }
     }
 

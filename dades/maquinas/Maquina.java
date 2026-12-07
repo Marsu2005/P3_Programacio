@@ -1,6 +1,7 @@
 package maquinas;
 
 import excepciones.TrabajoNoValidoException;
+import trabajos.Treball;
 
 public abstract class Maquina {
     private String id;
@@ -61,7 +62,8 @@ public abstract class Maquina {
      * Mètode abstracte per validar si un treball és vàlid per a la màquina
      * @param hores hores d'ús de la màquina
      * @param quantitatMaterial quantitat de material utilitzat
+     * @param material material utilitzat en el treball
      * @throws TrabajoNoValidoException si el treball no és vàlid
      */
-    public abstract void validarTreball(double hores, double quantitatMaterial) throws TrabajoNoValidoException;
+    public abstract void validarTreball(double hores, double quantitatMaterial, Treball.Material material) throws TrabajoNoValidoException;
 }

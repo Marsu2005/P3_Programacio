@@ -188,42 +188,42 @@ public class LlistaMaquines {
      */
     public void carregarFitxer(String nomFitxer) throws IOException {
         if (nomFitxer == null) throw new IllegalArgumentException("Nom del fitxer null");
-        BufferedReader br = new BufferedReader(new FileReader(nomFitxer));
-        String linea;
-        int numLinia = 0;
-        while ((linea = br.readLine()) != null) {
-            numLinia++;
-            String[] parts = linea.split(";");
-            if (parts.length < 3) {
-                throw new IOException("Línia invàlida: " + linea);
-            }
-            try {
-                Maquina maquina;
-                switch (parts[0]) {
-                    case "ImpressoraFilament":
-                        maquina = new ImpressoraFilament(parts[1], parts[2], parts[3],
-                            Double.parseDouble(parts[4]), Double.parseDouble(parts[5]),
-                            Double.parseDouble(parts[6]), Double.parseDouble(parts[7]));
-                            break;
-                    case "ImpressoraResina":
-                        maquina = new ImpressoraResina(parts[1], parts[2], parts[3],
-                            Double.parseDouble(parts[4]), Integer.parseInt(parts[5]));
-                        break;
-                    case "TalladoraLaser":
-                        maquina = new TalladoraLaser(parts[1], parts[2], parts[3],
-                            Double.parseDouble(parts[4]), Double.parseDouble(parts[5]),
-                            Double.parseDouble(parts[6]));
-                        break;
-                    default:
-                        throw new IllegalArgumentException("Tipus de màquina desconegut: " + parts[0]);     
+        try (BufferedReader br = new BufferedReader(new FileReader(nomFitxer))) {
+            String linea;
+            int numLinia = 0;
+            while ((linea = br.readLine()) != null) {
+                numLinia++;
+                String[] parts = linea.split(";");
+                if (parts.length < 3) {
+                    throw new IOException("Línia invàlida: " + linea);
                 }
-                afegirMaquina(maquina);
-            } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException 
-                    | ListaLlenaException | CodigoRepetidoException e) {
-                        System.err.println("Línia " + numLinia + " ignorada: " + e.getMessage());
+                try {
+                    Maquina maquina;
+                    switch (parts[0]) {
+                        case "ImpressoraFilament":
+                            maquina = new ImpressoraFilament(parts[1], parts[2], parts[3],
+                                Double.parseDouble(parts[4]), Double.parseDouble(parts[5]),
+                                Double.parseDouble(parts[6]), Double.parseDouble(parts[7]));
+                            break;
+                        case "ImpressoraResina":
+                            maquina = new ImpressoraResina(parts[1], parts[2], parts[3],
+                                Double.parseDouble(parts[4]), Integer.parseInt(parts[5]));
+                            break;
+                        case "TalladoraLaser":
+                            maquina = new TalladoraLaser(parts[1], parts[2], parts[3],
+                                Double.parseDouble(parts[4]), Double.parseDouble(parts[5]),
+                                Double.parseDouble(parts[6]));
+                            break;
+                        default:
+                            throw new IllegalArgumentException("Tipus de màquina desconegut: " + parts[0]);
                     }
+                    afegirMaquina(maquina);
+                } catch (IllegalArgumentException | ArrayIndexOutOfBoundsException
+                        | ListaLlenaException | CodigoRepetidoException e) {
+                    System.err.println("Línia " + numLinia + " ignorada: " + e.getMessage());
+                }
+            }
         }
-        br.close();
     }
 
     /**
