@@ -5,6 +5,8 @@ import maquinas.*;
 import usuarios.*;
 import trabajos.*;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Scanner;
 
@@ -18,15 +20,35 @@ public class AppConsola {
         LocalDateTime ara = LocalDateTime.now(); // para la opción 1
         // Inicializamos con fichero supongo
 
-        mostraMenu();
-        opcion = Integer.parseInt(teclado.nextLine());
-        while (opcion != 17) {
+        try {
+            llistaMaquines.carregarFitxer("ficheroMaquinas.txt");
+            llistaTreballs.cargar("ficheroTrabajos.bin");
+            llistaUsuaris.carregarFitxer("ficheroUsuarios.txt");
+        } catch (FileNotFoundException e) {
+            System.out.println("No s'ha trobat el fitxer");
+        } catch (IOException e) {
+            System.out.println("Error obrint el fitxer");
+        } catch (ClassNotFoundException e) {
+            System.out.println("El fitxer de treballs conté classes que no existeixen");
+        } catch (ListaTrabajosLlenaException e) {
+            System.out.println("La llista de treballs s'ha omplert");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Nom del fitxer null");
+        }
+
+        do {
+
+            mostraMenu();
+			opcion = Integer.parseInt(teclado.nextLine());
+
             switch(opcion) {
 
             case 1:
 
+                break;
             case 2:
 
+                break;
             case 3:
                 opcion3(llistaMaquines);
                 break;
@@ -41,34 +63,52 @@ public class AppConsola {
                 break;
             case 7:
 
+                break;
             case 8: // añadir un trabajo a la lista
                 opcion8(llistaTreballs, llistaMaquines, llistaUsuaris, ara);
                 break;
-            case 9:
-
-            case 10:
-
-            case 11:
-
+            case 9: // cancelar trabajo
+                opcion9(llistaTreballs);
+                break;
+            case 10:    // iniciar el siguiente trabajo de una máquina
+                opcion10(llistaMaquines, llistaTreballs, ara);
+                break;
+            case 11:    // finaliza el trabajo en curso de una máquina
+                opcion11(llistaMaquines, llistaTreballs, ara);
+                break;
             case 12:
 
+                break;
             case 13:
 
+                break;
             case 14:
 
+                break;
             case 15:
 
+                break;
             case 16:
 
+                break;
             case 17:
+                do {
+                    System.out.println("Vols guardar els canvis? Si (0) o No (1)");
+                    opcion = Integer.parseInt(teclado.nextLine());
+                } while(opcion != 0 && opcion != 1);
+                if(opcion == 0) {
+                    llistaUsuaris.guardarFitxer("ficheroUsuaris.txt");
+                    llistaMaquines.guardarFitxer("ficheroMaquines.txt");
+                    llistaTreballs.guardar("ficheroTreballs.bin");
+                }
+                opcion = 17;
+                break;
 
             default:
                 System.out.println("Opcio inexistent");
             }
 
-            mostraMenu();
-			opcion = Integer.parseInt(teclado.nextLine());
-        }
+        } while(opcion != 17);
     }
 
     /**
