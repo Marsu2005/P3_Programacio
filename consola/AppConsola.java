@@ -22,18 +22,34 @@ public class AppConsola {
 
         try {
             llistaMaquines.carregarFitxer("ficheroMaquinas.txt");
-            llistaTreballs.cargar("ficheroTrabajos.bin");
-            llistaUsuaris.carregarFitxer("ficheroUsuarios.txt");
         } catch (FileNotFoundException e) {
-            System.out.println("No s'ha trobat el fitxer");
+            System.out.println("El fichero de maquinas no se ha encontrado");
         } catch (IOException e) {
-            System.out.println("Error obrint el fitxer");
-        } catch (ClassNotFoundException e) {
-            System.out.println("El fitxer de treballs conté classes que no existeixen");
-        } catch (ListaTrabajosLlenaException e) {
-            System.out.println("La llista de treballs s'ha omplert");
+            System.out.println("Ha habido un problema abriendo el fichero de maquinas");
+        }
+        try {
+            llistaUsuaris.carregarFitxer("ficheroUsuarios.txt");
+        } catch (CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
+        } catch (ListaLlenaException e) {
+            System.out.println(e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.out.println("Nom del fitxer null");
+            System.out.println(e.getMessage());
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            llistaTreballs.cargar("ficheroTrabajos.bin");
+        } catch (FileNotFoundException e) {
+            System.out.println("No se ha encontrado el fichero de trabajos");
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        } catch (ClassNotFoundException e) {
+            System.out.println(e.getMessage());
+        } catch (ListaTrabajosLlenaException e) {
+            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
         }
 
         do {
@@ -97,9 +113,23 @@ public class AppConsola {
                     opcion = Integer.parseInt(teclado.nextLine());
                 } while(opcion != 0 && opcion != 1);
                 if(opcion == 0) {
-                    llistaUsuaris.guardarFitxer("ficheroUsuaris.txt");
-                    llistaMaquines.guardarFitxer("ficheroMaquines.txt");
-                    llistaTreballs.guardar("ficheroTreballs.bin");
+                    try {
+                        llistaUsuaris.guardarFitxer("ficheroUsuarios.txt");
+                    } catch (IOException e) {
+                        System.out.println("Error guardant el fitxer de usuaris");
+                    }
+                    try {
+                        llistaMaquines.guardarFitxer("ficheroMaquinas.txt");
+                    } catch(IOException e) {
+                        System.out.println("Error guardant el fitxer de maquines");
+                    }
+                    try {
+                        llistaTreballs.guardar("ficheroTrabajos.bin");
+                    } catch (IOException e) {
+                        System.out.println("Error guardant el fitxer de treballs");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                    }
                 }
                 opcion = 17;
                 break;
@@ -444,7 +474,15 @@ public class AppConsola {
             System.out.println("Lista de trabajos llena");
             return;
         }       // si el usuario es nuevo, lo añade a la lista de usuarios
-        if(!found) llistaUsuaris.afegir(usuario);
+        try {
+            if(!found) llistaUsuaris.afegir(usuario);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } catch (ListaLlenaException e) {
+            System.out.println(e.getMessage());
+        } catch (CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
+        }
 
         try {
             System.out.println("Tiempo de espera: " +llistaTreballs.getHorasRestantes(codigo)+ "h");

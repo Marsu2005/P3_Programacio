@@ -66,7 +66,7 @@ public abstract class Usuari
     // Línia de fitxer: tipus;alies;nom;correu;atributsPropis
     public String aLiniaFitxer()
     {
-        return getTipus() + ";" + alies + ";" + nom;
+        return getTipus() + ";" + alies + ";" + nom + ";" + correu + ";" + atributsPropis();
     }
 
     // Crea l'usuari del subtipus correcte a partir d'una línia de fitxer.
@@ -109,4 +109,6 @@ public abstract class Usuari
     {
         return getTipus() + " " + alies + " (" + nom + ")";
     }
+
+    public abstract Usuari copia();
 }

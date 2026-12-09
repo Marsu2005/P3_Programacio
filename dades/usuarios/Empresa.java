@@ -61,4 +61,8 @@ public class Empresa extends Usuari
     {
         return cif + SEPARADOR + contactePersonal;
     }
+
+    public Usuari copia() {
+        return new Empresa(super.getAlies(), super.getNom(), super.getCorreu(), cif, contactePersonal);
+    }
 }
