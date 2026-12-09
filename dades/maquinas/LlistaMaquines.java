@@ -226,7 +226,7 @@ public class LlistaMaquines {
         }
         catch (FileNotFoundException e) {
             throw new IOException("Fitxer no trobat: " + nomFitxer, e);
-        }
+        } 
     }
 
     /**

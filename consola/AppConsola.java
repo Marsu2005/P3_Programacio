@@ -65,16 +65,16 @@ public class AppConsola {
             case 2:
 
                 break;
-            case 3:
+            case 3: // añadir una nueva impresora 3D de filamento
                 opcion3(llistaMaquines);
                 break;
-            case 4:
+            case 4: // añadir una nueva impresora 3D de resina
                 opcion4(llistaMaquines);
                 break;
-            case 5:
+            case 5: // añadir una nueva cortadora láser
                 opcion5(llistaMaquines);
                 break;
-            case 6:
+            case 6: // mostrar datos de una máquina por su código
                 opcion6(llistaTreballs, llistaMaquines);
                 break;
             case 7:
@@ -146,22 +146,22 @@ public class AppConsola {
      */
     public static void mostraMenu() {
         System.out.println("\n\nOpcions del menu:");
-        System.out.println("\n\t1. ");
-        System.out.println("\n\t2. ");
-        System.out.println("\n\t3. Afegir una nova impressora 3D de filament");
-        System.out.println("\n\t4. Afegir una nova impressora 3D de resina");
-        System.out.println("\n\t5. Afegir una nova talladora làser");
-        System.out.println("\n\t6. Mostrar dades d'una màquina pel seu codi");
-        System.out.println("\n\t7. ");
-        System.out.println("\n\t8. Enviar treball a una maquina");
-        System.out.println("\n\t9. ");
-        System.out.println("\n\t10. ");
-        System.out.println("\n\t11. ");
-        System.out.println("\n\t12. ");
-        System.out.println("\n\t13. ");
-        System.out.println("\n\t14. ");
-        System.out.println("\n\t15. ");
-        System.out.println("\n\t16. ");
+        System.out.println("\n\t1. Indicar la data del dia i hora actual.");
+        System.out.println("\n\t2. Mostrar les dades d'una llista.");
+        System.out.println("\n\t3. Afegir una nova impressora 3D de filament.");
+        System.out.println("\n\t4. Afegir una nova impressora 3D de resina.");
+        System.out.println("\n\t5. Afegir una nova talladora làser.");
+        System.out.println("\n\t6. Mostrar dades d'una màquina pel seu codi.");
+        System.out.println("\n\t7. Mostrar les dades d'un usuari pel seu àlies.");
+        System.out.println("\n\t8. Enviar treball a una maquina.");
+        System.out.println("\n\t9. Cancel·lar treball.");
+        System.out.println("\n\t10. Iniciar el següent treball d'una màquina.");
+        System.out.println("\n\t11. Finalitzar el treball en curs d'una màquina.");
+        System.out.println("\n\t12. Mostrar els treballs pendents d'un taller, agrupats per tipus de màquina.");
+        System.out.println("\n\t13. Calcular la factura mensual d'un usuari.");
+        System.out.println("\n\t14. Mostrar la recaptació del taller entre dues dates.");
+        System.out.println("\n\t15. Mostrar les hores d'ús de cada màquina entre dues dates.");
+        System.out.println("\n\t16. Calcular l'usuari d'un cert tipus que més hores ha fet servir una màquina.");
         System.out.println("\n\t17. Sortir."); // Se podría añadir una opción para guardar los datos antes de salir
         System.out.print("\n\t\t\tIndica una opcio vàlida:\n");
     }
