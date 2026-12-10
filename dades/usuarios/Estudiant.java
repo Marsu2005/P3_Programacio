@@ -7,6 +7,8 @@ public class Estudiant extends Usuari
 {
     public static final String TIPUS = "Estudiant";
     private static final int MAX_PENDENTS = 2;
+    private static final int ANY_MINIM = 1920;
+    private static final int ANY_MAXIM = 2026;  // any actual
     private static final double DESCOMPTE = 0.5;
 
     private String ensenyament;
@@ -23,15 +25,27 @@ public class Estudiant extends Usuari
     public Estudiant(String alies, String nom, String correu, String ensenyament, int anyInici)
     {
         super(alies, nom, correu);
-        this.ensenyament = ensenyament;
+        this.ensenyament = validarText(ensenyament, "ensenyament");
+        if (anyInici < ANY_MINIM || anyInici > ANY_MAXIM)
+        {
+            throw new IllegalArgumentException("L'any d'inici no pot ser inferior a " + ANY_MINIM + " o superior a " + ANY_MAXIM + ".");
+        }
         this.anyInici = anyInici;
     }
 
+    /**
+     * Retorna el tipus d'ensenyament de l'estudiant.
+     * @return  tipus d'ensenyament de l'estudiant
+     */
     public String getEnsenyament()
     {
         return ensenyament;
     }
 
+    /**
+     * Retorna l'any d'inici del curs de l'estudiant.
+     * @return  any d'inici del curs de l'estudiant
+     */
     public int getAnyInici()
     {
         return anyInici;
@@ -40,7 +54,7 @@ public class Estudiant extends Usuari
     @Override
     public String getTipus()
     {
-        return "Estudiant";
+        return TIPUS;
     }
 
     @Override

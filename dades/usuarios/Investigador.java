@@ -1,12 +1,12 @@
 package usuarios;
 
 /**
- * Investigador: no té descompte i no pot tenir treballs pendents.
+ * Investigador: no té recarrec i màxim 5 treballs pendents.
  */
 public class Investigador extends Usuari
 {
     public static final String TIPUS = "Investigador";
-    private static final int MAX_PENDENTS = 0;
+    private static final int MAX_PENDENTS = 5;
 
     private String departament;
     private String codiProjecte;
@@ -22,15 +22,23 @@ public class Investigador extends Usuari
     public Investigador(String alies, String nom, String correu, String departament, String codiProjecte)
     {
         super(alies, nom, correu);
-        this.departament = departament;
-        this.codiProjecte = codiProjecte;
+        this.departament = validarText(departament, "departament");
+        this.codiProjecte = validarText(codiProjecte, "codi de projecte");
     }
 
+    /**
+     * Retorna el departament de l'investigador.
+     * @return  departament de l'investigador
+     */
     public String getDepartament()
     {
         return departament;
     }
 
+    /**
+     * Retorna el codi del projecte de l'investigador.
+     * @return  codi del projecte de l'investigador
+     */
     public String getCodiProjecte()
     {
         return codiProjecte;
@@ -39,7 +47,7 @@ public class Investigador extends Usuari
     @Override
     public String getTipus()
     {
-        return "Investigador";
+        return TIPUS;
     }
 
     @Override

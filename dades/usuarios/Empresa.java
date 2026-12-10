@@ -1,14 +1,13 @@
 package usuarios;
 
 /**
- * Empresa: 30% de descompte i màxim 3 treballs pendents.
- * 
+ * Empresa: 30% de recarrec i màxim 3 treballs pendents.
  */
 public class Empresa extends Usuari
 {
     public static final String TIPUS = "Empresa";
     private static final int MAX_PENDENTS = 3;
-    private static final double DESCOMPTE = 1.3;
+    private static final double RECARREC = 0.3;
 
     private String cif;
     private String contactePersonal;
@@ -24,15 +23,23 @@ public class Empresa extends Usuari
     public Empresa(String alies, String nom, String correu, String cif, String contacte)
     {
         super(alies, nom, correu);
-        this.cif = cif;
-        this.contactePersonal = contacte;
+        this.cif = validarText(cif, "CIF");
+        this.contactePersonal = validarText(contacte, "contacte personal");
     }
 
+    /**
+     * Retorna el CIF de l'empresa.
+     * @return  CIF de l'empresa
+     */
     public String getCif()
     {
         return cif;
     }
 
+    /**
+     * Retorna el contacte personal de l'empresa.
+     * @return  contacte personal de l'empresa
+     */
     public String getContactePersonal()
     {
         return contactePersonal;
@@ -41,7 +48,7 @@ public class Empresa extends Usuari
     @Override
     public String getTipus()
     {
-        return "Empresa";
+        return TIPUS;
     }
 
     @Override
@@ -53,7 +60,7 @@ public class Empresa extends Usuari
     @Override
     public double calcularImportFinal(double costBase)
     {
-        return costBase * (1 - DESCOMPTE);
+        return costBase * (1 + RECARREC);
     }
 
     @Override 
