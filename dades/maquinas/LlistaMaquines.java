@@ -15,8 +15,8 @@ public class LlistaMaquines {
      * @param capacitat capacitat de la llista
      */
     public LlistaMaquines(int capacitat) {
-        if(capacitat < 0) {
-            throw new IllegalArgumentException("La capacidad debe ser positiva");
+        if(capacitat <= 0) {
+            throw new IllegalArgumentException("La capacidad debe ser mayor a 0");
         }
         llista = new Maquina[capacitat];
         numMaquines = 0;
@@ -69,7 +69,7 @@ public class LlistaMaquines {
      */
     public int posicioInsercio(String id) {
         int i = 0;
-        while (i < numMaquines && llista[i].getId().compareToIgnoreCase(id) < 0) {
+        while (i < numMaquines && llista[i].getId().compareTo(id) < 0) {
             i++;
         }
         return i;
@@ -82,10 +82,7 @@ public class LlistaMaquines {
      */
     public Maquina cercarMaquina(String codi) {
         int pos = posicioInsercio(codi);
-        if (pos < numMaquines && llista[pos].getId().equalsIgnoreCase(codi)) {
-            return llista[pos];
-        }
-        return null; // Retorna null si no es troba la màquina
+        return (pos >= 0) ? llista[pos] : null;
     }
 
     /**
@@ -100,7 +97,7 @@ public class LlistaMaquines {
             throw new ListaLlenaException("La llista de màquines està plena");
         }
         int pos = posicioInsercio(maquina.getId());
-        if (pos < numMaquines && llista[pos].getId().equalsIgnoreCase(maquina.getId())) {
+        if (pos < numMaquines && llista[pos].getId().equals(maquina.getId())) {
             throw new CodigoRepetidoException("Ja existeix la màquina " + maquina.getId());
         }
         for (int i = numMaquines; i > pos; i--) {
@@ -117,7 +114,7 @@ public class LlistaMaquines {
      */
     public void eliminarMaquina(String codi) throws MaquinaNoEncontradaException {
         int pos = posicioInsercio(codi);
-        if (pos >= numMaquines || !llista[pos].getId().equalsIgnoreCase(codi)) {
+        if (pos >= numMaquines || !llista[pos].getId().equals(codi)) {
             throw new MaquinaNoEncontradaException("No existeix la màquina " + codi);
         }
         for (int i = pos; i < numMaquines - 1; i++) {
@@ -135,7 +132,7 @@ public class LlistaMaquines {
     public LlistaMaquines filtrarPerLaboratori(String laboratori) {
         LlistaMaquines resultat = new LlistaMaquines(numMaquines);
         for (int i = 0; i < numMaquines; i++) {
-            if (llista[i].getLaboratori().equalsIgnoreCase(laboratori)) {
+            if (llista[i].getLaboratori().equals(laboratori)) {
                 resultat.llista[resultat.numMaquines++] = llista[i];
             }
         }
@@ -229,7 +226,7 @@ public class LlistaMaquines {
         }
         catch (FileNotFoundException e) {
             throw new IOException("Fitxer no trobat: " + nomFitxer, e);
-        } 
+        }
     }
 
     /**

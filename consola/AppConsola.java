@@ -5,8 +5,6 @@ import maquinas.*;
 import usuarios.*;
 import trabajos.*;
 
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Scanner;
 
@@ -20,125 +18,57 @@ public class AppConsola {
         LocalDateTime ara = LocalDateTime.now(); // para la opción 1
         // Inicializamos con fichero supongo
 
-        try {
-            llistaMaquines.carregarFitxer("ficheroMaquinas.txt");
-        } catch (FileNotFoundException e) {
-            System.out.println("El fichero de maquinas no se ha encontrado");
-        } catch (IOException e) {
-            System.out.println("Ha habido un problema abriendo el fichero de maquinas");
-        }
-        try {
-            llistaUsuaris.carregarFitxer("ficheroUsuarios.txt");
-        } catch (CodigoRepetidoException e) {
-            System.out.println(e.getMessage());
-        } catch (ListaLlenaException e) {
-            System.out.println(e.getMessage());
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-        }
-        try {
-            llistaTreballs.cargar("ficheroTrabajos.bin");
-        } catch (FileNotFoundException e) {
-            System.out.println("No se ha encontrado el fichero de trabajos");
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-        } catch (ClassNotFoundException e) {
-            System.out.println(e.getMessage());
-        } catch (ListaTrabajosLlenaException e) {
-            System.out.println(e.getMessage());
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
-
-        do {
-
-            mostraMenu();
-			opcion = Integer.parseInt(teclado.nextLine());
-
+        mostraMenu();
+        opcion = Integer.parseInt(teclado.nextLine());
+        while (opcion != 17) {
             switch(opcion) {
 
             case 1:
 
-                break;
             case 2:
 
-                break;
-            case 3: // añadir una nueva impresora 3D de filamento
+            case 3:
                 opcion3(llistaMaquines);
                 break;
-            case 4: // añadir una nueva impresora 3D de resina
+            case 4:
                 opcion4(llistaMaquines);
                 break;
-            case 5: // añadir una nueva cortadora láser
+            case 5:
                 opcion5(llistaMaquines);
                 break;
-            case 6: // mostrar datos de una máquina por su código
+            case 6:
                 opcion6(llistaTreballs, llistaMaquines);
                 break;
             case 7:
 
-                break;
             case 8: // añadir un trabajo a la lista
                 opcion8(llistaTreballs, llistaMaquines, llistaUsuaris, ara);
                 break;
-            case 9: // cancelar trabajo
-                opcion9(llistaTreballs);
-                break;
-            case 10:    // iniciar el siguiente trabajo de una máquina
-                opcion10(llistaMaquines, llistaTreballs, ara);
-                break;
-            case 11:    // finaliza el trabajo en curso de una máquina
-                opcion11(llistaMaquines, llistaTreballs, ara);
-                break;
+            case 9:
+
+            case 10:
+
+            case 11:
+
             case 12:
 
-                break;
             case 13:
 
-                break;
             case 14:
 
-                break;
             case 15:
 
-                break;
             case 16:
 
-                break;
             case 17:
-                do {
-                    System.out.println("Vols guardar els canvis? Si (0) o No (1)");
-                    opcion = Integer.parseInt(teclado.nextLine());
-                } while(opcion != 0 && opcion != 1);
-                if(opcion == 0) {
-                    try {
-                        llistaUsuaris.guardarFitxer("ficheroUsuarios.txt");
-                    } catch (IOException e) {
-                        System.out.println("Error guardant el fitxer de usuaris");
-                    }
-                    try {
-                        llistaMaquines.guardarFitxer("ficheroMaquinas.txt");
-                    } catch(IOException e) {
-                        System.out.println("Error guardant el fitxer de maquines");
-                    }
-                    try {
-                        llistaTreballs.guardar("ficheroTrabajos.bin");
-                    } catch (IOException e) {
-                        System.out.println("Error guardant el fitxer de treballs");
-                    } catch (IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
-                }
-                opcion = 17;
-                break;
 
             default:
                 System.out.println("Opcio inexistent");
             }
 
-        } while(opcion != 17);
+            mostraMenu();
+			opcion = Integer.parseInt(teclado.nextLine());
+        }
     }
 
     /**
@@ -146,22 +76,22 @@ public class AppConsola {
      */
     public static void mostraMenu() {
         System.out.println("\n\nOpcions del menu:");
-        System.out.println("\n\t1. Indicar la data del dia i hora actual.");
-        System.out.println("\n\t2. Mostrar les dades d'una llista.");
-        System.out.println("\n\t3. Afegir una nova impressora 3D de filament.");
-        System.out.println("\n\t4. Afegir una nova impressora 3D de resina.");
-        System.out.println("\n\t5. Afegir una nova talladora làser.");
-        System.out.println("\n\t6. Mostrar dades d'una màquina pel seu codi.");
-        System.out.println("\n\t7. Mostrar les dades d'un usuari pel seu àlies.");
-        System.out.println("\n\t8. Enviar treball a una maquina.");
-        System.out.println("\n\t9. Cancel·lar treball.");
-        System.out.println("\n\t10. Iniciar el següent treball d'una màquina.");
-        System.out.println("\n\t11. Finalitzar el treball en curs d'una màquina.");
-        System.out.println("\n\t12. Mostrar els treballs pendents d'un taller, agrupats per tipus de màquina.");
-        System.out.println("\n\t13. Calcular la factura mensual d'un usuari.");
-        System.out.println("\n\t14. Mostrar la recaptació del taller entre dues dates.");
-        System.out.println("\n\t15. Mostrar les hores d'ús de cada màquina entre dues dates.");
-        System.out.println("\n\t16. Calcular l'usuari d'un cert tipus que més hores ha fet servir una màquina.");
+        System.out.println("\n\t1. ");
+        System.out.println("\n\t2. ");
+        System.out.println("\n\t3. Afegir una nova impressora 3D de filament");
+        System.out.println("\n\t4. Afegir una nova impressora 3D de resina");
+        System.out.println("\n\t5. Afegir una nova talladora làser");
+        System.out.println("\n\t6. Mostrar dades d'una màquina pel seu codi");
+        System.out.println("\n\t7. ");
+        System.out.println("\n\t8. Enviar treball a una maquina");
+        System.out.println("\n\t9. ");
+        System.out.println("\n\t10. ");
+        System.out.println("\n\t11. ");
+        System.out.println("\n\t12. ");
+        System.out.println("\n\t13. ");
+        System.out.println("\n\t14. ");
+        System.out.println("\n\t15. ");
+        System.out.println("\n\t16. ");
         System.out.println("\n\t17. Sortir."); // Se podría añadir una opción para guardar los datos antes de salir
         System.out.print("\n\t\t\tIndica una opcio vàlida:\n");
     }
@@ -290,60 +220,33 @@ public class AppConsola {
      * @param llistaTreballs llista de treballs on es buscarà la màquina
      * @param llistaMaquines llista de màquines on es buscarà la màquina
      */
-    public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) {
-        Maquina maquina = null;
-        String codi = "";
-        boolean correcto = false;
-
-        // La màquina ha d'existir
-        while (!correcto) {
-            System.out.println("Indica el codi de la màquina:");
-            codi = teclado.nextLine();
-            try {
-                maquina = llistaMaquines.cercarMaquina(codi);
-                if (maquina == null) {
-                    throw new MaquinaNoEncontradaException("No existeix cap màquina amb aquest codi");
-                }
-                correcto = true;
-            } catch (MaquinaNoEncontradaException e) {
-                System.out.println("Error: " + e.getMessage());
-            }
-        }
+    public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) throws TrabajoInexistenteException, MaquinaNoEncontradaException, ListaTrabajosLlenaException {
+        double horasTotals = 0.0;
+        System.out.println("Indica el codi de la màquina:");
+        String codi = teclado.nextLine();
 
         System.out.println("Informació de la màquina:");
+        Maquina maquina = llistaMaquines.cercarMaquina(codi);
+        if (maquina == null) throw new MaquinaNoEncontradaException("No existeix cap màquina amb aquest codi"); // comprova que la màquina existeix
         System.out.println(maquina);
 
-        double horasAcumuladas = 0.0;
-
-        // Treball en curs (pot no existir)
         System.out.println("Treball en curs:");
         Treball treballEnCurs = llistaTreballs.getEnCurso(codi);
-        if (treballEnCurs != null) {
-            System.out.println(treballEnCurs);
-            horasAcumuladas += treballEnCurs.getDuracion();
-        } else {
-            System.out.println("No hi ha cap treball en curs per aquesta màquina");
-        }
+        if (treballEnCurs == null) throw new TrabajoInexistenteException("No hi ha cap treball en curs per aquesta màquina");
+        horasTotals += treballEnCurs.getDuracion();
+        System.out.println(treballEnCurs);
 
-        // Treballs pendents (poden no existir, independentment del treball en curs)
         System.out.println("Treballs pendents:");
-        try {
-            LlistaTreballs treballsPendents = llistaTreballs.getPendientesDeMaquina(codi);
-            if (treballsPendents.getNumTrabajos() == 0) {
-                System.out.println("No hi ha cap treball pendent per aquesta màquina");
-            } else {
-                for (int i = 0; i < treballsPendents.getNumTrabajos(); i++) {
-                    Treball treball = treballsPendents.getTrabajo(i);
-                    System.out.println(treball);
-                    System.out.println("Temps d'espera estimat: " + horasAcumuladas + "h");
-                    horasAcumuladas += treball.getDuracion();
-                }
+        LlistaTreballs treballsPendents = llistaTreballs.getPendientesDeMaquina(codi);
+        for (int i = 0; i < treballsPendents.getNumTrabajos(); i++) {
+            if (treballsPendents.getTrabajo(i) == null) {
+                throw new TrabajoInexistenteException("Error: trabajo nulo en la lista de trabajos pendientes");
             }
-        } catch (ListaTrabajosLlenaException e) {
-            System.out.println("Error: " + e.getMessage());
+            System.out.println(treballsPendents.getTrabajo(i));
+            System.out.println("Temp estimat: " + treballsPendents.getTrabajo(i).getDuracion() + "h");
+            horasTotals += treballsPendents.getTrabajo(i).getDuracion();
         }
-
-        System.out.println("Temps total estimat per acabar tots els treballs: " + horasAcumuladas + "h");
+        System.out.println("Temps total estimat per acabar tots els treballs, incloent el treball en curs: " + horasTotals + "h");
     }
 
     /**
@@ -501,15 +404,7 @@ public class AppConsola {
             System.out.println("Lista de trabajos llena");
             return;
         }       // si el usuario es nuevo, lo añade a la lista de usuarios
-        try {
-            if(!found) llistaUsuaris.afegir(usuario);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        } catch (ListaLlenaException e) {
-            System.out.println(e.getMessage());
-        } catch (CodigoRepetidoException e) {
-            System.out.println(e.getMessage());
-        }
+        if(!found) llistaUsuaris.afegir(usuario);
 
         try {
             System.out.println("Tiempo de espera: " +llistaTreballs.getHorasRestantes(codigo)+ "h");

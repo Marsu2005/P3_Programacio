@@ -1,7 +1,7 @@
 package excepciones;
 
 /**
- * Excepció que es llença quan s'intenta afegir un treball no vàlid a una llista
+ * Excepción que se lanza cuando se intenta añadir un trabajo no válido a una lista
  */
 public class TrabajoNoValidoException extends Exception {
     public TrabajoNoValidoException(String mensaje) {

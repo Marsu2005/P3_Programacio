@@ -1,167 +1,239 @@
 package usuarios;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 
-import excepciones.CodigoRepetidoException;
-import excepciones.ListaLlenaException;
+import excepciones.LlistaUsuarisElementDuplicat;
+import excepciones.LlistaUsuarisElementNoTrobat;
 
-public class LlistaUsuaris {
-    
-    private Usuari[] llista;
-    private int numElem;
+
+/**
+ * LlistaUsuaris: llista d'usuaris amb capacitat dinàmica.
+ * Els usuaris es guarden ordenats per àlies.
+ */
+public class LlistaUsuaris
+{
+    private static final int CAPACITAT_INICIAL = 10;
+
+    private Usuari[] usuaris;
+    private int numUsuaris;
 
     /**
-     * Constructor que crea una nova instància de la classe LlistaUsuaris.
-     * @param mida és la mida de la llista
-     * @throws IllegalArgumentException si la mida no és major a 0
+     * Crea una llista d'usuaris buida amb CAPACITAT_INICIAL.
      */
-    public LlistaUsuaris(int mida) throws IllegalArgumentException{
-        if(mida <= 0) throw new IllegalArgumentException("la mida ha de ser major a 0");
-        llista = new Usuari[mida];
-        numElem = 0;
+    public LlistaUsuaris()
+    {
+        usuaris = new Usuari[CAPACITAT_INICIAL];
+        numUsuaris = 0;
     }
 
     /**
-     * Inserta un nou usuari en la llista d'usuaris en la posició indicada
-     * @param u instància d'usuari que es vol afegir
-     * @param pos posició on es vol insertar l'usuari
-     * @throws ListaLlenaException si la llista ja està plena i no caben nous usuaris
+     * Retorna el nombre d'usuaris de la llista.
+     * @return  nombre d'usuaris de la llista
      */
-    private void insertar(Usuari u, int pos) throws ListaLlenaException{
-        if(numElem == llista.length) throw new ListaLlenaException("la llista esta plena");
-        for(int i = numElem - 1; i >= pos; i--) {
-            llista[i+1] = llista[i];
+    public int getNumUsuaris()
+    {
+        return numUsuaris;
+    }
+
+    /**
+     * Retorna l'usuari que ocupa una posició (ordenats per àlies).
+     * @param i posició, entre 0 i getNumUsuaris() - 1
+     * @return  l'usuari d'aquesta posició
+     * @throws IndexOutOfBoundsException    si la posició no és vàlida
+     */
+    public Usuari getUsuari(int i)
+    {
+        if (i < 0 || i >= numUsuaris)
+        {
+            throw new IndexOutOfBoundsException("Posició fora de rang: " + i);
         }
-        llista[pos] = u.copia();
-        numElem++;
+        return usuaris[i];
     }
 
     /**
-     * Afegeix un nou usuari a la llista en ordre alfabètic
-     * @param u usuari que es vol afegir
-     * @throws IllegalArgumentException si l'instància de Usuari es null
-     * @throws ListaLlenaException si la llista ja és plena
-     * @throws CodigoRepetidoException si l'usuari ja està a la llista
+     * Retorna tots els usuaris del tipus indicat, en ordre alfabètic.
+     * @param tipus Estudiant.TIPUS, Investigador.TIPUS o Empresa.TIPUS
+     * @return array amb els usuaris d'aquest tipus (buit si no n'hi ha)
      */
-    public void afegir(Usuari u) throws IllegalArgumentException, ListaLlenaException, CodigoRepetidoException {
-        if(u == null) throw new IllegalArgumentException("Usuari null");
-        int i = 0;
-        while(i < numElem && u.getAlies().compareTo(llista[i].getAlies()) > 0) {
-            i++;
-        }
-        if(i < numElem && llista[i].getAlies().equals(u.getAlies())) throw new CodigoRepetidoException("l'usuari ja esta a la llista");
-        insertar(u, i);
-    }
-
-    /**
-     * Getter
-     * @return quantitat d'usuaris guardats a la llista
-     */
-    public int getNumUsuaris() {
-        return numElem;
-    }
-
-    /**
-     * Retorna una còpia de la instància de l'usuari guardat a la posició indicada
-     * @param pos posició de l'usuari que es vol
-     * @return copia de la instància de l'usuari que es vol
-     */
-    public Usuari getUsuari(int pos) {
-        if(pos < 0 || pos >= numElem) throw new IllegalArgumentException("la posició no existeix a la llsita");
-        return llista[pos].copia();
-    }
-
-    /**
-     * Comprova si la llista està plena
-     * @return true si està plena, false si no
-     */
-    public boolean esPlena() {
-        return numElem == llista.length;
-    }
-
-    /**
-     * Busca l'usuari amb l'àlies indicat per paràmetre
-     * @param alias àlies de l'usuari que es vol cercar
-     * @return copia de la instància de l'usuari, o null si no existeix
-     */
-    public Usuari cercarUsuari(String alias) {
-        if(alias == null) throw new IllegalArgumentException("Alies null");
-        int i = 0;
-        Usuari u = null;
-        while(i < numElem && u == null) {
-            if(llista[i].getAlies().equals(alias)) {
-                u = llista[i].copia();
-            } else {
-                i++;
+    public Usuari[] getUsuarisPerTipus(String tipus)
+    {
+        int quants = 0;
+        for (int i = 0; i < numUsuaris; i++)
+        {
+            if (usuaris[i].getTipus().equals(tipus))
+            {
+                quants++;
             }
         }
-        return u;
-    }
-
-    /**
-     * Retorna una subllista amb tots els usuaris d'un determinat tipus especificat per paràmetre
-     * @param tipus tipus d'usuari del que es vol la subllista
-     * @return instància de la classe LlistaUsuaris amb tots els usuaris del tipus especificat
-     * @throws IllegalArgumentException si el tipus és null
-     * @throws ListaLlenaException si la subllista es plena
-     * @throws CodigoRepetidoException si s'intenta afegir un usuari repetit a la subllista
-     */
-    public LlistaUsuaris getUsuarisTipus(String tipus) throws IllegalArgumentException, ListaLlenaException, CodigoRepetidoException{
-        if(tipus == null) throw new IllegalArgumentException("tipus null");
-        LlistaUsuaris subllista = new LlistaUsuaris(llista.length);
-        for(int i = 0; i < numElem; i++) {
-            if(llista[i].getTipus().equalsIgnoreCase(tipus)) {
-                subllista.afegir(llista[i]);
+        Usuari[] resultat = new Usuari[quants];
+        int j = 0;
+        for (int i = 0; i < numUsuaris; i++)
+        {
+            if (usuaris[i].getTipus().equals(tipus))
+            {
+                resultat[j] = usuaris[i];
+                j++;
             }
         }
-        return subllista;
+        return resultat;
     }
 
     /**
-     * ToString
-     * @return instància de la classe String amb tota la informació de la llista
+     * Amplia la capacitat de la llista duplicant-la.
      */
-    public String toString() {
-        String txt = "Llista d'usuaris:\n";
-        for(int i = 0; i < numElem; i++) {
-            txt += llista[i] + "\n";
+    private void ampliar()
+    {
+        Usuari[] nou = new Usuari[usuaris.length * 2];
+        for (int i = 0; i < numUsuaris; i++)
+        {
+            nou[i] = usuaris[i];
         }
-        return txt;
+        usuaris = nou;
     }
 
     /**
-     * Guarda tota la llista d'usuaris en un fitxer de text
-     * @param nomFitxer nom del fitxer de text
-     * @throws IOException si hi ha algun problema amb el fitxer
+     * Indica si hi ha un usuari amb aquest àlies.
+     * @param alies  àlies a cercar
+     * @return true si existeix, false si no
      */
-    public void guardarFitxer(String nomFitxer) throws IOException {
-        if (nomFitxer == null) throw new IllegalArgumentException("Nom del fitxer null");
-        BufferedWriter bw = new BufferedWriter(new FileWriter(nomFitxer));
-        for (int i = 0; i < numElem; i++) {
-            bw.write(llista[i].aLiniaFitxer());
-            bw.newLine();
-        }
-        bw.close();
+    public boolean existeix(String alies)
+    {
+        return alies != null && cercarPosicio(alies) >= 0;
     }
 
     /**
-     * Carrega tota la informació des d'un fitxer fins a la llista d'usuaris
-     * @param nomFitxer nom del fitxer
-     * @throws CodigoRepetidoException si hi ha dos usuaris amb el mateix àlies
-     * @throws ListaLlenaException si la llista es massa petita
-     * @throws IllegalArgumentException si el nom del fitxer es null
-     * @throws IOException si hi ha algun problema amb el manegament del fitxer
+     * Cerca un usuari per àlies i el retorna.
+     * @param alies     àlies a cercar
+     * @return          l'usuari amb aquest àlies
+     * @throws LlistaUsuarisElementNoTrobat si l'àlies és null o si no hi ha cap usuari amb aquest àlies
      */
-    public void carregarFitxer(String nomFitxer) throws CodigoRepetidoException, ListaLlenaException, IllegalArgumentException, IOException {
-        if(nomFitxer == null) throw new IllegalArgumentException("nom fitxer null");
-        BufferedReader br = new BufferedReader(new FileReader(nomFitxer));
-        String linia = br.readLine();
-        while(linia != null) {
-            afegir(Usuari.deLiniaFitxer(linia));
-            linia = br.readLine();
+    public Usuari cercar(String alies) throws LlistaUsuarisElementNoTrobat
+    {
+        int pos = -1;
+
+        if (alies != null)
+        {
+            pos = cercarPosicio(alies);
         }
-        br.close();
+
+        if (pos < 0)
+        {
+            throw new LlistaUsuarisElementNoTrobat(
+                "No existeix cap usuari amb àlies " + alies);
+        }
+
+        return usuaris[pos];
     }
 
+    /**
+     * Cerca un usuari per àlies recorrent la llista.
+     * @param alies     àlies a cercar
+     * @return  la posició de l'usuari, o -1 si no hi és
+     */
+    private int cercarPosicio(String alies)
+    {
+        for (int i = 0; i < numUsuaris; i++)
+        {
+            if (usuaris[i].getAlies().equals(alies))
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
 
+    /**
+     * Afegeix un usuari a la llista, mantenint l'ordre per àlies.
+     * @param u usuari a afegir
+     * @throws LlistaUsuarisElementDuplicat si ja hi ha un usuari amb el mateix àlies
+     * @throws IllegalArgumentException si l'usuari és null
+     */
+    public void afegir(Usuari u) throws LlistaUsuarisElementDuplicat
+    {
+        if (u == null)
+        {
+            throw new IllegalArgumentException("No es pot afegir un usuari null.");
+        }
+        if (cercarPosicio(u.getAlies()) >= 0)
+        {
+            throw new LlistaUsuarisElementDuplicat("Ja existeix un usuari amb àlies " + u.getAlies());
+        }
+        if (numUsuaris == usuaris.length)
+        {
+            ampliar();
+        }
+        int pos = 0;
+        while (pos < numUsuaris && usuaris[pos].getAlies().compareTo(u.getAlies()) < 0)
+        {
+            pos++;
+        }
+        for (int i = numUsuaris - 1; i >= pos; i--)
+        {
+            usuaris[i + 1] = usuaris[i];
+        }
+        usuaris[pos] = u;
+        numUsuaris++;
+    }
+
+    /**
+     * Carrega usuaris d'un fitxer de text. Les línies buides s'ignoren;
+     * les línies invàlides i els àlies duplicats es compten com a ignorats.
+     * Els usuaris carregats s'insereixen mantenint l'ordre per àlies.
+     * @param nomFitxer nom del fitxer a carregar
+     * @return  nombre de línies ignorades per errors
+     * @throws IOException  si el fitxer no existeix o hi ha un error d'entrada/sortida
+     */
+    public int carregarFitxer(String nomFitxer) throws IOException
+    {
+        if (nomFitxer == null)
+        {
+            throw new IllegalArgumentException("Nom del fitxer null");
+        }
+        int ignorades = 0;
+        try (BufferedReader br = new BufferedReader(new FileReader(nomFitxer)))
+        {
+            String linia;
+            while ((linia = br.readLine()) != null)
+            {
+                if (!linia.equals(""))
+                {
+                    try
+                    {
+                        afegir(Usuari.deLiniaFitxer(linia));
+                    }
+                    catch (IllegalArgumentException | LlistaUsuarisElementDuplicat e)
+                    {
+                        ignorades++;
+                    }
+                }
+            }
+        }
+        return ignorades;
+    }
+
+    /**
+     * Guarda tots els usuaris en un fitxer de text, sobreescrivint-ne el contingut.
+     * @param nomFitxer nom del fitxer on guardar la llista
+     * @throws IOException  si hi ha un error d'entrada/sortida
+     * @throws IllegalArgumentException si el nom del fitxer és null
+     */
+    public void guardarFitxer(String nomFitxer) throws IOException
+    {
+        if (nomFitxer == null)
+        {
+            throw new IllegalArgumentException("Nom del fitxer null");
+        }
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(nomFitxer)))
+        {
+            for (int i = 0; i < numUsuaris; i++)
+            {
+                bw.write(usuaris[i].aLiniaFitxer());
+                bw.newLine();
+            }
+        }
+    }
 }
