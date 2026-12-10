@@ -46,8 +46,6 @@ public class AppConsola {
             System.out.println(e.getMessage());
         } catch(ClassNotFoundException e) {
             System.out.println(e.getMessage());
-        } catch(CodigoRepetidoException e) {
-            System.out.println(e.getMessage());
         }
 
 
@@ -474,7 +472,13 @@ public class AppConsola {
             System.out.println("Lista de trabajos llena");
             return;
         }       // si el usuario es nuevo, lo añade a la lista de usuarios
-        if(!found) llistaUsuaris.afegir(usuario);
+        if(!found) {
+            try {
+                llistaUsuaris.afegir(usuario);
+            } catch (LlistaUsuarisElementDuplicat e) {
+                System.out.println(e.getMessage());
+            }
+        }
 
         try {
             System.out.println("Tiempo de espera: " +llistaTreballs.getHorasRestantes(codigo)+ "h");
