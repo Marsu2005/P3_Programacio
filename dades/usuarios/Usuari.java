@@ -180,4 +180,6 @@ public abstract class Usuari
     {
         return getTipus() + " " + alies + " (" + nom + ")";
     }
+
+    public abstract Usuari copia();
 }

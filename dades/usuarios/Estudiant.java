@@ -74,4 +74,8 @@ public class Estudiant extends Usuari
     {
         return ensenyament + SEPARADOR + anyInici;
     }
+
+    public Usuari copia() {
+        return new Estudiant(super.getAlies(), super.getNom(), super.getCorreu(), ensenyament, anyInici);
+    }
 }

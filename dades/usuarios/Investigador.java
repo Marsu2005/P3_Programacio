@@ -67,4 +67,8 @@ public class Investigador extends Usuari
     {
         return departament + SEPARADOR + codiProjecte;
     }
+
+    public Usuari copia() {
+        return new Investigador(super.getAlies(), super.getNom(), super.getCorreu(), departament, codiProjecte);
+    }
 }
