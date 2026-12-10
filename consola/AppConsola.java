@@ -290,33 +290,60 @@ public class AppConsola {
      * @param llistaTreballs llista de treballs on es buscarà la màquina
      * @param llistaMaquines llista de màquines on es buscarà la màquina
      */
-    public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) throws TrabajoInexistenteException, MaquinaNoEncontradaException, ListaTrabajosLlenaException {
-        double horasTotals = 0.0;
-        System.out.println("Indica el codi de la màquina:");
-        String codi = teclado.nextLine();
+    public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) {
+        Maquina maquina = null;
+        String codi = "";
+        boolean correcto = false;
+
+        // La màquina ha d'existir
+        while (!correcto) {
+            System.out.println("Indica el codi de la màquina:");
+            codi = teclado.nextLine();
+            try {
+                maquina = llistaMaquines.cercarMaquina(codi);
+                if (maquina == null) {
+                    throw new MaquinaNoEncontradaException("No existeix cap màquina amb aquest codi");
+                }
+                correcto = true;
+            } catch (MaquinaNoEncontradaException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+        }
 
         System.out.println("Informació de la màquina:");
-        Maquina maquina = llistaMaquines.cercarMaquina(codi);
-        if (maquina == null) throw new MaquinaNoEncontradaException("No existeix cap màquina amb aquest codi"); // comprova que la màquina existeix
         System.out.println(maquina);
 
+        double horasAcumuladas = 0.0;
+
+        // Treball en curs (pot no existir)
         System.out.println("Treball en curs:");
         Treball treballEnCurs = llistaTreballs.getEnCurso(codi);
-        if (treballEnCurs == null) throw new TrabajoInexistenteException("No hi ha cap treball en curs per aquesta màquina");
-        horasTotals += treballEnCurs.getDuracion();
-        System.out.println(treballEnCurs);
-
-        System.out.println("Treballs pendents:");
-        LlistaTreballs treballsPendents = llistaTreballs.getPendientesDeMaquina(codi);
-        for (int i = 0; i < treballsPendents.getNumTrabajos(); i++) {
-            if (treballsPendents.getTrabajo(i) == null) {
-                throw new TrabajoInexistenteException("Error: trabajo nulo en la lista de trabajos pendientes");
-            }
-            System.out.println(treballsPendents.getTrabajo(i));
-            System.out.println("Temp estimat: " + treballsPendents.getTrabajo(i).getDuracion() + "h");
-            horasTotals += treballsPendents.getTrabajo(i).getDuracion();
+        if (treballEnCurs != null) {
+            System.out.println(treballEnCurs);
+            horasAcumuladas += treballEnCurs.getDuracion();
+        } else {
+            System.out.println("No hi ha cap treball en curs per aquesta màquina");
         }
-        System.out.println("Temps total estimat per acabar tots els treballs, incloent el treball en curs: " + horasTotals + "h");
+
+        // Treballs pendents (poden no existir, independentment del treball en curs)
+        System.out.println("Treballs pendents:");
+        try {
+            LlistaTreballs treballsPendents = llistaTreballs.getPendientesDeMaquina(codi);
+            if (treballsPendents.getNumTrabajos() == 0) {
+                System.out.println("No hi ha cap treball pendent per aquesta màquina");
+            } else {
+                for (int i = 0; i < treballsPendents.getNumTrabajos(); i++) {
+                    Treball treball = treballsPendents.getTrabajo(i);
+                    System.out.println(treball);
+                    System.out.println("Temps d'espera estimat: " + horasAcumuladas + "h");
+                    horasAcumuladas += treball.getDuracion();
+                }
+            }
+        } catch (ListaTrabajosLlenaException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        System.out.println("Temps total estimat per acabar tots els treballs: " + horasAcumuladas + "h");
     }
 
     /**
