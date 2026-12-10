@@ -5,6 +5,8 @@ import maquinas.*;
 import usuarios.*;
 import trabajos.*;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Scanner;
 
@@ -13,20 +15,53 @@ public class AppConsola {
     public static void main(String[] args) {
         int opcion;
         LlistaMaquines llistaMaquines = new LlistaMaquines(100);
-        LlistaUsuaris llistaUsuaris = new LlistaUsuaris(100);
+        LlistaUsuaris llistaUsuaris = new LlistaUsuaris();
         LlistaTreballs llistaTreballs = new LlistaTreballs(100);
         LocalDateTime ara = LocalDateTime.now(); // para la opción 1
         // Inicializamos con fichero supongo
 
-        mostraMenu();
-        opcion = Integer.parseInt(teclado.nextLine());
-        while (opcion != 17) {
+        try {
+            llistaMaquines.carregarFitxer("ficheroMaquinas.txt");
+        } catch(FileNotFoundException e) {
+            System.out.println("Fitxer no trobar");
+        } catch(IOException e) {
+            System.out.println("Error obrint el fitxer");
+        }
+        try {
+            llistaUsuaris.carregarFitxer("ficheroUsuarios.txt");
+        } catch(FileNotFoundException e) {
+            System.out.println("Fitxer no trobat");
+        } catch(IOException e) {
+            System.out.println("Error obrint el fitxer");
+        }
+        try {
+            llistaTreballs.cargar("ficheroTrabajos.bin");
+        } catch(FileNotFoundException e) {
+            System.out.println("Fitxer no trobat");
+        } catch(IOException e) {
+            System.out.println("Error obrint el fitxer");
+        } catch(ListaTrabajosLlenaException e) {
+            System.out.println(e.getMessage());
+        } catch(IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } catch(ClassNotFoundException e) {
+            System.out.println(e.getMessage());
+        } catch(CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
+        }
+
+
+        do {
+
+            mostraMenu();
+            opcion = Integer.parseInt(teclado.nextLine());
+
             switch(opcion) {
 
             case 1:
-
+                break;
             case 2:
-
+                break;
             case 3:
                 opcion3(llistaMaquines);
                 break;
@@ -40,35 +75,70 @@ public class AppConsola {
                 opcion6(llistaTreballs, llistaMaquines);
                 break;
             case 7:
-
+                break;
             case 8: // añadir un trabajo a la lista
                 opcion8(llistaTreballs, llistaMaquines, llistaUsuaris, ara);
                 break;
-            case 9:
-
-            case 10:
-
-            case 11:
-
+            case 9: // cancelar trabajo
+                opcion9(llistaTreballs);
+                break;
+            case 10:    // inciar trabajo
+                opcion10(llistaMaquines, llistaTreballs, ara);
+                break;
+            case 11:    // finalizar trabajo
+                opcion11(llistaMaquines, llistaTreballs, ara);
+                break;
             case 12:
-
+                break;
             case 13:
-
+                break;
             case 14:
-
+                break;
             case 15:
-
+                break;
             case 16:
-
+                break;
             case 17:
+                System.out.println("Vols guardar els canvis? Si (0), No (1)");
+                int guardar = 0;
+                boolean correcte = false;
+                while(!correcte) {
+                    try {
+                        guardar = Integer.parseInt(teclado.nextLine());
+                        if(guardar != 0 && guardar != 1) throw new IllegalArgumentException();
+                        correcte = true;
+                    } catch(IllegalArgumentException e) {
+                        System.out.println("Introduir una opcio valida");
+                    }
+                }
+                if(guardar == 0) {
+                    try {
+                        llistaMaquines.guardarFitxer("ficheroMaquinas.txt");
+                    } catch(IOException e) {
+                        System.out.println("Error guardant el fitxer");
+                    }
+                    try {
+                        llistaUsuaris.guardarFitxer("ficheroUsuarios.txt");
+                    } catch(IOException e) {
+                        System.out.println("Error guardant el fitxer");
+                    } catch(IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                    }
+                    try {
+                        llistaTreballs.guardar("ficheroTrabajos.bin");
+                    } catch(IOException e) {
+                        System.out.println("Error guardant el fitxer");
+                    } catch(IllegalArgumentException e) {
+                        System.out.println(e.getMessage());
+                    }
+                } 
+                break;
 
             default:
                 System.out.println("Opcio inexistent");
             }
 
-            mostraMenu();
-			opcion = Integer.parseInt(teclado.nextLine());
-        }
+        } while (opcion != 17);
     }
 
     /**
