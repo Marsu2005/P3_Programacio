@@ -85,6 +85,22 @@ public class Ventana extends JFrame{
             lista.filtrarPerLaboratori(laboratorio);
         }
 
+        AccionMaquina accion = new AccionMaquina(this);
+        for(int i = 0; i < lista.getNumMaquines(); i++) {           // por cada máquina de la lista, crea un botón con su ID y sus trabajos pendientes
+            Maquina m = lista.getMaquina(i);
+            String id = m.getId();
+            int numPendientes = lt.getNumPendientesMaquina(id);
+            JButton boton = new JButton(id+ " - "  +numPendientes+ " pendientes");
+
+            if(lt.getEnCurso(id) != null) {
+                boton.setBackground(Color.GREEN);
+            } else {
+                boton.setBackground(Color.GRAY);
+            }
+            boton.addActionListener(accion);
+            panelMaquinas.add(boton);
+        }
+
         panelMaquinas.revalidate();
         panelMaquinas.repaint();
     }
