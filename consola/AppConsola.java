@@ -13,7 +13,7 @@ import java.util.Scanner;
 public class AppConsola {
     static Scanner teclado = new Scanner(System.in);
     public static void main(String[] args) {
-        int opcion;
+        int opcion = 0;
         LlistaMaquines llistaMaquines = new LlistaMaquines(100);
         LlistaUsuaris llistaUsuaris = new LlistaUsuaris();
         LlistaTreballs llistaTreballs = new LlistaTreballs(100);
@@ -48,12 +48,22 @@ public class AppConsola {
             System.out.println(e.getMessage());
         }
 
+        boolean correcte;
 
         do {
 
             mostraMenu();
-            opcion = Integer.parseInt(teclado.nextLine());
-
+            correcte = false;
+            while(!correcte) {
+                try {
+                    opcion = Integer.parseInt(teclado.nextLine());
+                    if(opcion < 1 || opcion > 17) throw new IllegalArgumentException();
+                    correcte = true;
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Indica una opcio valida");
+                }
+            }
+            
             switch(opcion) {
 
             case 1:
@@ -99,7 +109,7 @@ public class AppConsola {
             case 17:
                 System.out.println("Vols guardar els canvis? Si (0), No (1)");
                 int guardar = 0;
-                boolean correcte = false;
+                correcte = false;
                 while(!correcte) {
                     try {
                         guardar = Integer.parseInt(teclado.nextLine());
