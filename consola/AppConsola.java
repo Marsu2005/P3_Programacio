@@ -121,19 +121,19 @@ public class AppConsola {
                 }
                 if(guardar == 0) {
                     try {
-                        llistaMaquines.guardarFitxer("ficheroMaquinas.txt");
+                        llistaMaquines.guardarFitxer("maquinas.txt");
                     } catch(IOException e) {
                         System.out.println("Error guardant el fitxer");
                     }
                     try {
-                        llistaUsuaris.guardarFitxer("ficheroUsuarios.txt");
+                        llistaUsuaris.guardarFitxer("usuarios.txt");
                     } catch(IOException e) {
                         System.out.println("Error guardant el fitxer");
                     } catch(IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
                     try {
-                        llistaTreballs.guardar("ficheroTrabajos.bin");
+                        llistaTreballs.guardar("trabajos.dat");
                     } catch(IOException e) {
                         System.out.println("Error guardant el fitxer");
                     } catch(IllegalArgumentException e) {
