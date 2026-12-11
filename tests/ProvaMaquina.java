@@ -99,7 +99,7 @@ public class ProvaMaquina {
         ImpressoraResina r = new ImpressoraResina("R01", "Form 3", "Lab 2", 1000, 50);
 
         System.out.println("Esperado: R01; Obtenido: " + r.getId());
-        System.out.println("Esperado: 1000.0; Obtenido: " + r.getCapacidaTanque());
+        System.out.println("Esperado: 1000.0; Obtenido: " + r.getCapacidadTanque());
         System.out.println("Esperado: 50.0; Obtenido: " + r.getResolucion());
 
         // coste: 2h * 2.5 + 30ml * 0.15 = 9.5

@@ -38,7 +38,7 @@ public class ImpressoraResina extends Maquina {
      * Getters de la clase ImpresoraResina
      * @return capacidad del tanque y resolución de la impresora
      */
-    public double getCapacidaTanque() { return capacidadTanque; }
+    public double getCapacidadTanque() { return capacidadTanque; }
     public double getResolucion() { return resolucion; }
 
     /**
@@ -47,6 +47,7 @@ public class ImpressoraResina extends Maquina {
      * @param cantidadDeMaterial cantidad de resina utilizada en ml
      * @return coste de la impresora: horas * precio por hora + ml * precio por ml
      */
+    @Override
     public double calcularCost(double horas, double cantidadDeMaterial) {
         return (horas * PREU_HORA) + (cantidadDeMaterial * PREU_MATERIAL);
     }
@@ -55,6 +56,7 @@ public class ImpressoraResina extends Maquina {
      * Método para obtener la duración máxima de un tabajao en la impresora
      * @return duración máxima en horas
      */
+    @Override
     public double getDuradaMaxima() {
         return DURADA_MAXIMA;
     }
@@ -65,7 +67,7 @@ public class ImpressoraResina extends Maquina {
      */
     @Override
     public String toFitxer() {
-        return ("ImpressorResina;" + getId() + ";" + getModel() + ";" + getLaboratori() + ";" + capacidadTanque + ";" + resolucion);
+        return ("ImpressoraResina;" + getId() + ";" + getModel() + ";" + getLaboratori() + ";" + capacidadTanque + ";" + resolucion);
     }
 
     /**
@@ -75,6 +77,7 @@ public class ImpressoraResina extends Maquina {
      * @param material material utilizado en el trabajo
      * @throws TrabajoNoValidoException si el trabajo no es válido
      */
+    @Override
     public void validarTreball(double horas, double cantidadDeMaterial, Treball.Material material) throws TrabajoNoValidoException {
         if (horas <= 0 || horas > DURADA_MAXIMA) {
             throw new TrabajoNoValidoException("Él número de horas debe estar entre 0  " + DURADA_MAXIMA + " horas.");

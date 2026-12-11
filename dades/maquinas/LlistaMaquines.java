@@ -210,7 +210,7 @@ public class LlistaMaquines {
                             break;
                         case "ImpressoraResina":
                             maquina = new ImpressoraResina(parts[1], parts[2], parts[3],
-                                Double.parseDouble(parts[4]), Integer.parseInt(parts[5]));
+                                Double.parseDouble(parts[4]), Double.parseDouble(parts[5]));
                             break;
                         case "TalladoraLaser":
                             maquina = new TalladoraLaser(parts[1], parts[2], parts[3],

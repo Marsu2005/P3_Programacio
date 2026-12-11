@@ -1,0 +1,10 @@
+ImpressoraFilament;F01;Prusa MK4;Lab1;250;210;220;1.75
+ImpressoraFilament;F02;Ender 3;Lab1;220;220;250;1.75
+ImpressoraFilament;F03;Bambu X1;Lab2;256;256;256;1.75
+ImpressoraFilament;F04;Prusa Mini;Lab3;180;180;180;1.75
+ImpressoraResina;R01;Form 3;Lab1;1000;25
+ImpressoraResina;R02;Saturn;Lab2;500;50
+ImpressoraResina;R03;Mars 4;Lab3;400;35
+TalladoraLaser;L01;Epilog;Lab2;60;600;400
+TalladoraLaser;L02;Trotec;Lab2;80;1000;600
+TalladoraLaser;L03;Glowforge;Lab3;45;500;300

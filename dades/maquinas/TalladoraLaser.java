@@ -29,7 +29,7 @@ public class TalladoraLaser extends Maquina {
     public TalladoraLaser(String id, String model, String lab, double potencia, double anchura, double profundiadad) {
         super(id, model, lab);
         // Se comprueba que los valores de la potencia, anchura y la profundidad sean válidos
-        if (potencia <= 0 || anchura <= 0 || profundiadad <= 0) throw new IllegalArgumentException("La capacidad del tanque y la resolución deben ser mayores a 0.");
+        if (potencia <= 0 || anchura <= 0 || profundiadad <= 0) throw new IllegalArgumentException("La potencia, anchura y profundidad deben ser mayores a 0.");
         this.potencia = potencia;
         this.anchura = anchura;
         this.profundidad = profundiadad;
@@ -93,7 +93,7 @@ public class TalladoraLaser extends Maquina {
             throw new TrabajoNoValidoException("Él número de horas debe estar entre 0  " + DURADA_MAXIMA + " horas.");
         }
         if (material != Treball.Material.NINGUNO) {
-            throw new TrabajoNoValidoException("El material debe ser MADERA o METAL para una talladora de láser.");
+            throw new TrabajoNoValidoException("No debe indicarse material.");
         }
     }
 
