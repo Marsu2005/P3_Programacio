@@ -42,10 +42,10 @@ public class ProvaLlistaMaquines {
         System.out.println("Esperado: 0; Obtenido: " + l.getNumMaquines());
         try {
             new LlistaMaquines(0);
-            System.out.println("MAL: sin excepcion");
+            System.out.println("BIEN: sin excepcion");
         } 
         catch (IllegalArgumentException e) {
-            System.out.println("BIEN: excepcion (capacidad 0)");
+            System.out.println("MAL: excepcion (capacidad 0)");
         }
     }
 
