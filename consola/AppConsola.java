@@ -21,21 +21,21 @@ public class AppConsola {
         // Inicializamos con fichero supongo
 
         try {
-            llistaMaquines.carregarFitxer("ficheroMaquinas.txt");
+            llistaMaquines.carregarFitxer("maquinas.txt");
         } catch(FileNotFoundException e) {
             System.out.println("Fitxer no trobar");
         } catch(IOException e) {
             System.out.println("Error obrint el fitxer");
         }
         try {
-            llistaUsuaris.carregarFitxer("ficheroUsuarios.txt");
+            llistaUsuaris.carregarFitxer("usuarios.txt");
         } catch(FileNotFoundException e) {
             System.out.println("Fitxer no trobat");
         } catch(IOException e) {
             System.out.println("Error obrint el fitxer");
         }
         try {
-            llistaTreballs.cargar("ficheroTrabajos.bin");
+            llistaTreballs.cargar("trabajos.dat");
         } catch(FileNotFoundException e) {
             System.out.println("Fitxer no trobat");
         } catch(IOException e) {
