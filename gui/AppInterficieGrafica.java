@@ -8,12 +8,14 @@ import javax.swing.JOptionPane;
 import excepciones.ListaTrabajosLlenaException;
 import maquinas.LlistaMaquines;
 import trabajos.LlistaTreballs;
+import usuarios.LlistaUsuaris;
 
 
 public class AppInterficieGrafica {
     
     private static final String FITXER_MAQUINES = "maquinas.txt";
     private static final String FITXER_TREBALLS = "trabajos.dat";
+    private static final String FITXER_USUARIS = "usuarios.txt";
 
     private static final int CAPACITAT_MAQUINES = 100;
     private static final int CAPACITAT_TREBALLS = 1000;
@@ -22,11 +24,13 @@ public class AppInterficieGrafica {
 
         LlistaMaquines lm = new LlistaMaquines(CAPACITAT_MAQUINES);
         LlistaTreballs lt = new LlistaTreballs(CAPACITAT_TREBALLS);
+        LlistaUsuaris lu = new LlistaUsuaris();
         boolean cargado = false;
 
         try {
             lm.carregarFitxer(FITXER_MAQUINES);
             lt.cargar(FITXER_TREBALLS);
+            lu.carregarFitxer(FITXER_USUARIS);
             cargado = true;
         }
         catch (FileNotFoundException e) {
@@ -39,7 +43,7 @@ public class AppInterficieGrafica {
             mostrarError("Hay más trabajos en el fichero de los que caben en la lista: " + e.getMessage());
         }
 
-        System.out.println(lm.getNumMaquines() + " maquinas, " + lt.getNumTrabajos() + " trabajos");
+        System.out.println(lm.getNumMaquines() + " maquinas, " + lt.getNumTrabajos() + " trabajos, " + lu.getNumUsuaris() + " usuarios.");
         if (cargado) {
             new Ventana("Taller", lm, lt);
         }

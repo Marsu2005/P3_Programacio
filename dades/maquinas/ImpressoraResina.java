@@ -17,7 +17,7 @@ public class ImpressoraResina extends Maquina {
     private double resolucion;       // micras
 
     /**
-     * Constructor de la clase ImpresoraResina
+     * Constructor de la clase ImpressoraResina
      * @param id código único de la impresora
      * @param model modelo de la impresora
      * @param lab laboratorio donde se encuentra la impresora
