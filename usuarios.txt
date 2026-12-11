@@ -1,0 +1,8 @@
+Estudiant;anna;Anna Puig;anna.puig@estudiants.urv.cat;Grau en Enginyeria Informatica;2024
+Investigador;joan;Joan Mas;joan.mas@urv.cat;DEEEA;PRJ-2026-002
+Estudiant;laura;Laura Vidal;laura.vidal@estudiants.urv.cat;Grau en Arquitectura;2025
+Empresa;makerco;MakerCo Tarragona SL;hola@makerco.cat;B43987654;Elena Serra
+Estudiant;marc;Marc Roig;marc.roig@estudiants.urv.cat;Grau en Enginyeria Mecanica;2023
+Investigador;nuria;Nuria Ferrer;nuria.ferrer@urv.cat;DEQ;PRJ-2025-031
+Investigador;pere;Pere Soler;pere.soler@urv.cat;DEIM;PRJ-2026-014
+Empresa;protolab;Protolab SL;info@protolab.cat;B43567890;Jordi Vila

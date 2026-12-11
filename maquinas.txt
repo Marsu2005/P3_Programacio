@@ -1,10 +1,12 @@
-ImpressoraFilament;F01;Prusa MK4;Lab1;250;210;220;1.75
-ImpressoraFilament;F02;Ender 3;Lab1;220;220;250;1.75
-ImpressoraFilament;F03;Bambu X1;Lab2;256;256;256;1.75
-ImpressoraFilament;F04;Prusa Mini;Lab3;180;180;180;1.75
-ImpressoraResina;R01;Form 3;Lab1;1000;25
-ImpressoraResina;R02;Saturn;Lab2;500;50
-ImpressoraResina;R03;Mars 4;Lab3;400;35
-TalladoraLaser;L01;Epilog;Lab2;60;600;400
-TalladoraLaser;L02;Trotec;Lab2;80;1000;600
-TalladoraLaser;L03;Glowforge;Lab3;45;500;300
+ImpressoraFilament;F01;Prusa MK4;Lab1;250.0;210.0;220.0;1.75
+ImpressoraFilament;F02;Ender 3 V3;Lab1;220.0;220.0;250.0;1.75
+ImpressoraFilament;F03;Bambu Lab X1;Lab2;256.0;256.0;256.0;1.75
+ImpressoraFilament;F04;Prusa Mini;Lab3;180.0;180.0;180.0;1.75
+TalladoraLaser;L01;Epilog Fusion Pro;Lab2;60.0;600.0;400.0
+TalladoraLaser;L02;Trotec Speedy 300;Lab2;80.0;726.0;432.0
+TalladoraLaser;L03;Glowforge Pro;Lab3;45.0;495.0;279.0
+TalladoraLaser;L04;xTool P2;Lab1;55.0;600.0;308.0
+ImpressoraResina;R01;Formlabs Form 3;Lab1;1000.0;25.0
+ImpressoraResina;R02;Elegoo Saturn 3;Lab2;500.0;28.0
+ImpressoraResina;R03;Anycubic Photon Mono;Lab3;300.0;35.0
+ImpressoraResina;R04;Formlabs Form 4;Lab2;800.0;25.0
