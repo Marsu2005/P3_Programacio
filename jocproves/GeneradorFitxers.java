@@ -55,75 +55,76 @@ public class GeneradorFitxers {
             lt.afegir(new Treball(8, "R01", "marta", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 1, 10, 0), 4, 200));
             lt.afegir(new Treball(9, "R01", "joan", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 1, 13, 0), 3, 150));
             lt.afegir(new Treball(10, "R02", "laura", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 2, 10, 0), 2, 80));
+            lt.afegir(new Treball(11, "R04", "makerco", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 3, 4, 0), 3, 100));
 
             // Láser
-            lt.afegir(new Treball(11, "L01", "pere", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 1, 9, 0), 1.5, 0));
-            lt.afegir(new Treball(12, "L02", "anna", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 9, 0), 1, 0));
-            lt.afegir(new Treball(13, "L02", "joan", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 10, 0), 2, 0));
-            lt.afegir(new Treball(14, "L02", "marta", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 11, 0), 0.5, 0));
+            lt.afegir(new Treball(12, "L01", "pere", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 1, 9, 0), 1.5, 0));
+            lt.afegir(new Treball(13, "L02", "anna", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 9, 0), 1, 0));
+            lt.afegir(new Treball(14, "L02", "joan", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 10, 0), 2, 0));
+            lt.afegir(new Treball(15, "L02", "marta", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 11, 0), 0.5, 0));
 
 
             // Trabajos de noviembre (todos finalizados)
             // Filamento
-            lt.afegir(new Treball(15, "F02", "laura", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 3, 9, 0), 3, 60));
-            lt.afegir(new Treball(16, "F02", "pere", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 5, 10, 0), 5, 100));
-            lt.afegir(new Treball(17, "F01", "anna", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 10, 9, 0), 4, 90));
-            lt.afegir(new Treball(18, "F03", "joan", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 12, 11, 0), 6, 150));
-            lt.afegir(new Treball(19, "F01", "marta", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 17, 8, 0), 2, 40));
-            lt.afegir(new Treball(27, "F03", "laura", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 20, 9, 0), 2, 30));
+            lt.afegir(new Treball(16, "F02", "laura", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 3, 9, 0), 3, 60));
+            lt.afegir(new Treball(17, "F02", "pere", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 5, 10, 0), 5, 100));
+            lt.afegir(new Treball(18, "F01", "anna", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 10, 9, 0), 4, 90));
+            lt.afegir(new Treball(19, "F03", "joan", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 12, 11, 0), 6, 150));
+            lt.afegir(new Treball(20, "F01", "marta", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 17, 8, 0), 2, 40));
+            lt.afegir(new Treball(28, "F03", "laura", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 20, 9, 0), 2, 30));
             
             // Resina
-            lt.afegir(new Treball(20, "R01", "laura", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 6, 10, 0), 3, 120));
-            lt.afegir(new Treball(21, "R02", "anna", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 13, 9, 0), 2, 70));
-            lt.afegir(new Treball(22, "R01", "marta", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 19, 14, 0), 4, 180));
+            lt.afegir(new Treball(21, "R01", "laura", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 6, 10, 0), 3, 120));
+            lt.afegir(new Treball(22, "R02", "anna", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 13, 9, 0), 2, 70));
+            lt.afegir(new Treball(23, "R01", "marta", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 19, 14, 0), 4, 180));
 
             // Láser
-            lt.afegir(new Treball(23, "L01", "pere", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 4, 10, 0), 1, 0));
-            lt.afegir(new Treball(24, "L02", "joan", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 18, 9, 0), 2, 0));
-            lt.afegir(new Treball(25, "L01", "anna", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 24, 12, 0), 1.5, 0));
-            lt.afegir(new Treball(26, "L02", "marta", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 26, 10, 0), 0.5, 0));
+            lt.afegir(new Treball(24, "L01", "pere", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 4, 10, 0), 1, 0));
+            lt.afegir(new Treball(25, "L02", "joan", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 18, 9, 0), 2, 0));
+            lt.afegir(new Treball(26, "L01", "anna", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 24, 12, 0), 1.5, 0));
+            lt.afegir(new Treball(27, "L02", "marta", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 26, 10, 0), 0.5, 0));
 
             // Se inician y se acaban los de noviembre, por orden de solicitud.
             // Esto lo hacemos antes de iniciar los de diciembre, porque iniciarSiguiente
             // coge siempre el primer trbajo pendiente de la máquina según la fecha de solicitud.
             // Máquina "F01"
-            lt.iniciarSiguiente("F01", LocalDateTime.of(2026, 11, 10, 9, 30));      // trabajo 17
+            lt.iniciarSiguiente("F01", LocalDateTime.of(2026, 11, 10, 9, 30));      // trabajo 18
             lt.finalizarEnCurso("F01", LocalDateTime.of(2026, 11, 10, 13, 30));
-            lt.iniciarSiguiente("F01", LocalDateTime.of(2026, 11, 17, 9, 0));       // trabajo 19
+            lt.iniciarSiguiente("F01", LocalDateTime.of(2026, 11, 17, 9, 0));       // trabajo 20
             lt.finalizarEnCurso("F01", LocalDateTime.of(2026, 11, 17, 11, 0));
 
             // Máquina "F02"
-            lt.iniciarSiguiente("F02", LocalDateTime.of(2026, 11, 3, 10, 0));       // trabajo 15
+            lt.iniciarSiguiente("F02", LocalDateTime.of(2026, 11, 3, 10, 0));       // trabajo 16
             lt.finalizarEnCurso("F02", LocalDateTime.of(2026, 11, 3, 13, 0));
-            lt.iniciarSiguiente("F02", LocalDateTime.of(2026, 11, 5, 11, 0));       // trabajo 16
+            lt.iniciarSiguiente("F02", LocalDateTime.of(2026, 11, 5, 11, 0));       // trabajo 17
             lt.finalizarEnCurso("F02", LocalDateTime.of(2026, 11, 5, 16, 0));
 
             // Máquina "F03"
-            lt.iniciarSiguiente("F03", LocalDateTime.of(2026, 11, 12, 12, 0));      // trabajo 18
+            lt.iniciarSiguiente("F03", LocalDateTime.of(2026, 11, 12, 12, 0));      // trabajo 19
             lt.finalizarEnCurso("F03", LocalDateTime.of(2026, 11, 12, 18, 0));
-            lt.iniciarSiguiente("F03", LocalDateTime.of(2026, 11, 20, 10, 0));      // trabajo 27
+            lt.iniciarSiguiente("F03", LocalDateTime.of(2026, 11, 20, 10, 0));      // trabajo 28
             lt.finalizarEnCurso("F03", LocalDateTime.of(2026, 11, 20, 12, 0));
 
             // Máquina "R01"
-            lt.iniciarSiguiente("R01", LocalDateTime.of(2026, 11, 6, 11, 0));       // trabajo 20
+            lt.iniciarSiguiente("R01", LocalDateTime.of(2026, 11, 6, 11, 0));       // trabajo 21
             lt.finalizarEnCurso("R01", LocalDateTime.of(2026, 11, 6, 14, 0));
-            lt.iniciarSiguiente("R01", LocalDateTime.of(2026, 11, 19, 15, 0));      // trabajo 22
+            lt.iniciarSiguiente("R01", LocalDateTime.of(2026, 11, 19, 15, 0));      // trabajo 23
             lt.finalizarEnCurso("R01", LocalDateTime.of(2026, 11, 19, 19, 0));
 
             // Máquina "R02"
-            lt.iniciarSiguiente("R02", LocalDateTime.of(2026, 11, 13, 10, 0));      // trabajo 21
+            lt.iniciarSiguiente("R02", LocalDateTime.of(2026, 11, 13, 10, 0));      // trabajo 22
             lt.finalizarEnCurso("R02", LocalDateTime.of(2026, 11, 13, 12, 0));
 
             // Máquina "L01"
-            lt.iniciarSiguiente("L01", LocalDateTime.of(2026, 11, 4, 10, 30));      // trabajo 23
+            lt.iniciarSiguiente("L01", LocalDateTime.of(2026, 11, 4, 10, 30));      // trabajo 24
             lt.finalizarEnCurso("L01", LocalDateTime.of(2026, 11, 4, 11, 30));
-            lt.iniciarSiguiente("L01", LocalDateTime.of(2026, 11, 24, 12, 30));     // trabajo 25
+            lt.iniciarSiguiente("L01", LocalDateTime.of(2026, 11, 24, 12, 30));     // trabajo 26
             lt.finalizarEnCurso("L01", LocalDateTime.of(2026, 11, 24, 14, 0));
 
             // Máquina "L02"
-            lt.iniciarSiguiente("L02", LocalDateTime.of(2026, 11, 18, 9, 30));      // trabajo 24
+            lt.iniciarSiguiente("L02", LocalDateTime.of(2026, 11, 18, 9, 30));      // trabajo 25
             lt.finalizarEnCurso("L02", LocalDateTime.of(2026, 11, 18, 11, 30));
-            lt.iniciarSiguiente("L02", LocalDateTime.of(2026, 11, 26, 10, 15));     // trabajo 26
+            lt.iniciarSiguiente("L02", LocalDateTime.of(2026, 11, 26, 10, 15));     // trabajo 27
             lt.finalizarEnCurso("L02", LocalDateTime.of(2026, 11, 26, 10, 45));
 
             // Diciembre
@@ -150,7 +151,8 @@ public class GeneradorFitxers {
             lu.afegir(new Estudiant("pere", "Pere Soler", "pere.soler@estudiants.urv.cat", "Grau en Enginyeria Mecànica", 2023));
 
             // Empresa
-            lu.afegir(new Empresa("marta", "Prototips Marta SL", "info@prototipsmarta.cat", "B43567890", "Marta Roca"));
+            lu.afegir(new Empresa("protomarta", "Prototips Marta SL", "info@prototipsmarta.cat", "B43567890", "Marta Roca"));
+            lu.afegir(new Empresa("makerco", "MakerCo Tarragona Company", "hola@makerco.cat", "B43987654", "Alba Serra"));
 
 
             // ============ MÁQUINAS ============
