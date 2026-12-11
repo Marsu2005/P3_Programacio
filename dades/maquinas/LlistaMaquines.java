@@ -16,7 +16,7 @@ public class LlistaMaquines {
      */
     public LlistaMaquines(int capacitat) {
         if(capacitat < 0) {
-            throw new IllegalArgumentException("La capacidad debe ser mayor a 0");
+            throw new IllegalArgumentException("La capacidad debe ser positiva");
         }
         llista = new Maquina[capacitat];
         numMaquines = 0;
