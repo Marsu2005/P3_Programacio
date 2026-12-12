@@ -22,7 +22,7 @@ public class AccionFiltro implements ActionListener{
             ventana.cambiarFiltroTipo("Resina");
         } else if(text.equals("Laser")) {
             ventana.cambiarFiltroTipo("Laser");
-        } else if(text.equals("Filtrar")) {
+        } else if(text.equals("Filtrar laboratorio")) {
             String nombreLab = ventana.getNombreLab().trim();       // trim() quita todos los espacios que puedan haber al final
             ventana.cambiarFiltroLab(nombreLab);
         }

@@ -51,7 +51,7 @@ public class Ventana extends JFrame{
         }
         nombreLab = new JTextField(10);
         panelFiltros.add(nombreLab);                    // añade el campo de texto para indicar el lab que se quiere filtrar
-        filtrarLab = new JButton("Filtrar");
+        filtrarLab = new JButton("Filtrar laboratorio");
         panelFiltros.add(filtrarLab);
         filtrarLab.addActionListener(accionFiltro);
         add(panelFiltros, BorderLayout.NORTH);
