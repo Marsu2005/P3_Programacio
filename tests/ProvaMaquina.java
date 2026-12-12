@@ -83,6 +83,32 @@ public class ProvaMaquina {
         esperaExcepcion(f, 5, 0, Treball.Material.FILAMENTO, "cantidad 0");
         esperaExcepcion(f, 5, 100, Treball.Material.RESINA, "material incorrecto");
 
+        // Constructor con valores incorrectos
+        try {
+            new ImpressoraFilament("F01", "Prusa MK4", "Lab1", 0, 220.0, 210.0, 1.75);
+            System.out.println("MAL: sin excepcion (amplada 0)");
+        } catch (IllegalArgumentException e) {
+            System.out.println("BIEN: excepcion (amplada 0)");
+        }
+        try {
+            new ImpressoraFilament("F01", "Prusa MK4", "Lab1", 210.0, -1, 220.0, 1.75);
+            System.out.println("MAL: sin excepcion (profunditat negativa)");
+        } catch (IllegalArgumentException e) {
+            System.out.println("BIEN: excepcion (profunditat negativa)");
+        }
+        try {
+            new ImpressoraFilament("F01", "Prusa MK4", "Lab1", 220.0, 220.0, 0, 1.75);
+            System.out.println("MAL: sin excepción (altura 0)");
+        } catch (IllegalArgumentException e) {
+            System.out.println("BIEN: excepcion (altura 0)");
+        }
+        try {
+            new ImpressoraFilament("F01", "Prusa MK4", "Lab1", 260.0, 250.0, 220.0, -2);
+            System.out.println("MAL: sin excepción (diametreFilament negatiu)");
+        } catch (IllegalArgumentException e) {
+            System.out.println("BIEN: excepción (diametreFilament negatiu)");
+        }
+
         System.out.println("Esperado: ImpressoraFilament;A01;Prusa MK4;Lab 1;250.0;210.0;220.0;1.75");
         System.out.println("Obtenido: " + f.toFitxer());
         System.out.println(f);
@@ -114,7 +140,7 @@ public class ProvaMaquina {
         esperaExcepcion(r, 2, 1500, Treball.Material.RESINA, "supera capacidad del tanque");
         esperaExcepcion(r, 2, 30, Treball.Material.FILAMENTO, "material incorrecto");
 
-        // constructor con valores no validos
+        // Constructor con valores no validos
         try {
             new ImpressoraResina("R02", "Form 3", "Lab 2", 0, 50);
             System.out.println("MAL: sin excepcion (capacidad 0)");

@@ -101,7 +101,7 @@ public class AppConsola {
                 opcion11(llistaMaquines, llistaTreballs, ara);
                 break;
             case 12:    // trabajos en espera por tipo de máquina
-                opcion12(llistaMaquines, llistaTreballs, ara);
+                opcion12(llistaTreballs, llistaMaquines, ara);
                 break;
             case 13:
                 break;
