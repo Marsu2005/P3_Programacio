@@ -8,8 +8,6 @@ import javax.swing.JOptionPane;
 import excepciones.ListaTrabajosLlenaException;
 import maquinas.LlistaMaquines;
 import trabajos.LlistaTreballs;
-import usuarios.LlistaUsuaris;
-
 
 public class AppInterficieGrafica {
     
@@ -23,7 +21,6 @@ public class AppInterficieGrafica {
 
         LlistaMaquines lm = new LlistaMaquines(CAPACITAT_MAQUINES);
         LlistaTreballs lt = new LlistaTreballs(CAPACITAT_TREBALLS);
-        LlistaUsuaris lu = new LlistaUsuaris();
         boolean cargado = false;
 
         try {
@@ -41,7 +38,7 @@ public class AppInterficieGrafica {
             mostrarError("Hay más trabajos en el fichero de los que caben en la lista: " + e.getMessage());
         }
 
-        System.out.println(lm.getNumMaquines() + " maquinas, " + lt.getNumTrabajos() + " trabajos, " + lu.getNumUsuaris() + " usuarios.");
+        System.out.println(lm.getNumMaquines() + " maquinas, " + lt.getNumTrabajos() + " trabajos.");
         if (cargado) {
             new Ventana("Taller", lm, lt);
         }
