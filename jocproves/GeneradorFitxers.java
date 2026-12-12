@@ -46,13 +46,13 @@ public class GeneradorFitxers {
             lt.afegir(new Treball(1, "F01", "anna", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 12, 1, 9, 0), 2, 50));
             lt.afegir(new Treball(2, "F01", "pere", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 12, 1, 10, 0), 3, 80));
             lt.afegir(new Treball(3, "F01", "joan", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 12, 1, 11, 0), 1, 10));
-            lt.afegir(new Treball(4, "F01", "marta", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 12, 1, 12, 0), 5, 120));
+            lt.afegir(new Treball(4, "F01", "protomarta", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 12, 1, 12, 0), 5, 120));
             lt.afegir(new Treball(5, "F02", "anna", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 12, 1, 9, 30), 4, 90));
             lt.afegir(new Treball(6, "F03", "laura", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 12, 2, 8, 0), 6, 150));
             lt.afegir(new Treball(7, "F03", "pere", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 12, 2, 9, 0), 2, 40));
 
             // Resina
-            lt.afegir(new Treball(8, "R01", "marta", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 1, 10, 0), 4, 200));
+            lt.afegir(new Treball(8, "R01", "protomarta", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 1, 10, 0), 4, 200));
             lt.afegir(new Treball(9, "R01", "joan", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 1, 13, 0), 3, 150));
             // Trabajo con código 29, pero solicitado antes que el 10 (debe salir antes en R02)
             lt.afegir(new Treball(29, "R02", "anna", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 1, 8, 0), 1, 40));
@@ -62,7 +62,7 @@ public class GeneradorFitxers {
             lt.afegir(new Treball(12, "L01", "pere", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 1, 9, 0), 1.5, 0));
             lt.afegir(new Treball(13, "L02", "anna", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 9, 0), 1, 0));
             lt.afegir(new Treball(14, "L02", "joan", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 10, 0), 2, 0));
-            lt.afegir(new Treball(15, "L02", "marta", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 11, 0), 0.5, 0));
+            lt.afegir(new Treball(15, "L02", "protomarta", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 11, 0), 0.5, 0));
             // Máquina en curso sin pendientes
             lt.afegir(new Treball(31, "L04", "makerco", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 13, 0), 1, 0));
 
@@ -72,7 +72,7 @@ public class GeneradorFitxers {
             lt.afegir(new Treball(17, "F02", "pere", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 5, 10, 0), 5, 100));
             lt.afegir(new Treball(18, "F01", "anna", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 10, 9, 0), 4, 90));
             lt.afegir(new Treball(19, "F03", "joan", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 12, 11, 0), 6, 150));
-            lt.afegir(new Treball(20, "F01", "marta", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 17, 8, 0), 2, 40));
+            lt.afegir(new Treball(20, "F01", "protomarta", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 17, 8, 0), 2, 40));
             lt.afegir(new Treball(28, "F03", "laura", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 20, 9, 0), 2, 30));
             // Caso en el que se cruza de mes (empieza 30/11, acaba 01/12)
             lt.afegir(new Treball(30, "F02", "joan", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 30, 20, 0), 4, 70));
@@ -80,7 +80,7 @@ public class GeneradorFitxers {
             // Resina
             lt.afegir(new Treball(21, "R01", "laura", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 6, 10, 0), 3, 120));
             lt.afegir(new Treball(22, "R02", "anna", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 13, 9, 0), 2, 70));
-            lt.afegir(new Treball(23, "R01", "marta", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 19, 14, 0), 4, 180));
+            lt.afegir(new Treball(23, "R01", "protomarta", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 19, 14, 0), 4, 180));
             // Pendiente antiguo
             lt.afegir(new Treball(11, "R04", "makerco", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 27, 10, 0), 3, 100));
             
@@ -88,7 +88,7 @@ public class GeneradorFitxers {
             lt.afegir(new Treball(24, "L01", "pere", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 4, 10, 0), 1, 0));
             lt.afegir(new Treball(25, "L02", "joan", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 18, 9, 0), 2, 0));
             lt.afegir(new Treball(26, "L01", "anna", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 24, 12, 0), 1.5, 0));
-            lt.afegir(new Treball(27, "L02", "marta", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 26, 10, 0), 0.5, 0));
+            lt.afegir(new Treball(27, "L02", "protomarta", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 26, 10, 0), 0.5, 0));
 
             // Se inician y se acaban los de noviembre, por orden de solicitud.
             // Esto lo hacemos antes de iniciar los de diciembre, porque iniciarSiguiente
@@ -182,7 +182,7 @@ public class GeneradorFitxers {
             lu.afegir(new Estudiant("pere", "Pere Soler", "pere.soler@estudiants.urv.cat", "Grau en Enginyeria Mecanica", 2023));
 
             // Empresa
-            lu.afegir(new Empresa("marta", "Prototips Marta SL", "info@prototipsmarta.cat", "B43567890", "Marta Roca"));
+            lu.afegir(new Empresa("protomarta", "Prototips Marta SL", "info@prototipsmarta.cat", "B43567890", "Marta Roca"));
             lu.afegir(new Empresa("makerco", "MakerCo Tarragona Company", "hola@makerco.cat", "B43987654", "Alba Serra"));
 
             lu.guardarFitxer(FITXER_USUARIS);
