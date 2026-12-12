@@ -100,7 +100,8 @@ public class AppConsola {
             case 11:    // finalizar trabajo
                 opcion11(llistaMaquines, llistaTreballs, ara);
                 break;
-            case 12:
+            case 12:    // trabajos en espera por tipo de máquina
+                opcion12(llistaMaquines, llistaTreballs, ara);
                 break;
             case 13:
                 break;
@@ -621,4 +622,51 @@ public class AppConsola {
             System.out.println(e.getMessage());
         }
     }
+
+    public static void opcion12(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LocalDateTime ara) {
+        LlistaTreballs enEspera;
+
+        try {
+            enEspera = llistaTreballs.getEnEspera();
+        } catch (ListaTrabajosLlenaException error) {
+            System.out.println(error.getMessage());
+            return;
+        }
+
+        for (int tipo = 0; tipo < 3; tipo++) {
+            if(tipo == 0) System.out.println("\nImpressores de Filament:");
+            if(tipo == 1) System.out.println("\nImpressores de Resina:");
+            if(tipo == 2) System.out.println("\nTalladoras Làser:");
+            boolean hayTrabajos = false;
+
+            for (int i = 0; i <enEspera.getNumTrabajos(); i++) {
+                Treball trabajo = enEspera.getTrabajo(i);
+                Maquina maquina = llistaMaquines.cercarMaquina(trabajo.getIdMaquina());
+                int tipoMaquina = -1;
+                if (maquina instanceof ImpressoraFilament) tipoMaquina = 0;
+                if (maquina instanceof ImpressoraResina) tipoMaquina = 1;
+                if (maquina instanceof TalladoraLaser) tipoMaquina = 2;
+
+                if (tipoMaquina == tipo) {
+                    hayTrabajos = true;
+                    System.out.println(trabajo);
+                    if(ara.isBefore(trabajo.getFechaSolicitud())) {
+                        System.out.println("\tSolicitado en una fecha posterior a la actual");
+                    } else {
+                        System.out.println("\tSolicitado hace "+ trabajo.getDiasEspera(ara) + " días");
+                    }
+                }
+            }
+            if (!hayTrabajos) {
+                System.out.println("No hay trabajos en espera");
+            }
+        }
+    }
+
+
+
+
+
+
+
 }
