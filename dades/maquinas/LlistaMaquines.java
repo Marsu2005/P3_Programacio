@@ -195,6 +195,7 @@ public class LlistaMaquines {
             String linea;
             int numLinia = 0;
             while ((linea = br.readLine()) != null) {
+                if (linea.isBlank()) continue; // evitamos que se lanze una excepción (IOException) cuando hay una línea en blanco
                 numLinia++;
                 String[] parts = linea.split(";");
                 if (parts.length < 3) {

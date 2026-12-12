@@ -54,17 +54,19 @@ public class GeneradorFitxers {
             // Resina
             lt.afegir(new Treball(8, "R01", "marta", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 1, 10, 0), 4, 200));
             lt.afegir(new Treball(9, "R01", "joan", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 1, 13, 0), 3, 150));
+            // Trabajo con código 29, pero solicitado antes que el 10 (debe salir antes en R02)
+            lt.afegir(new Treball(29, "R02", "anna", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 1, 8, 0), 1, 40));
             lt.afegir(new Treball(10, "R02", "laura", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 2, 10, 0), 2, 80));
-            lt.afegir(new Treball(11, "R04", "makerco", Treball.Material.RESINA, LocalDateTime.of(2026, 12, 3, 4, 0), 3, 100));
 
             // Láser
             lt.afegir(new Treball(12, "L01", "pere", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 1, 9, 0), 1.5, 0));
             lt.afegir(new Treball(13, "L02", "anna", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 9, 0), 1, 0));
             lt.afegir(new Treball(14, "L02", "joan", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 10, 0), 2, 0));
             lt.afegir(new Treball(15, "L02", "marta", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 11, 0), 0.5, 0));
+            // Máquina en curso sin pendientes
+            lt.afegir(new Treball(31, "L04", "makerco", Treball.Material.NINGUNO, LocalDateTime.of(2026, 12, 2, 13, 0), 1, 0));
 
-
-            // Trabajos de noviembre (todos finalizados)
+            // Trabajos de noviembre
             // Filamento
             lt.afegir(new Treball(16, "F02", "laura", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 3, 9, 0), 3, 60));
             lt.afegir(new Treball(17, "F02", "pere", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 5, 10, 0), 5, 100));
@@ -72,12 +74,16 @@ public class GeneradorFitxers {
             lt.afegir(new Treball(19, "F03", "joan", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 12, 11, 0), 6, 150));
             lt.afegir(new Treball(20, "F01", "marta", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 17, 8, 0), 2, 40));
             lt.afegir(new Treball(28, "F03", "laura", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 20, 9, 0), 2, 30));
-            
+            // Caso en el que se cruza de mes (empieza 30/11, acaba 01/12)
+            lt.afegir(new Treball(30, "F02", "joan", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 11, 30, 20, 0), 4, 70));
+
             // Resina
             lt.afegir(new Treball(21, "R01", "laura", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 6, 10, 0), 3, 120));
             lt.afegir(new Treball(22, "R02", "anna", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 13, 9, 0), 2, 70));
             lt.afegir(new Treball(23, "R01", "marta", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 19, 14, 0), 4, 180));
-
+            // Pendiente antiguo
+            lt.afegir(new Treball(11, "R04", "makerco", Treball.Material.RESINA, LocalDateTime.of(2026, 11, 27, 10, 0), 3, 100));
+            
             // Láser
             lt.afegir(new Treball(24, "L01", "pere", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 4, 10, 0), 1, 0));
             lt.afegir(new Treball(25, "L02", "joan", Treball.Material.NINGUNO, LocalDateTime.of(2026, 11, 18, 9, 0), 2, 0));
@@ -98,6 +104,8 @@ public class GeneradorFitxers {
             lt.finalizarEnCurso("F02", LocalDateTime.of(2026, 11, 3, 13, 0));
             lt.iniciarSiguiente("F02", LocalDateTime.of(2026, 11, 5, 11, 0));       // trabajo 17
             lt.finalizarEnCurso("F02", LocalDateTime.of(2026, 11, 5, 16, 0));
+            lt.iniciarSiguiente("F02", LocalDateTime.of(2026, 11, 30, 22, 0));      // trabajo 30
+            lt.finalizarEnCurso("F02", LocalDateTime.of(2026, 12, 1, 2, 0));
 
             // Máquina "F03"
             lt.iniciarSiguiente("F03", LocalDateTime.of(2026, 11, 12, 12, 0));      // trabajo 19
@@ -133,6 +141,7 @@ public class GeneradorFitxers {
             lt.iniciarSiguiente("F03", LocalDateTime.of(2026, 12, 2, 10, 0));
             lt.iniciarSiguiente("R01", LocalDateTime.of(2026, 12, 2, 9, 0));
             lt.iniciarSiguiente("L02", LocalDateTime.of(2026, 12, 2, 12, 0));
+            lt.iniciarSiguiente("L04", LocalDateTime.of(2026, 12, 2, 14, 0));       // en curso, sin pendientes
 
             // Trabajos que se inician y se acaban (quedan como acabados)
             lt.iniciarSiguiente("F02", LocalDateTime.of(2026, 12, 2, 8, 0));
@@ -140,7 +149,29 @@ public class GeneradorFitxers {
             lt.iniciarSiguiente("L01", LocalDateTime.of(2026, 12, 1, 10, 0));
             lt.finalizarEnCurso("L01", LocalDateTime.of(2026, 12, 1, 11, 30));
 
+            lt.guardar(FITXER_TREBALLS);
+            System.out.println("Fichero " + FITXER_TREBALLS + " generado con " + lt.getNumTrabajos() + " trabajos.");
+        }
+        catch (ListaTrabajosLlenaException e) {
+            System.out.println("La lista de trabajos está llena: " + e.getMessage());
+        }
+        catch (EstadoTrabajoIncorrectoException e) {
+            System.out.println("Estado de trabajo incorrecto: " + e.getMessage());
+        } 
+        catch (MaquinaSaturadaException e) {
+            System.out.println("La máquina ya tiene un trabajo en curso: " + e.getMessage());
+        }
+        catch (MaquinaVaciaException e) {
+            System.out.println("La máquina no tiene trabajos: " + e.getMessage());
+        }
+        catch (IOException e) {
+            System.out.println("Error al guardar el fichero: " + e.getMessage());
+        }
+        catch (IllegalArgumentException e) { 
+            System.out.println("Datos incorrectos: " + e.getMessage()); 
+        }
 
+        try {
             // ============ USUARIOS ============
             // Investigador
             lu.afegir(new Investigador("anna", "Anna Puig", "anna.puig@urv.cat", "DEIM", "PRJ-2026-014"));
@@ -148,18 +179,31 @@ public class GeneradorFitxers {
 
             // Estudiante
             lu.afegir(new Estudiant("laura", "Laura Vidal", "laura.vidal@estudiants.urv.cat", "Grau en Arquitectura", 2025));
-            lu.afegir(new Estudiant("pere", "Pere Soler", "pere.soler@estudiants.urv.cat", "Grau en Enginyeria Mecànica", 2023));
+            lu.afegir(new Estudiant("pere", "Pere Soler", "pere.soler@estudiants.urv.cat", "Grau en Enginyeria Mecanica", 2023));
 
             // Empresa
-            lu.afegir(new Empresa("protomarta", "Prototips Marta SL", "info@prototipsmarta.cat", "B43567890", "Marta Roca"));
+            lu.afegir(new Empresa("marta", "Prototips Marta SL", "info@prototipsmarta.cat", "B43567890", "Marta Roca"));
             lu.afegir(new Empresa("makerco", "MakerCo Tarragona Company", "hola@makerco.cat", "B43987654", "Alba Serra"));
 
+            lu.guardarFitxer(FITXER_USUARIS);
+            System.out.println("Fichero " + FITXER_USUARIS + " generado con " + lu.getNumUsuaris() + " usuarios.");
+        }
+        catch (LlistaUsuarisElementDuplicat e) {
+            System.out.println("Elemento de usuario duplicado: " + e.getMessage());
+        }
+        catch (IOException e) {
+            System.out.println("Error al guardar el fichero: " + e.getMessage());
+        }
+        catch (IllegalArgumentException e) { 
+            System.out.println("Datos incorrectos: " + e.getMessage()); 
+        }
 
+        try {
             // ============ MÁQUINAS ============
             // Filamento
             lm.afegirMaquina(new ImpressoraFilament("F01", "Prusa MK4", "Lab1", 250.0, 210.0, 220.0, 1.75));
             lm.afegirMaquina(new ImpressoraFilament("F02", "Ender 3 V3", "Lab1", 220.0, 220.0, 250.0, 1.75));
-            lm.afegirMaquina(new ImpressoraFilament("F03", "Bmabu Lab X1", "Lab2", 256.0, 256.0, 256.0, 1.75));
+            lm.afegirMaquina(new ImpressoraFilament("F03", "Bambu Lab X1", "Lab2", 256.0, 256.0, 256.0, 1.75));
             lm.afegirMaquina(new ImpressoraFilament("F04", "Prusa Mini", "Lab3", 180.0, 180.0, 180.0, 1.75));
 
             // Resina
@@ -174,29 +218,8 @@ public class GeneradorFitxers {
             lm.afegirMaquina(new TalladoraLaser("L03", "Glowforge Pro", "Lab3", 45.0, 495.0, 279.0));
             lm.afegirMaquina(new TalladoraLaser("L04", "xTool P2", "Lab1", 55.0, 600.0, 308.0));
 
-
-            // ============ FICHEROS ============
-            lt.guardar(FITXER_TREBALLS);
             lm.guardarFitxer(FITXER_MAQUINES);
-            lu.guardarFitxer(FITXER_USUARIS);
-            System.out.println("Fichero " + FITXER_TREBALLS + " generado con " + lt.getNumTrabajos() + " trabajos.");
             System.out.println("Fichero " + FITXER_MAQUINES + " generado con " + lm.getNumMaquines() + " máquinas.");
-            System.out.println("Fichero " + FITXER_USUARIS + " generado con " + lu.getNumUsuaris() + " usuarios.");
-        }
-        catch (ListaTrabajosLlenaException e) {
-            System.out.println("La lista de trabajos está llena: " + e.getMessage());
-        } 
-        catch (EstadoTrabajoIncorrectoException e) {
-            System.out.println("Estado de trabajo incorrecto: " + e.getMessage());
-        }
-        catch (MaquinaSaturadaException e) {
-            System.out.println("La máquina ya tiene un trabajo en curso: " + e.getMessage());
-        }
-        catch (MaquinaVaciaException e) {
-            System.out.println("La máquina no tiene trabajos: " + e.getMessage());
-        }
-        catch (LlistaUsuarisElementDuplicat e) {
-            System.out.println("Elemento de usuario duplicado: " + e.getMessage());
         }
         catch (CodigoRepetidoException e) {
             System.out.println("Código repetido en máquinas: " + e.getMessage());
@@ -206,6 +229,9 @@ public class GeneradorFitxers {
         }
         catch (IOException e) {
             System.out.println("Error al guardar el fichero: " + e.getMessage());
+        }
+        catch (IllegalArgumentException e) { 
+            System.out.println("Datos incorrectos: " + e.getMessage()); 
         }
     }
 }

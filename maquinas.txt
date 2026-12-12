@@ -1,6 +1,6 @@
 ImpressoraFilament;F01;Prusa MK4;Lab1;250.0;210.0;220.0;1.75
 ImpressoraFilament;F02;Ender 3 V3;Lab1;220.0;220.0;250.0;1.75
-ImpressoraFilament;F03;Bmabu Lab X1;Lab2;256.0;256.0;256.0;1.75
+ImpressoraFilament;F03;Bambu Lab X1;Lab2;256.0;256.0;256.0;1.75
 ImpressoraFilament;F04;Prusa Mini;Lab3;180.0;180.0;180.0;1.75
 TalladoraLaser;L01;Epilog Fusion Pro;Lab2;60.0;600.0;400.0
 TalladoraLaser;L02;Trotec Speedy 300;Lab2;80.0;726.0;432.0

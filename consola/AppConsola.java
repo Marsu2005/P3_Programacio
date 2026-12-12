@@ -12,6 +12,10 @@ import java.util.Scanner;
 
 public class AppConsola {
     static Scanner teclado = new Scanner(System.in);
+
+    private static final String FITXER_TREBALLS = "trabajos.dat";
+    private static final String FITXER_MAQUINES = "maquinas.txt";
+    private static final String FITXER_USUARIS = "usuarios.txt";
     public static void main(String[] args) {
         int opcion = 0;
         LlistaMaquines llistaMaquines = new LlistaMaquines(100);
@@ -21,21 +25,21 @@ public class AppConsola {
         // Inicializamos con fichero supongo
 
         try {
-            llistaMaquines.carregarFitxer("maquinas.txt");
+            llistaMaquines.carregarFitxer(FITXER_MAQUINES);
         } catch(FileNotFoundException e) {
             System.out.println("Fitxer no trobar");
         } catch(IOException e) {
             System.out.println("Error obrint el fitxer");
         }
         try {
-            llistaUsuaris.carregarFitxer("usuarios.txt");
+            llistaUsuaris.carregarFitxer(FITXER_USUARIS);
         } catch(FileNotFoundException e) {
             System.out.println("Fitxer no trobat");
         } catch(IOException e) {
             System.out.println("Error obrint el fitxer");
         }
         try {
-            llistaTreballs.cargar("trabajos.dat");
+            llistaTreballs.cargar(FITXER_TREBALLS);
         } catch(FileNotFoundException e) {
             System.out.println("Fitxer no trobat");
         } catch(IOException e) {
@@ -121,19 +125,19 @@ public class AppConsola {
                 }
                 if(guardar == 0) {
                     try {
-                        llistaMaquines.guardarFitxer("maquinas.txt");
+                        llistaMaquines.guardarFitxer(FITXER_MAQUINES);
                     } catch(IOException e) {
                         System.out.println("Error guardant el fitxer");
                     }
                     try {
-                        llistaUsuaris.guardarFitxer("usuarios.txt");
+                        llistaUsuaris.guardarFitxer(FITXER_USUARIS);
                     } catch(IOException e) {
                         System.out.println("Error guardant el fitxer");
                     } catch(IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
                     try {
-                        llistaTreballs.guardar("trabajos.dat");
+                        llistaTreballs.guardar(FITXER_TREBALLS);
                     } catch(IOException e) {
                         System.out.println("Error guardant el fitxer");
                     } catch(IllegalArgumentException e) {

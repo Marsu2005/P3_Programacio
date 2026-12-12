@@ -2,5 +2,5 @@ Investigador;anna;Anna Puig;anna.puig@urv.cat;DEIM;PRJ-2026-014
 Investigador;joan;Joan Mas;joan.mas@gmail.com;DEQ;PRJ-2025-031
 Estudiant;laura;Laura Vidal;laura.vidal@estudiants.urv.cat;Grau en Arquitectura;2025
 Empresa;makerco;MakerCo Tarragona Company;hola@makerco.cat;B43987654;Alba Serra
-Estudiant;pere;Pere Soler;pere.soler@estudiants.urv.cat;Grau en Enginyeria Mecànica;2023
-Empresa;protomarta;Prototips Marta SL;info@prototipsmarta.cat;B43567890;Marta Roca
+Empresa;marta;Prototips Marta SL;info@prototipsmarta.cat;B43567890;Marta Roca
+Estudiant;pere;Pere Soler;pere.soler@estudiants.urv.cat;Grau en Enginyeria Mecanica;2023

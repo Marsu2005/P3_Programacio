@@ -15,7 +15,6 @@ public class AppInterficieGrafica {
     
     private static final String FITXER_MAQUINES = "maquinas.txt";
     private static final String FITXER_TREBALLS = "trabajos.dat";
-    private static final String FITXER_USUARIS = "usuarios.txt";
 
     private static final int CAPACITAT_MAQUINES = 100;
     private static final int CAPACITAT_TREBALLS = 1000;
@@ -30,7 +29,6 @@ public class AppInterficieGrafica {
         try {
             lm.carregarFitxer(FITXER_MAQUINES);
             lt.cargar(FITXER_TREBALLS);
-            lu.carregarFitxer(FITXER_USUARIS);
             cargado = true;
         }
         catch (FileNotFoundException e) {
