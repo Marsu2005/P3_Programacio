@@ -49,7 +49,7 @@ public class ProvaProgramaGeneral {
 
         System.out.println("maquinas: " + lm.getNumMaquines() + " (tienen que ser 12)");
         System.out.println("usuarios: " + lu.getNumUsuaris() + " (tienen que ser 6)");
-        System.out.println("trabajos: " + lt.getNumTrabajos() + "  (tienen que ser 28)");
+        System.out.println("trabajos: " + lt.getNumTrabajos() + "  (tienen que ser 31)");
 
         // comprovar que tots els treballs tenen maquina i usuari
         int errores = 0;
@@ -112,7 +112,7 @@ public class ProvaProgramaGeneral {
         System.out.println("horas trabajo 3: " + lt.getHorasRestantes(3) + " (5.0)");
         System.out.println("horas trabajo 4: " + lt.getHorasRestantes(4) + " (6.0)");
         System.out.println("horas trabajo 15: " + lt.getHorasRestantes(15) + " (3.0)");
-        System.out.println("horas trabajo 10: " +lt.getHorasRestantes(10) + " (0.0)");
+        System.out.println("horas trabajo 10: " +lt.getHorasRestantes(10) + " (1.0)");
         System.out.println("en curso R02: " + lt.getEnCurso("R02") + " (null)");
         System.out.println("pendientes F04: " + lt.getNumPendientesMaquina("F04") + " (0)");
         System.out.println("buscar X99: " + lm.cercarMaquina("X99") + "  (null)");
@@ -122,7 +122,7 @@ public class ProvaProgramaGeneral {
         System.out.println("\n---- Opcion 7 - detalle usuario ----");
         System.out.println("laura: " + lt.getPendientesDeUsuario("laura").getNumTrabajos() + " pendientes (2)");
         System.out.println("protomarta: " + lt.getPendientesDeUsuario("protomarta").getNumTrabajos() + " pendietes (3)");
-        System.out.println("makerco: " + lt.getPendientesDeUsuario("makerco").getNumTrabajos() + " pendientes (1)");
+        System.out.println("makerco: " + lt.getPendientesDeUsuario("makerco").getNumTrabajos() + " pendientes (2)");
 
         // xavi encara no esta
         try {
@@ -135,10 +135,10 @@ public class ProvaProgramaGeneral {
     static void pruebaPendientes() throws Exception {
         System.out.println("\n---- Opcion 12 - pendientes del taller ----");
         LlistaTreballs p = lt.getPendientes();
-        System.out.println("total pendientes: " + p.getNumTrabajos() + " (13)");
+        System.out.println("total pendientes: " + p.getNumTrabajos() + " (15)");
         System.out.println("dias espera 1: " + lt.buscarTrabajo(1).getDiasEspera(hoy) + " (4)");
         System.out.println("dias espera 3: " + lt.buscarTrabajo(3).getDiasEspera(hoy) + " (3)");
-        System.out.println("dias espera 11: " + lt.buscarTrabajo(11).getDiasEspera(hoy) + " (2)");
+        System.out.println("dias espera 11: " + lt.buscarTrabajo(11).getDiasEspera(hoy) + " (8)");
     }
 
     // total de la facutra de un usuario
@@ -214,7 +214,7 @@ public class ProvaProgramaGeneral {
         a = LocalDateTime.of(2026, 12, 1, 0, 0);
         b = LocalDateTime.of(2026, 12, 31, 23, 59);
         System.out.println("diciembre:");
-        System.out.println("  F02 " + lt.getHorasUsoMaquina("F02", a, b) + " (4.0)");
+        System.out.println("  F02 " + lt.getHorasUsoMaquina("F02", a, b) + " (8.0)");
         System.out.println("  L01 " + lt.getHorasUsoMaquina("L01", a, b) + " (1.5)");
     }
 
@@ -235,7 +235,7 @@ public class ProvaProgramaGeneral {
     static void pruebaMasHoras() {
         System.out.println("\n---- Opcion 16 - usuario con mas horas ----");
         System.out.println("estudiante: " + elQueMas(Estudiant.TIPUS) + "  -> laura (8.0 h)");
-        System.out.println("investigador: " + elQueMas(Investigador.TIPUS) + " -> anna (11.5 h)");
+        System.out.println("investigador: " + elQueMas(Investigador.TIPUS) + " -> joan (12.0 h)");
         System.out.println("empresa: " + elQueMas(Empresa.TIPUS) + "  -> protomarta (6.5 h)");
     }
 
@@ -244,9 +244,9 @@ public class ProvaProgramaGeneral {
         System.out.println("\n---- Opcion 8 - enviar trabajo ----");
 
         Usuari laura = lu.cercar("laura");
-        Usuari marta = lu.cercar("protomarta");
+        Usuari Protomarta = lu.cercar("protomarta");
         System.out.println("laura llena? " + (lt.getNumPendientesUsuario("laura") >= laura.getMaxPendents()) + " (true)");
-        System.out.println("protomarta llena? " + (lt.getNumPendientesUsuario("protomarta") >= marta.getMaxPendents()) + " (true)");
+        System.out.println("protomarta llena? " + (lt.getNumPendientesUsuario("protomarta") >= Protomarta.getMaxPendents()) + " (true)");
 
         try {
             lm.cercarMaquina("R03").validarTreball(2, 400, Treball.Material.RESINA);
@@ -273,7 +273,7 @@ public class ProvaProgramaGeneral {
         r01.validarTreball(2, 100, Treball.Material.RESINA);
         Treball t1 = new Treball(lt.siguienteCodigo(), "R01", "joan", Treball.Material.RESINA, hoy, 2, 100);
         lt.afegir(t1);
-        System.out.println("num trabajos: " + lt.getNumTrabajos() + " (29)");
+        System.out.println("num trabajos: " + lt.getNumTrabajos() + " (32)");
         System.out.println("horas hasta empezar: " + lt.getHorasRestantes(t1.getCodigo()) + " (7.0)");
         System.out.println("importe: " + dosDec(t1.calcularImporte(r01, lu.cercar("joan"))) + " (20.0)");
 
@@ -317,7 +317,7 @@ public class ProvaProgramaGeneral {
     static void pruebaIniciarFinalizar() throws Exception {
         System.out.println("\n---- Opciones 10 y 11 - iniciar / finalizar ----");
         Treball iniciado = lt.iniciarSiguiente("R02", hoy);
-        System.out.println("iniciado en R02: " + iniciado.getCodigo() + " (10)");
+        System.out.println("iniciado en R02: " + iniciado.getCodigo() + " (29)");
 
         try {
             lt.iniciarSiguiente("F01", hoy);   // ja en te un
