@@ -9,29 +9,33 @@ import trabajos.Treball;
  * que deben ser implementados por las subclases.
  */
 public abstract class Maquina {
-    private String id;
-    private String model;
-    private String lab;
+    private final String id;
+    private final String model;
+    private final String lab;
+    private final String tipo;
 
     /**
      * Constructor de la classe Maquina
      * @param id codi únic de la màquina
      * @param model model de la màquina
      * @param lab laboratir on es troba la màquina
+     * @param tipo tipo de la maquina
      */
-    public Maquina(String id, String model, String lab) {
+    public Maquina(String id, String model, String lab, String tipo) {
         this.id = id;
         this.model = model;
         this.lab = lab;
+        this.tipo = tipo;
     }
 
     /**
      * Getters de la classe Maquina
-     * @return id, model i lab de la màquina
+     * @return id, model, lab y tipo de la màquina
      */
     public String getId() { return id; }
     public String getModel() { return model; }
     public String getLaboratori() { return lab; }
+    public String getTipo() { return tipo; }
 
 
     /**

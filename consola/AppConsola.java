@@ -1,15 +1,16 @@
 package consola;
 
 import excepciones.*;
-import maquinas.*;
-import usuarios.*;
-import trabajos.*;
-
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.time.DateTimeException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Scanner;
+import maquinas.*;
+import trabajos.*;
+import usuarios.*;
 
 public class AppConsola {
     static Scanner teclado = new Scanner(System.in);
@@ -844,6 +845,13 @@ public class AppConsola {
         }
     }
 
+        /**
+     * Muestra los trabajos en espera de todo el taller, agrupados por tipo de máquina,
+     * indicando el número de día que hace que se solicitó cada uno.
+     * @param llistaTreballs lista de trabajos
+     * @param llistaMaquines lista de máquinas
+     * @param ara fecha y hora actual
+     */
     public static void opcion12(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LocalDateTime ara) {
         LlistaTreballs enEspera;
 
@@ -863,10 +871,11 @@ public class AppConsola {
             for (int i = 0; i <enEspera.getNumTrabajos(); i++) {
                 Treball trabajo = enEspera.getTrabajo(i);
                 Maquina maquina = llistaMaquines.cercarMaquina(trabajo.getIdMaquina());
+                if (maquina == null) continue;
                 int tipoMaquina = -1;
-                if (maquina instanceof ImpressoraFilament) tipoMaquina = 0;
-                if (maquina instanceof ImpressoraResina) tipoMaquina = 1;
-                if (maquina instanceof TalladoraLaser) tipoMaquina = 2;
+                if (maquina.getTipo().equals("ImpressoraFilament")) tipoMaquina = 0;
+                if (maquina.getTipo().equals("ImpressoraResina")) tipoMaquina = 1;
+                if (maquina.getTipo().equals("TalladoraLaser")) tipoMaquina = 2;
 
                 if (tipoMaquina == tipo) {
                     hayTrabajos = true;
@@ -883,6 +892,187 @@ public class AppConsola {
             }
         }
     }
+
+   /**
+     * Calcula la factura mensual de un usuario: muestra los trabajos acabados en el mes indicado,
+     * con el importe de cada uno, y el total.
+     * @param llistaTreballs lista de trabajos
+     * @param llistaMaquines lista de máquinas
+     * @param llistaUsuaris lista de usuarios
+     */
+    public static void opcion13(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris) {
+        System.out.println("Indica el l'àlies de l'usuari: ");
+        String alias = teclado.nextLine();
+        Usuari usuario;
+        try {
+            usuario = llistaUsuaris.cercar(alias);
+        } catch (LlistaUsuarisElementNoTrobat error) {
+            System.out.println("No hi ha cap usuari amb aquest àlies");
+            return;
+        }
+        
+        int mes = leerEntero("Indica el mes (1-12):", 1, 12);
+        int ano = leerEntero("Indica el año (1991-2030):", 1991, 2030);
+
+        LlistaTreballs acabados;
+        try {
+            acabados = llistaTreballs.getAcabadosUsuarioMes(alias, mes, ano);
+        } catch (ListaTrabajosLlenaException error) {
+            System.out.println(error.getMessage());
+            return;
+        }
+
+        System.out.println("\nFactura de "+ usuario + " - " + mes + "/" + ano);
+        if (acabados.getNumTrabajos() == 0) {
+            System.out.println("No hi ha traballs acabats aquets mes");
+        }
+        double total = 0;
+        for(int i = 0; i < acabados.getNumTrabajos(); i++) {
+            Treball trabajo = acabados.getTrabajo(i);
+            Maquina maquina = llistaMaquines.cercarMaquina(trabajo.getIdMaquina());
+            if (maquina == null) {
+                System.out.println("Traball "+ trabajo.getCodigo() +" no facturat: maquina no registrada.");
+            } else {
+                double importe = trabajo.calcularImporte(maquina, usuario);
+                total += importe;
+                System.out.println(trabajo);
+                System.out.println("\tImporte: "+ importe +" euros");
+            }
+        }
+        System.out.println("Total: "+ total +" euros");
+    }
+
+    /**
+     * (Función auxiliar)
+     * Pide un número entero por teclado hasta que esté dentro del rango indicado.
+     * @param mensaje texto que se muestra al pedir el número
+     * @param minimo valor mínimo aceptado
+     * @param maximo valor máximo aceptado
+     * @return el número introducido
+     */
+    private static int leerEntero(String mensaje, int minimo, int maximo) {
+        System.out.println(mensaje);
+        while (true) {
+            try {
+                int numero = Integer.parseInt(teclado.nextLine().trim());
+                if (numero >= minimo && numero <= maximo) return numero;
+            } catch (NumberFormatException error) {}
+            System.out.println("Introdueix un nombre entre " + minimo + " i " + maximo);
+        }
+    }
+
+        /**
+     * Muestra la recaudación del taller entre dos fechas (ambas incluidas), desglosada por tipo
+     * de máquina y por tipo de usuario. Cuentan los trabajos acabados dentro del intervalo.
+     * @param llistaTreballs lista de trabajos
+     * @param llistaMaquines lista de máquinas
+     * @param llistaUsuaris lista de usuarios
+     */
+    public static void opcion14(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris) {
+        
+        LocalDate inicio = leerFecha("Introdueix els paràmetres de la data incial");
+
+        LocalDate fin = leerFecha("Introdueix els paràmetres de la data final");
+
+        LlistaTreballs acabados;
+        try {
+            acabados = llistaTreballs.getAcabadosEntre(inicio.atStartOfDay(), fin.atTime(LocalTime.MAX));
+        } catch (ListaTrabajosLlenaException error) {
+            System.out.println(error.getMessage());
+            return;
+        }
+
+        String[] tiposMaquina = {"Impresoras de filamento", "Impresoras de resina", "Cortadoras láser"};
+        String[] tiposUsuario = {Estudiant.TIPUS, Investigador.TIPUS, Empresa.TIPUS};
+        double[] porMaquina = new double[tiposMaquina.length];
+        double[] porUsuario = new double[tiposUsuario.length];
+        double total = 0;
+
+        for (int i = 0; i < acabados.getNumTrabajos(); i++) {
+            Treball trabajo = acabados.getTrabajo(i);
+            Maquina maquina = llistaMaquines.cercarMaquina(trabajo.getIdMaquina());
+            if (maquina == null || !llistaUsuaris.existeix(trabajo.getIdUsuario())) {
+                System.out.println("Trabajo " + trabajo.getCodigo() + " no contado: su maquina o su usuario no estan registrados");
+            } else {
+                int tipoMaquina  = -1;
+                try {
+                    Usuari usuario = llistaUsuaris.cercar(trabajo.getIdUsuario());
+                    double importe = trabajo.calcularImporte(maquina, usuario);
+                    if (maquina.getTipo().equals("ImpressoraFilament")) tipoMaquina = 0;
+                    if (maquina.getTipo().equals("ImpressoraResina")) tipoMaquina = 1;
+                    if (maquina.getTipo().equals("TalladoraLaser")) tipoMaquina = 2;
+                    porMaquina[tipoMaquina] += importe;
+                    for (int j = 0; j < tiposUsuario.length; j++) {
+                        if (tiposUsuario[j].equals(usuario.getTipus())) {
+                            porUsuario[j] += importe;
+                        }
+                    }
+                    total += importe;
+                } catch (LlistaUsuarisElementNoTrobat e) {
+                    System.out.println(e.getMessage());
+                }
+            }
+        }
+
+        System.out.println("\nRecaudació per tipus de màquina:");
+        for (int i = 0; i < tiposMaquina.length; i++) {
+            System.out.println(String.format("\t%s: %.2f euros", tiposMaquina[i], porMaquina[i]));
+        }
+        System.out.println("Recaudació per tipus de usuari:");
+        for (int i = 0; i < tiposUsuario.length; i++) {
+            System.out.println(String.format("\t%s: %.2f euros", tiposUsuario[i], porUsuario[i]));
+        }
+        System.out.println(String.format("TOTAL: %.2f euros", total));
+    }
+
+    /**
+     * Solicita los parametros necesarios para obtener una fecha y hace comprobaciones para evitar
+     * fechas inválidas
+     * @param mensaje información sobre la fecha a solicitar
+     * @return la fecha seleccionada
+     */
+    public static LocalDate leerFecha(String mensaje) {
+        System.out.println(mensaje);
+
+        int ano = leerEntero("Introdueix el any", 1992, 2030);
+
+        boolean anoBisiesto = ((ano % 4) == 0 && (ano % 100) != 0 || (ano % 400) == 0);
+
+        int mes = leerEntero("Introdueix el mes", 1, 12);
+
+        int diaMax;
+        if(mes == 1 || mes == 3 || mes == 5 || mes == 7 || mes == 8 || mes == 10 || mes == 12) diaMax = 31;
+        else if (mes == 2 & anoBisiesto) diaMax = 29;
+        else if (mes == 2) diaMax = 28;
+        else diaMax = 30;
+        int dia = leerEntero("Introdueix el dia", 1, diaMax);
+
+
+        return LocalDate.of(ano, mes, dia);
+    }
+
+    /**
+     * Muestra, para cada máquina, las horas de uso entre dos fechas (ambas incluidas).
+     * Se suma la duración de los trabajos acabados dentro del intervalo.
+     * @param llistaTreballs lista de trabajos
+     * @param llistaMaquines lista de máquinas
+     */
+    public static void opcion15(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) {
+        if (llistaMaquines.esBuida()) {
+            System.out.println("No hay ninguna maquina registrada");
+            return;
+        }
+        LocalDate inicio = leerFecha("Introdueix els paràmetres de la data incial");
+        LocalDate fin = leerFecha("Introdueix els paràmetres de la data final");
+
+        System.out.println("\nHores d'ús de cada màquina:");
+        for (int i = 0; i < llistaMaquines.getNumMaquines(); i++) {
+            Maquina maquina = llistaMaquines.getMaquina(i);
+            double horas = llistaTreballs.getHorasUsoMaquina(maquina.getId(), inicio.atStartOfDay(), fin.atTime(LocalTime.MAX));
+            System.out.println("\t" + maquina.getId() + " (" + maquina.getModel() + "): " + horas + "h");
+        }
+    }
+
 
     /**
      * Mètode que permet a l'usuari calcular quin usuari d'un tipus concret ha fet més hores de treball.

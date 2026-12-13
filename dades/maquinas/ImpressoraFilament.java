@@ -12,10 +12,10 @@ public class ImpressoraFilament extends Maquina {
     private static final double PREU_HORA = 1.5; // €/hora
     private static final double PREU_MATERIAL = 0.05; // €/gram   
     
-    private double amplada;             // mm
-    private double profunditat;         // mm
-    private double altura;              // mm
-    private double diametreFilament;    // mm
+    private final double amplada;             // mm
+    private final double profunditat;         // mm
+    private final double altura;              // mm
+    private final double diametreFilament;    // mm
 
     /**
      * Constructor de la classe ImpressoraFilament
@@ -28,7 +28,7 @@ public class ImpressoraFilament extends Maquina {
      * @param diametreFilament diàmetre del filament en mm
      */
     public ImpressoraFilament(String id, String model, String lab, double amplada, double profunditat, double altura, double diametreFilament) {
-        super(id, model, lab);
+        super(id, model, lab, "ImpressoraFilament");
         this.amplada = amplada;
         this.profunditat = profunditat;
         this.altura = altura;

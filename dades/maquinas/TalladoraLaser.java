@@ -11,9 +11,9 @@ public class TalladoraLaser extends Maquina {
     private static final int DURADA_MAXIMA = 2;        // horas
     private static final double PREU_HORA = 15;        // €/hora
 
-    private double potencia;    // W
-    private double anchura;     // mm
-    private double profundidad;  // mm
+    private final double potencia;    // W
+    private final double anchura;     // mm
+    private final double profundidad;  // mm
 
     /**
      * Constructor de la clase TalladoraLaser
@@ -27,7 +27,7 @@ public class TalladoraLaser extends Maquina {
      */
 
     public TalladoraLaser(String id, String model, String lab, double potencia, double anchura, double profundiadad) {
-        super(id, model, lab);
+        super(id, model, lab, "TalladoraLaser");
         // Se comprueba que los valores de la potencia, anchura y la profundidad sean válidos
         if (potencia <= 0 || anchura <= 0 || profundiadad <= 0) throw new IllegalArgumentException("La potencia, anchura y profundidad deben ser mayores a 0.");
         this.potencia = potencia;

@@ -27,7 +27,7 @@ public class ImpressoraResina extends Maquina {
      */
 
     public ImpressoraResina(String id, String model, String lab, double capacidadTanque, double resolucion) {
-        super(id, model, lab);
+        super(id, model, lab, "ImpressoraResina");
         // Se comprueba que los valores de la capacidad y la resolución sean válidos
         if (capacidadTanque <= 0 || resolucion <= 0) throw new IllegalArgumentException("La capacidad del tanque y la resolución deben ser mayores a 0.");
         this.capacidadTanque = capacidadTanque;
