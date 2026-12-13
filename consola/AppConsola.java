@@ -132,11 +132,13 @@ public class AppConsola {
                 if(guardar == 0) {
                     try {
                         llistaMaquines.guardarFitxer(FITXER_MAQUINES);
+                        System.out.println("Fitxer de maquines guardat correctament");
                     } catch(IOException e) {
                         System.out.println("Error guardant el fitxer");
                     }
                     try {
                         llistaUsuaris.guardarFitxer(FITXER_USUARIS);
+                        System.out.println("Fitxer d'usuaris guardat correctament");
                     } catch(IOException e) {
                         System.out.println("Error guardant el fitxer");
                     } catch(IllegalArgumentException e) {
@@ -144,6 +146,7 @@ public class AppConsola {
                     }
                     try {
                         llistaTreballs.guardar(FITXER_TREBALLS);
+                        System.out.println("Fitxer de treballs guardat correctament");
                     } catch(IOException e) {
                         System.out.println("Error guardant el fitxer");
                     } catch(IllegalArgumentException e) {
@@ -164,23 +167,23 @@ public class AppConsola {
      */
     public static void mostraMenu() {
         System.out.println("\n\nOpcions del menu:");
-        System.out.println("\n\t1. Establir una nova data i hora actual de l'aplicació");
-        System.out.println("\n\t2. Mostrar dades de les llistes");
-        System.out.println("\n\t3. Afegir una nova impressora 3D de filament");
-        System.out.println("\n\t4. Afegir una nova impressora 3D de resina");
-        System.out.println("\n\t5. Afegir una nova talladora làser");
-        System.out.println("\n\t6. Mostrar dades d'una màquina pel seu codi");
-        System.out.println("\n\t7. Mostrar dades d'un usuari pel seu àlies");
-        System.out.println("\n\t8. Enviar treball a una maquina");
-        System.out.println("\n\t9. ");
-        System.out.println("\n\t10. ");
-        System.out.println("\n\t11. ");
-        System.out.println("\n\t12. ");
-        System.out.println("\n\t13. ");
-        System.out.println("\n\t14. ");
-        System.out.println("\n\t15. ");
-        System.out.println("\n\t16. Calcular l'usuari amb més hores de treball d'un tipus concret");
-        System.out.println("\n\t17. Sortir."); // Se podría añadir una opción para guardar los datos antes de salir
+        System.out.println("\t1. Establir una nova data i hora actual de l'aplicació");
+        System.out.println("\t2. Mostrar dades de les llistes");
+        System.out.println("\t3. Afegir una nova impressora 3D de filament");
+        System.out.println("\t4. Afegir una nova impressora 3D de resina");
+        System.out.println("\t5. Afegir una nova talladora làser");
+        System.out.println("\t6. Mostrar dades d'una màquina pel seu codi");
+        System.out.println("\t7. Mostrar dades d'un usuari pel seu àlies");
+        System.out.println("\t8. Enviar treball a una maquina");
+        System.out.println("\t9. ");
+        System.out.println("\t10. ");
+        System.out.println("\t11. ");
+        System.out.println("\t12. ");
+        System.out.println("\t13. ");
+        System.out.println("\t14. ");
+        System.out.println("\t15. ");
+        System.out.println("\t16. Calcular l'usuari amb més hores de treball d'un tipus concret");
+        System.out.println("\t17. Sortir."); // Se podría añadir una opción para guardar los datos antes de salir
         System.out.print("\n\t\t\tIndica una opcio vàlida:\n");
     }
 
