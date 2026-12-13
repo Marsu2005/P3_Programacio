@@ -1008,8 +1008,8 @@ public class AppConsola {
                         }
                     }
                     total += importe;
-                } catch (LlistaUsuarisElementNoTrobat e) {
-                    System.out.println(e.getMessage());
+                } catch (LlistaUsuarisElementNoTrobat error) {
+                    System.out.println(error.getMessage());
                 }
             }
         }
@@ -1018,6 +1018,7 @@ public class AppConsola {
         for (int i = 0; i < tiposMaquina.length; i++) {
             System.out.println(String.format("\t%s: %.2f euros", tiposMaquina[i], porMaquina[i]));
         }
+
         System.out.println("Recaudació per tipus de usuari:");
         for (int i = 0; i < tiposUsuario.length; i++) {
             System.out.println(String.format("\t%s: %.2f euros", tiposUsuario[i], porUsuario[i]));
