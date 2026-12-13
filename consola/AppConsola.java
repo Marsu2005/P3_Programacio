@@ -3,17 +3,14 @@ package consola;
 import excepciones.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.time.DateTimeException;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.Scanner;
 import maquinas.*;
 import trabajos.*;
 import usuarios.*;
 
 public class AppConsola {
-    static Scanner teclado = new Scanner(System.in);
+    private final static Scanner teclado = new Scanner(System.in);
 
     private static final String FITXER_TREBALLS = "trabajos.dat";
     private static final String FITXER_MAQUINES = "maquinas.txt";
@@ -24,73 +21,35 @@ public class AppConsola {
         LlistaUsuaris llistaUsuaris = new LlistaUsuaris();
         LlistaTreballs llistaTreballs = new LlistaTreballs(100);
         LocalDateTime ara = LocalDateTime.now(); // para la opción 1
-        // Inicializamos con fichero supongo
 
-        try {
-            llistaMaquines.carregarFitxer(FITXER_MAQUINES);
-        } catch(FileNotFoundException e) {
-            System.out.println("Fitxer no trobar");
-        } catch(IOException e) {
-            System.out.println("Error obrint el fitxer");
-        }
-        try {
-            llistaUsuaris.carregarFitxer(FITXER_USUARIS);
-        } catch(FileNotFoundException e) {
-            System.out.println("Fitxer no trobat");
-        } catch(IOException e) {
-            System.out.println("Error obrint el fitxer");
-        }
-        try {
-            llistaTreballs.cargar(FITXER_TREBALLS);
-        } catch(FileNotFoundException e) {
-            System.out.println("Fitxer no trobat");
-        } catch(IOException e) {
-            System.out.println("Error obrint el fitxer");
-        } catch(ListaTrabajosLlenaException e) {
-            System.out.println(e.getMessage());
-        } catch(IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        } catch(ClassNotFoundException e) {
-            System.out.println(e.getMessage());
-        }
-
-        boolean correcte;
+        abrirFicheros(llistaMaquines, llistaUsuaris, llistaTreballs);
 
         do {
 
             mostraMenu();
-            correcte = false;
-            while(!correcte) {
-                try {
-                    opcion = Integer.parseInt(teclado.nextLine());
-                    if(opcion < 1 || opcion > 17) throw new IllegalArgumentException();
-                    correcte = true;
-                } catch (IllegalArgumentException e) {
-                    System.out.println("Indica una opcio valida");
-                }
-            }
+            opcion = escogerOpcion();
             
             switch(opcion) {
 
-            case 1:
-                opcion1(ara);
+            case 1: // cambiar fecha y hora
+                ara = opcion1(ara);
                 break;
-            case 2:
+            case 2: // mostrar lista
                 opcion2(llistaTreballs, llistaMaquines, llistaUsuaris);
                 break;
-            case 3:
+            case 3: // añade una impresora de filamento
                 opcion3(llistaMaquines);
                 break;
-            case 4:
+            case 4: // añade una impresora de resina
                 opcion4(llistaMaquines);
                 break;
-            case 5:
+            case 5: // añade una cortadora láser
                 opcion5(llistaMaquines);
                 break;
-            case 6:
+            case 6: // muestra la info de una máquina
                 opcion6(llistaTreballs, llistaMaquines);
                 break;
-            case 7:
+            case 7: // muestra la info de un usuario
                 opcion7(llistaUsuaris, llistaTreballs);
                 break;
             case 8: // añadir un trabajo a la lista
@@ -105,57 +64,24 @@ public class AppConsola {
             case 11:    // finalizar trabajo
                 opcion11(llistaMaquines, llistaTreballs, ara);
                 break;
-            case 12:    // trabajos en espera por tipo de máquina
+            case 12:    // trabajos pendientes por tipo de máquina
                 opcion12(llistaTreballs, llistaMaquines, ara);
                 break;
-            case 13:
+            case 13:    // calcular la factura mensual de un usuario
+                opcion13(llistaTreballs, llistaMaquines, llistaUsuaris);
                 break;
-            case 14:
+            case 14:    // mostrar la recaptación del taller entre dos fechas
+                opcion14(llistaTreballs, llistaMaquines, llistaUsuaris);
                 break;
-            case 15:
+            case 15:    // mostrar las horas de uso entre dos fechas
+                opcion15(llistaTreballs, llistaMaquines);
                 break;
-            case 16:
+            case 16:    // calcular el usuario de un tipo que ha usado más horas
                 opcion16(llistaUsuaris, llistaTreballs);
                 break;
-            case 17:
-                System.out.println("Vols guardar els canvis? Si (0), No (1)");
-                int guardar = 0;
-                correcte = false;
-                while(!correcte) {
-                    try {
-                        guardar = Integer.parseInt(teclado.nextLine());
-                        if(guardar != 0 && guardar != 1) throw new IllegalArgumentException();
-                        correcte = true;
-                    } catch(IllegalArgumentException e) {
-                        System.out.println("Introduir una opcio valida");
-                    }
-                }
-                if(guardar == 0) {
-                    try {
-                        llistaMaquines.guardarFitxer(FITXER_MAQUINES);
-                        System.out.println("Fitxer de maquines guardat correctament");
-                    } catch(IOException e) {
-                        System.out.println("Error guardant el fitxer");
-                    }
-                    try {
-                        llistaUsuaris.guardarFitxer(FITXER_USUARIS);
-                        System.out.println("Fitxer d'usuaris guardat correctament");
-                    } catch(IOException e) {
-                        System.out.println("Error guardant el fitxer");
-                    } catch(IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
-                    try {
-                        llistaTreballs.guardar(FITXER_TREBALLS);
-                        System.out.println("Fitxer de treballs guardat correctament");
-                    } catch(IOException e) {
-                        System.out.println("Error guardant el fitxer");
-                    } catch(IllegalArgumentException e) {
-                        System.out.println(e.getMessage());
-                    }
-                } 
+            case 17:    // salir, guardando o no
+                opcion17(llistaMaquines, llistaUsuaris, llistaTreballs);
                 break;
-
             default:
                 System.out.println("Opcio inexistent");
             }
@@ -163,10 +89,58 @@ public class AppConsola {
         } while (opcion != 17);
     }
 
+    private static void abrirFicheros(LlistaMaquines lm, LlistaUsuaris lu, LlistaTreballs lt) {
+
+        try {
+            lm.carregarFitxer(FITXER_MAQUINES);
+        } catch(FileNotFoundException e) {
+            System.out.println("Fitxer no trobar");
+        } catch(IOException e) {
+            System.out.println("Error obrint el fitxer");
+        }
+        try {
+            lu.carregarFitxer(FITXER_USUARIS);
+        } catch(FileNotFoundException e) {
+            System.out.println("Fitxer no trobat");
+        } catch(IOException e) {
+            System.out.println("Error obrint el fitxer");
+        }
+        try {
+            lt.cargar(FITXER_TREBALLS);
+        } catch(FileNotFoundException e) {
+            System.out.println("Fitxer no trobat");
+        } catch(IOException e) {
+            System.out.println("Error obrint el fitxer");
+        } catch(ListaTrabajosLlenaException e) {
+            System.out.println(e.getMessage());
+        } catch(IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } catch(ClassNotFoundException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private static int escogerOpcion() {
+
+        boolean correcte = false;
+        int opcion = 0;
+        while(!correcte) {
+            try {
+                opcion = Integer.parseInt(teclado.nextLine());
+                if(opcion < 1 || opcion > 17) throw new IllegalArgumentException();
+                correcte = true;
+            } catch (IllegalArgumentException e) {
+                System.out.println("Indica una opcio valida");
+            }
+        }
+        return opcion;
+
+    }
+
     /**
      * Mostra el menú principal de l'aplicació.
      */
-    public static void mostraMenu() {
+    private static void mostraMenu() {
         System.out.println("\n\nOpcions del menu:");
         System.out.println("\t1. Establir una nova data i hora actual de l'aplicació");
         System.out.println("\t2. Mostrar dades de les llistes");
@@ -176,13 +150,13 @@ public class AppConsola {
         System.out.println("\t6. Mostrar dades d'una màquina pel seu codi");
         System.out.println("\t7. Mostrar dades d'un usuari pel seu àlies");
         System.out.println("\t8. Enviar treball a una maquina");
-        System.out.println("\t9. ");
-        System.out.println("\t10. ");
-        System.out.println("\t11. ");
-        System.out.println("\t12. ");
-        System.out.println("\t13. ");
-        System.out.println("\t14. ");
-        System.out.println("\t15. ");
+        System.out.println("\t9. Cancel·lar un treball que esta pendent.");
+        System.out.println("\t10. Iniciar el seguent treball pendent d'una maquina");
+        System.out.println("\t11. Finalitzar el treball en curs d'una maquina");
+        System.out.println("\t12. Mostrar els treballs pendents de tot el taller");
+        System.out.println("\t13. Calcular la factura mensual d'un usuari");
+        System.out.println("\t14. Mostrar la recaptacio del taller entre dues dates");
+        System.out.println("\t15. Mostrar, per a cada maquina, les hores d'us entre dues dates");
         System.out.println("\t16. Calcular l'usuari amb més hores de treball d'un tipus concret");
         System.out.println("\t17. Sortir."); // Se podría añadir una opción para guardar los datos antes de salir
         System.out.print("\n\t\t\tIndica una opcio vàlida:\n");
@@ -194,35 +168,14 @@ public class AppConsola {
      * i es comprova que la data i hora introduïdes són vàlides.
      * Si són vàlides, s'actualitza la data i hora actual de l'aplicació. Si no, es mostra un missatge d'error.
      */
-    public static void opcion1(LocalDateTime ara)
+    private static LocalDateTime opcion1(LocalDateTime ara)
     {
-        System.out.println("Data i hora actuals: " + ara);
-        System.out.println("Indica la nova data i hora (format: dd-mm-yyyy, hh:mm):");
-        try
-        {
-            System.out.println("Dia:");
-            int dia = teclado.nextInt();
-            System.out.println("Mes:");
-            int mes = teclado.nextInt();
-            System.out.println("Any:");
-            int any = teclado.nextInt();
-            System.out.println("Hora:");
-            int hora = teclado.nextInt();
-            System.out.println("Minut:");
-            int minut = teclado.nextInt();
+        System.out.println("Data i hora actuals: " + ara.format(Treball.FORMATO));
+        LocalDateTime novaDataHora = ara;
+        novaDataHora = leerFecha("Indica la nova data i hora");
+        System.out.println("Data i hora actualitzades correctament a: " + novaDataHora.format(Treball.FORMATO));
 
-            LocalDateTime novaDataHora = LocalDateTime.of(any, mes, dia, hora, minut);
-            ara = novaDataHora;
-            System.out.println("Data i hora actualitzades correctament a: " + ara);
-        }
-        catch (NumberFormatException e)
-        {
-            System.out.println("S'ha d'introduir un número vàlid");
-        }
-        catch (DateTimeException e)
-        {
-            System.out.println("Data i/o hora no vàlida");
-        }
+        return novaDataHora;
     }
 
     /**
@@ -231,7 +184,7 @@ public class AppConsola {
      * @param llistaMaquines    llista de màquines on es mostrarà la informació
      * @param llistaUsuaris     llista d'usuaris on es mostrarà la informació
      */
-    public static void opcion2(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris)
+    private static void opcion2(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris)
     {
         System.out.println("De quina llista vols mostrar les dades?");
         System.out.println("1. Treballs");
@@ -364,7 +317,7 @@ public class AppConsola {
      * Es pregunta per les dades de la màquina i es comprova que són vàlides abans d'afegir-la a la llista.
      * @param llistaMaquines llista de màquines on s'afegirà la nova impressora
      */
-    public static void opcion3(LlistaMaquines llistaMaquines) {
+    private static void opcion3(LlistaMaquines llistaMaquines) {
         if (llistaMaquines == null) {
             throw new IllegalArgumentException("Llista de màquines null");
         }
@@ -396,6 +349,8 @@ public class AppConsola {
                 System.out.println("Error: has d'introduir un número vàlid.");
             } catch (ListaLlenaException | CodigoRepetidoException e) {
                 System.out.println("Error: " + e.getMessage());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Parametres no valids");
             }
         }
     }
@@ -405,7 +360,7 @@ public class AppConsola {
      * Es pregunta per les dades de la màquina i es comprova que són vàlides abans d'afegir-la a la llista.
      * @param llistaMaquines llista de màquines on s'afegirà la nova màquina
      */
-    public static void opcion4(LlistaMaquines llistaMaquines) {
+    private static void opcion4(LlistaMaquines llistaMaquines) {
         if (llistaMaquines == null) {
             throw new IllegalArgumentException("Llista de màquines null");
         }
@@ -433,6 +388,8 @@ public class AppConsola {
                 System.out.println("Error: has d'introduir un número vàlid.");
             } catch (ListaLlenaException | CodigoRepetidoException e) {
                 System.out.println("Error: " + e.getMessage());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Parametres no valids");
             }
         }
     }
@@ -442,7 +399,7 @@ public class AppConsola {
      * Es pregunta per les dades de la màquina i es comprova que són vàlides abans d'afegir-la a la llista.
      * @param llistaMaquines llista de màquines on s'afegirà la nova màquina
      */
-    public static void opcion5(LlistaMaquines llistaMaquines) {
+    private static void opcion5(LlistaMaquines llistaMaquines) {
         if (llistaMaquines == null) {
             throw new IllegalArgumentException("Llista de màquines null");
         }
@@ -472,6 +429,8 @@ public class AppConsola {
                 System.out.println("Error: has d'introduir un número vàlid.");
             } catch (ListaLlenaException | CodigoRepetidoException e) {
                 System.out.println("Error: " + e.getMessage());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Parametres invalids");
             }
         }
     }
@@ -483,7 +442,7 @@ public class AppConsola {
      * @param llistaTreballs llista de treballs on es buscarà la màquina
      * @param llistaMaquines llista de màquines on es buscarà la màquina
      */
-    public static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) {
+    private static void opcion6(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) {
         Maquina maquina = null;
         String codi = "";
         boolean correcto = false;
@@ -544,7 +503,7 @@ public class AppConsola {
      * @param llistaUsuaris     llista d'usuaris on es buscarà l'usuari
      * @param llistaTreballs    llista de treballs on es buscaran els treballs pendents de l'usuari
      */
-    public static void opcion7(LlistaUsuaris llistaUsuaris, LlistaTreballs llistaTreballs)
+    private static void opcion7(LlistaUsuaris llistaUsuaris, LlistaTreballs llistaTreballs)
     {
         System.out.println("Indica l'àlies de l'usuari:");
         String alies = teclado.nextLine();
@@ -591,7 +550,7 @@ public class AppConsola {
      * @param llistaUsuaris lista de usuarios
      * @param ara tiempo actual
      */
-    public static void opcion8(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris, LocalDateTime ara) {     // afegir treball
+    private static void opcion8(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris, LocalDateTime ara) {     // afegir treball
 
         Usuari usuario = null;
 
@@ -611,6 +570,7 @@ public class AppConsola {
             }
         }
         if(!found) {        // si el usuario no esá registrado, pide todos los datos
+            try {
             System.out.println("Indica el nombre:");       // primero pide datos generales
             String nombre = teclado.nextLine();
             System.out.println("Indica el correo:");
@@ -660,6 +620,10 @@ public class AppConsola {
                     usuario = new Investigador(alias, nombre, correo, departamento, codi);
                     break;
             
+            }
+            } catch (IllegalArgumentException e) {
+                System.out.println("Parametro incorrecto");
+                return;
             }
             
         } else {  // si el usuario sí que está registrado, hay que comprobar que no excede el límite de trabajos pendientes
@@ -757,7 +721,7 @@ public class AppConsola {
      * Cancela un trabajo que está en espera, es decir, no está en curso ni está acabado.
      * @param llistaTreballs lista de trabajos
      */
-    public static void opcion9(LlistaTreballs llistaTreballs) {
+    private static void opcion9(LlistaTreballs llistaTreballs) {
         System.out.println("Lista de trabajos pendientes: ");
         LlistaTreballs listaPendientes = null;
         try {
@@ -793,7 +757,7 @@ public class AppConsola {
      * @param llistaTreballs lista de trabajos
      * @param ara fecha y hora actual
      */
-    public static void opcion10(LlistaMaquines llistaMaquines, LlistaTreballs llistaTreballs, LocalDateTime ara) {
+    private static void opcion10(LlistaMaquines llistaMaquines, LlistaTreballs llistaTreballs, LocalDateTime ara) {
         System.out.println("Indicar identificador de la maquina");
         String identificador = teclado.nextLine();
         Maquina maquina = llistaMaquines.cercarMaquina(identificador);
@@ -824,7 +788,7 @@ public class AppConsola {
      * @param llistaTreballs lista de trabajos
      * @param ara fecha y hora actual
      */
-    public static void opcion11(LlistaMaquines llistaMaquines, LlistaTreballs llistaTreballs, LocalDateTime ara) {
+    private static void opcion11(LlistaMaquines llistaMaquines, LlistaTreballs llistaTreballs, LocalDateTime ara) {
         System.out.println("Indicar identificador de la maquina");
         String identificador = teclado.nextLine();
         Maquina maquina = llistaMaquines.cercarMaquina(identificador);
@@ -852,11 +816,11 @@ public class AppConsola {
      * @param llistaMaquines lista de máquinas
      * @param ara fecha y hora actual
      */
-    public static void opcion12(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LocalDateTime ara) {
+    private static void opcion12(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LocalDateTime ara) {
         LlistaTreballs enEspera;
 
         try {
-            enEspera = llistaTreballs.getEnEspera();
+            enEspera = llistaTreballs.getPendientes();
         } catch (ListaTrabajosLlenaException error) {
             System.out.println(error.getMessage());
             return;
@@ -888,7 +852,7 @@ public class AppConsola {
                 }
             }
             if (!hayTrabajos) {
-                System.out.println("No hay trabajos en espera");
+                System.out.println("No hay trabajos pendientes");
             }
         }
     }
@@ -900,7 +864,7 @@ public class AppConsola {
      * @param llistaMaquines lista de máquinas
      * @param llistaUsuaris lista de usuarios
      */
-    public static void opcion13(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris) {
+    private static void opcion13(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris) {
         System.out.println("Indica el l'àlies de l'usuari: ");
         String alias = teclado.nextLine();
         Usuari usuario;
@@ -931,15 +895,15 @@ public class AppConsola {
             Treball trabajo = acabados.getTrabajo(i);
             Maquina maquina = llistaMaquines.cercarMaquina(trabajo.getIdMaquina());
             if (maquina == null) {
-                System.out.println("Traball "+ trabajo.getCodigo() +" no facturat: maquina no registrada.");
+                System.out.println("Treball "+ trabajo.getCodigo() +" no facturat: maquina no registrada.");
             } else {
                 double importe = trabajo.calcularImporte(maquina, usuario);
                 total += importe;
                 System.out.println(trabajo);
-                System.out.println("\tImporte: "+ importe +" euros");
+                System.out.println("\tImporte: "+ String.format(".2%f", importe) +" euros");
             }
         }
-        System.out.println("Total: "+ total +" euros");
+        System.out.println("Total: "+ String.format(".2%f", total) +" euros");
     }
 
     /**
@@ -968,15 +932,22 @@ public class AppConsola {
      * @param llistaMaquines lista de máquinas
      * @param llistaUsuaris lista de usuarios
      */
-    public static void opcion14(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris) {
+    private static void opcion14(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris) {
         
-        LocalDate inicio = leerFecha("Introdueix els paràmetres de la data incial");
+        LocalDateTime inicio = leerFecha("Introdueix els paràmetres de la data incial");
 
-        LocalDate fin = leerFecha("Introdueix els paràmetres de la data final");
+        LocalDateTime fin = leerFecha("Introdueix els paràmetres de la data final");
+
+        try {
+            if(fin.isBefore(inicio)) throw new IllegalArgumentException("La data final no pot ser abans de la inicial");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return;
+        }
 
         LlistaTreballs acabados;
         try {
-            acabados = llistaTreballs.getAcabadosEntre(inicio.atStartOfDay(), fin.atTime(LocalTime.MAX));
+            acabados = llistaTreballs.getAcabadosEntre(inicio, fin);
         } catch (ListaTrabajosLlenaException error) {
             System.out.println(error.getMessage());
             return;
@@ -1032,7 +1003,7 @@ public class AppConsola {
      * @param mensaje información sobre la fecha a solicitar
      * @return la fecha seleccionada
      */
-    public static LocalDate leerFecha(String mensaje) {
+    private static LocalDateTime leerFecha(String mensaje) {
         System.out.println(mensaje);
 
         int ano = leerEntero("Introdueix el any", 1992, 2030);
@@ -1048,8 +1019,11 @@ public class AppConsola {
         else diaMax = 30;
         int dia = leerEntero("Introdueix el dia", 1, diaMax);
 
+        int hora = leerEntero("Introdueix hora", 0, 23);
+        int minut = leerEntero("Introdueix minut", 0, 59);
 
-        return LocalDate.of(ano, mes, dia);
+
+        return LocalDateTime.of(ano, mes, dia, hora, minut);
     }
 
     /**
@@ -1058,18 +1032,25 @@ public class AppConsola {
      * @param llistaTreballs lista de trabajos
      * @param llistaMaquines lista de máquinas
      */
-    public static void opcion15(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) {
+    private static void opcion15(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines) {
         if (llistaMaquines.esBuida()) {
             System.out.println("No hay ninguna maquina registrada");
             return;
         }
-        LocalDate inicio = leerFecha("Introdueix els paràmetres de la data incial");
-        LocalDate fin = leerFecha("Introdueix els paràmetres de la data final");
+        LocalDateTime inicio = leerFecha("Introdueix els paràmetres de la data incial");
+        LocalDateTime fin = leerFecha("Introdueix els paràmetres de la data final");
+
+        try {
+            if(fin.isBefore(inicio)) throw new IllegalArgumentException("La data final no pot ser abans de la inicial");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return;
+        }
 
         System.out.println("\nHores d'ús de cada màquina:");
         for (int i = 0; i < llistaMaquines.getNumMaquines(); i++) {
             Maquina maquina = llistaMaquines.getMaquina(i);
-            double horas = llistaTreballs.getHorasUsoMaquina(maquina.getId(), inicio.atStartOfDay(), fin.atTime(LocalTime.MAX));
+            double horas = llistaTreballs.getHorasUsoMaquina(maquina.getId(), inicio, fin);
             System.out.println("\t" + maquina.getId() + " (" + maquina.getModel() + "): " + horas + "h");
         }
     }
@@ -1080,7 +1061,7 @@ public class AppConsola {
      * @param llistaUsuaris     llista d'usuaris on es buscarà l'usuari amb més hores de treball
      * @param llistaTreballs    llista de treballs on es buscaran les hores de treball dels usuaris
      */
-    public static void opcion16(LlistaUsuaris llistaUsuaris, LlistaTreballs llistaTreballs)
+    private static void opcion16(LlistaUsuaris llistaUsuaris, LlistaTreballs llistaTreballs)
     {
         System.out.println("De quin tipus d'usuari vols calcular-ho?");
         System.out.println("1. Estudiants");
@@ -1146,6 +1127,48 @@ public class AppConsola {
                 System.out.println("Hores de treball: " + maxHores);
             }
         }
+
+    }
+
+    private static void opcion17(LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris, LlistaTreballs llistaTreballs) {
+
+        System.out.println("Vols guardar els canvis? Si (0), No (1)");
+        int guardar = 0;
+        boolean correcte = false;
+        while(!correcte) {
+            try {
+                guardar = Integer.parseInt(teclado.nextLine());
+                if(guardar != 0 && guardar != 1) throw new IllegalArgumentException();
+                correcte = true;
+            } catch(IllegalArgumentException e) {
+                System.out.println("Introduir una opcio valida");
+            }
+        }
+        if(guardar == 0) {
+            try {
+                llistaMaquines.guardarFitxer(FITXER_MAQUINES);
+                System.out.println("Fitxer de maquines guardat correctament");
+            } catch(IOException e) {
+                System.out.println("Error guardant el fitxer");
+            }
+            try {
+                llistaUsuaris.guardarFitxer(FITXER_USUARIS);
+                System.out.println("Fitxer d'usuaris guardat correctament");
+            } catch(IOException e) {
+                System.out.println("Error guardant el fitxer");
+            } catch(IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+            try {
+                llistaTreballs.guardar(FITXER_TREBALLS);
+                System.out.println("Fitxer de treballs guardat correctament");
+            } catch(IOException e) {
+                System.out.println("Error guardant el fitxer");
+            } catch(IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        } 
+
 
     }
 }
