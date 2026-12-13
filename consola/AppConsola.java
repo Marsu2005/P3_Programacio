@@ -8,6 +8,7 @@ import trabajos.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.DateTimeException;
 import java.util.Scanner;
 
 public class AppConsola {
@@ -71,8 +72,10 @@ public class AppConsola {
             switch(opcion) {
 
             case 1:
+                opcion1(ara);
                 break;
             case 2:
+                opcion2(llistaTreballs, llistaMaquines, llistaUsuaris);
                 break;
             case 3:
                 opcion3(llistaMaquines);
@@ -87,6 +90,7 @@ public class AppConsola {
                 opcion6(llistaTreballs, llistaMaquines);
                 break;
             case 7:
+                opcion7(llistaUsuaris, llistaTreballs);
                 break;
             case 8: // añadir un trabajo a la lista
                 opcion8(llistaTreballs, llistaMaquines, llistaUsuaris, ara);
@@ -110,6 +114,7 @@ public class AppConsola {
             case 15:
                 break;
             case 16:
+                opcion16(llistaUsuaris, llistaTreballs);
                 break;
             case 17:
                 System.out.println("Vols guardar els canvis? Si (0), No (1)");
@@ -159,13 +164,13 @@ public class AppConsola {
      */
     public static void mostraMenu() {
         System.out.println("\n\nOpcions del menu:");
-        System.out.println("\n\t1. ");
-        System.out.println("\n\t2. ");
+        System.out.println("\n\t1. Establir una nova data i hora actual de l'aplicació");
+        System.out.println("\n\t2. Mostrar dades de les llistes");
         System.out.println("\n\t3. Afegir una nova impressora 3D de filament");
         System.out.println("\n\t4. Afegir una nova impressora 3D de resina");
         System.out.println("\n\t5. Afegir una nova talladora làser");
         System.out.println("\n\t6. Mostrar dades d'una màquina pel seu codi");
-        System.out.println("\n\t7. ");
+        System.out.println("\n\t7. Mostrar dades d'un usuari pel seu àlies");
         System.out.println("\n\t8. Enviar treball a una maquina");
         System.out.println("\n\t9. ");
         System.out.println("\n\t10. ");
@@ -174,9 +179,180 @@ public class AppConsola {
         System.out.println("\n\t13. ");
         System.out.println("\n\t14. ");
         System.out.println("\n\t15. ");
-        System.out.println("\n\t16. ");
+        System.out.println("\n\t16. Calcular l'usuari amb més hores de treball d'un tipus concret");
         System.out.println("\n\t17. Sortir."); // Se podría añadir una opción para guardar los datos antes de salir
         System.out.print("\n\t\t\tIndica una opcio vàlida:\n");
+    }
+
+    /**
+     * Mètode que permet a l'usuari canviar la data i hora actual de l'aplicació.
+     * es demana a l'usuari que introdueixi la nova data i hora en el format especificat,
+     * i es comprova que la data i hora introduïdes són vàlides.
+     * Si són vàlides, s'actualitza la data i hora actual de l'aplicació. Si no, es mostra un missatge d'error.
+     */
+    public static void opcion1(LocalDateTime ara)
+    {
+        System.out.println("Data i hora actuals: " + ara);
+        System.out.println("Indica la nova data i hora (format: dd-mm-yyyy, hh:mm):");
+        try
+        {
+            System.out.println("Dia:");
+            int dia = teclado.nextInt();
+            System.out.println("Mes:");
+            int mes = teclado.nextInt();
+            System.out.println("Any:");
+            int any = teclado.nextInt();
+            System.out.println("Hora:");
+            int hora = teclado.nextInt();
+            System.out.println("Minut:");
+            int minut = teclado.nextInt();
+
+            LocalDateTime novaDataHora = LocalDateTime.of(any, mes, dia, hora, minut);
+            ara = novaDataHora;
+            System.out.println("Data i hora actualitzades correctament a: " + ara);
+        }
+        catch (NumberFormatException e)
+        {
+            System.out.println("S'ha d'introduir un número vàlid");
+        }
+        catch (DateTimeException e)
+        {
+            System.out.println("Data i/o hora no vàlida");
+        }
+    }
+
+    /**
+     * Mètode que permet a l'usuari mostrar les dades de les llistes de treballs, màquines i usuaris.
+     * @param llistaTreballs    llista de treballs on es mostrarà la informació
+     * @param llistaMaquines    llista de màquines on es mostrarà la informació
+     * @param llistaUsuaris     llista d'usuaris on es mostrarà la informació
+     */
+    public static void opcion2(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LlistaUsuaris llistaUsuaris)
+    {
+        System.out.println("De quina llista vols mostrar les dades?");
+        System.out.println("1. Treballs");
+        System.out.println("2. Màquines");
+        System.out.println("3. Usuaris");
+
+        int llista = 0;
+        boolean correcte = false;
+        while(!correcte)
+        {
+            try
+            {
+                llista = Integer.parseInt(teclado.nextLine());
+                if(llista < 1 || llista > 3) throw new IllegalArgumentException();
+                correcte = true;
+            }
+            catch (IllegalArgumentException e)
+            {
+                System.out.println("Has indicat una opció .");
+            }
+        }
+
+        if(llista == 1)
+        {
+            if(llistaTreballs.getNumTrabajos() == 0)
+            {
+                System.out.println("No hi ha cap treball registrat");
+            }
+            else
+            {
+                int total = 0;
+                for(int i = 0; i < llistaTreballs.getNumTrabajos(); i++)
+                {
+                    Treball t = llistaTreballs.getTrabajo(i);
+                    total++;
+                    System.out.println("Treball " + total + ": ");
+                    System.out.println(t.toString());
+                }
+            }
+            
+        }
+        else if(llista == 2)
+        {
+            System.out.println("0. Totes les màquines");
+            System.out.println("1. Impressores de filament");
+            System.out.println("2. Impressores de resina");
+            System.out.println("3. Talladores làser");
+
+            int tipus = 0;
+            correcte = false;
+            while(!correcte)
+            {
+                try
+                {
+                    tipus = Integer.parseInt(teclado.nextLine());
+                    if(tipus < 0 || tipus > 3) throw new IllegalArgumentException();
+                    correcte = true;
+                }
+                catch (IllegalArgumentException e)
+                {
+                    System.out.println("Has indicat una opció invàlida.");
+                }
+            }
+            
+            int mostrades = 0;
+            for(int i = 0; i < llistaMaquines.getNumMaquines(); i++)
+            {
+                Maquina m = llistaMaquines.getMaquina(i);
+                if(tipus == 0
+                    || (tipus == 1 && m instanceof ImpressoraFilament)
+                    || (tipus == 2 && m instanceof ImpressoraResina)
+                    || (tipus == 3 && m instanceof TalladoraLaser))
+                {
+                    mostrades++;
+                    System.out.println("Màquina " + mostrades + ": ");
+                    System.out.println(m.toString());
+                }
+            }
+            if(mostrades == 0)
+            {
+                System.out.println("No hi ha cap màquina en aquesta llista.");
+            }
+        }
+        else
+        {
+            System.out.println("0. Totes els usuaris");
+            System.out.println("1. Estudiants");
+            System.out.println("2. Investigadors");
+            System.out.println("3. Empreses");
+
+            int tipus = 0;
+            correcte = false;
+            while(!correcte)
+            {
+                try
+                {
+                    tipus = Integer.parseInt(teclado.nextLine());
+                    if(tipus < 0 || tipus > 3) throw new IllegalArgumentException();
+                    correcte = true;
+                }
+                catch (IllegalArgumentException e)
+                {
+                    System.out.println("Has indicat una opció invàlida.");
+                }
+            }
+
+            int mostrats = 0;
+            for(int i = 0; i < llistaUsuaris.getNumUsuaris(); i++)
+            {
+                Usuari u = llistaUsuaris.getUsuari(i);
+                if(tipus == 0
+                    || (tipus == 1 && u instanceof Estudiant)
+                    || (tipus == 2 && u instanceof Investigador)
+                    || (tipus == 3 && u instanceof Empresa))
+                {
+                    mostrats++;
+                    System.out.println("Usuari " + mostrats + ": ");
+                    System.out.println(u.toString());
+                }
+            }
+            if(mostrats == 0)
+            {
+                System.out.println("No hi ha cap usuari en aquesta llista.");
+            }
+        }
     }
 
     /**
@@ -357,6 +533,48 @@ public class AppConsola {
         }
 
         System.out.println("Temps total estimat per acabar tots els treballs: " + horasAcumuladas + "h");
+    }
+
+    /**
+     * Mostra la informació d'un usuari pel seu àlies, així com els treballs pendents d'aquest usuari.
+     * @param llistaUsuaris     llista d'usuaris on es buscarà l'usuari
+     * @param llistaTreballs    llista de treballs on es buscaran els treballs pendents de l'usuari
+     */
+    public static void opcion7(LlistaUsuaris llistaUsuaris, LlistaTreballs llistaTreballs)
+    {
+        System.out.println("Indica l'àlies de l'usuari:");
+        String alies = teclado.nextLine();
+
+        try
+        {
+            Usuari usuari = llistaUsuaris.cercar(alies);
+            System.out.println("Informació de l'usuari:");
+            System.out.println(usuari);
+
+            System.out.println("Treballs pendents de l'usuari:");
+            LlistaTreballs pendents = llistaTreballs.getPendientesDeUsuario(alies);
+            if (pendents.getNumTrabajos() == 0)
+            {
+                System.out.println("Aquest usuari no té cap treball pendent.");
+            }
+            else
+            {
+                System.out.println("Número de treballs pendents: " + pendents.getNumTrabajos());
+                for (int i = 0; i < pendents.getNumTrabajos(); i++)
+                {
+                    System.out.println("Treball pendent " + (i + 1) + ":");
+                    System.out.println(pendents.getTrabajo(i));
+                }
+            }
+        }
+        catch (LlistaUsuarisElementNoTrobat e)
+        {
+            System.out.println("Error: " + e.getMessage());
+        }
+        catch (ListaTrabajosLlenaException e)
+        {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     /**
@@ -663,10 +881,77 @@ public class AppConsola {
         }
     }
 
+    /**
+     * Mètode que permet a l'usuari calcular quin usuari d'un tipus concret ha fet més hores de treball.
+     * @param llistaUsuaris     llista d'usuaris on es buscarà l'usuari amb més hores de treball
+     * @param llistaTreballs    llista de treballs on es buscaran les hores de treball dels usuaris
+     */
+    public static void opcion16(LlistaUsuaris llistaUsuaris, LlistaTreballs llistaTreballs)
+    {
+        System.out.println("De quin tipus d'usuari vols calcular-ho?");
+        System.out.println("1. Estudiants");
+        System.out.println("2. Investigadors");
+        System.out.println("3. Empreses");
 
+        int opcio = 0;
+        boolean correcte = false;
+        while(!correcte)
+        {
+            try
+            {
+                opcio = Integer.parseInt(teclado.nextLine());
+                if(opcio < 1 || opcio > 3) throw new IllegalArgumentException();
+                correcte = true;
+            }
+            catch (IllegalArgumentException e)
+            {
+                System.out.println("Has indicat una opció invàlida.");
+            }
+        }
 
+        String tipus = "";
+        if(opcio == 1)
+        {
+            tipus = Estudiant.TIPUS;
+        }
+        else if(opcio == 2)
+        {
+            tipus = Investigador.TIPUS;
+        }
+        else
+        {
+            tipus = Empresa.TIPUS;
+        }
 
+        Usuari[] usuaris = llistaUsuaris.getUsuarisPerTipus(tipus);
+        if(usuaris.length == 0)
+        {
+            System.out.println("No hi ha cap usuari d'aquest tipus.");
+        }
+        else
+        {
+            Usuari millor = usuaris[0];
+            double maxHores = llistaTreballs.getHorasUsoUsuario(millor.getAlies());
+            for(int i = 1; i < usuaris.length; i++)
+            {
+                double hores = llistaTreballs.getHorasUsoUsuario(usuaris[i].getAlies());
+                if(hores > maxHores)
+                {
+                    millor = usuaris[i];
+                    maxHores = hores;
+                }
+            }
+            if(maxHores == 0)
+            {
+                System.out.println("Cap usuari d'aquest tipus ha finalitzat encara cap treball.");
+            }
+            else
+            {
+                System.out.println("L'usuari d'aquest tipus que ha fet més hores de treball és:");
+                System.out.println(millor);
+                System.out.println("Hores de treball: " + maxHores);
+            }
+        }
 
-
-
+    }
 }
