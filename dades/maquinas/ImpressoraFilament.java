@@ -29,6 +29,10 @@ public class ImpressoraFilament extends Maquina {
      */
     public ImpressoraFilament(String id, String model, String lab, double amplada, double profunditat, double altura, double diametreFilament) {
         super(id, model, lab, "ImpressoraFilament");
+        // Comprobamos que los datos son correctos
+        if (amplada <= 0 || profunditat <= 0 || altura <= 0 || diametreFilament <= 0) {
+            throw new IllegalArgumentException("L'amplada, profunditat, altura i el diametre del filament han de ser superiors a 0");
+        }
         this.amplada = amplada;
         this.profunditat = profunditat;
         this.altura = altura;
