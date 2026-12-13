@@ -17,7 +17,7 @@ public class AppInterficieGrafica {
     private static final int CAPACITAT_MAQUINES = 100;
     private static final int CAPACITAT_TREBALLS = 1000;
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args) {
 
         LlistaMaquines lm = new LlistaMaquines(CAPACITAT_MAQUINES);
         LlistaTreballs lt = new LlistaTreballs(CAPACITAT_TREBALLS);
