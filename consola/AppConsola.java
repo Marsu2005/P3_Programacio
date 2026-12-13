@@ -900,10 +900,10 @@ public class AppConsola {
                 double importe = trabajo.calcularImporte(maquina, usuario);
                 total += importe;
                 System.out.println(trabajo);
-                System.out.println("\tImporte: "+ String.format(".2%f", importe) +" euros");
+                System.out.println("\tImporte: "+ String.format("%.2f", importe) +" euros");
             }
         }
-        System.out.println("Total: "+ String.format(".2%f", total) +" euros");
+        System.out.println("Total: "+ String.format("%.2f", total) +" euros");
     }
 
     /**

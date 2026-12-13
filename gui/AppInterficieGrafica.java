@@ -25,17 +25,28 @@ public class AppInterficieGrafica {
 
         try {
             lm.carregarFitxer(FITXER_MAQUINES);
-            lt.cargar(FITXER_TREBALLS);
             cargado = true;
         }
         catch (FileNotFoundException e) {
-            mostrarError("No existe el fichero: " + e.getMessage());
+            mostrarError("No existe el fichero de maquinas: " + e.getMessage());
         }
         catch (IOException e) {
-            mostrarError("El fichero de trabajos contiene una clase desconocida: " +e.getMessage());
+            mostrarError("Error abriendo el fichero de maquinas " +e.getMessage());
         }
-        catch (ListaTrabajosLlenaException e) {
-            mostrarError("Hay más trabajos en el fichero de los que caben en la lista: " + e.getMessage());
+
+        try {
+            lt.cargar(FITXER_TREBALLS);
+            cargado = true;
+        } catch (FileNotFoundException e) {
+            mostrarError("No existe el fichero de trabajos: " +e.getMessage());
+        } catch (ClassNotFoundException e) {
+            mostrarError("Hay una clase desconocida en el fichero");
+        } catch (IOException e) {
+            mostrarError("Error abriendo el fichero de trabajos");
+        } catch (ListaTrabajosLlenaException e) {
+            mostrarError(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
         }
 
         System.out.println(lm.getNumMaquines() + " maquinas, " + lt.getNumTrabajos() + " trabajos.");
