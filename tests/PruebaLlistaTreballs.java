@@ -2,6 +2,7 @@ package tests;
 
 import java.time.LocalDateTime;
 
+import excepciones.CodigoRepetidoException;
 import excepciones.EstadoTrabajoIncorrectoException;
 import excepciones.ListaTrabajosLlenaException;
 import excepciones.MaquinaSaturadaException;
@@ -41,7 +42,7 @@ public class PruebaLlistaTreballs {
         try {
             l.afegir(new Treball(1, "A01", "Lucia", Treball.Material.FILAMENTO, LocalDateTime.of(2026, 12, 4, 10, 0), 1, 10));
             System.out.println("MAL: sin exception");
-        } catch (IllegalArgumentException e) {
+        } catch (CodigoRepetidoException e) {
             System.out.println("BIEN: excepcion");
         }
         // lista llena

@@ -2,6 +2,7 @@ package gui;
 
 import javax.swing.*;
 
+import excepciones.CodigoRepetidoException;
 import excepciones.ListaTrabajosLlenaException;
 import excepciones.TrabajoInexistenteException;
 
@@ -160,6 +161,8 @@ public class Ventana extends JFrame{
         try {
             pendientes = lt.getPendientesDeMaquina(id);
         } catch(ListaTrabajosLlenaException e) {
+            System.out.println(e.getMessage());
+        } catch(CodigoRepetidoException e) {
             System.out.println(e.getMessage());
         }
         try {

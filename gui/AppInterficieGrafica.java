@@ -5,6 +5,7 @@ import java.io.IOException;
 
 import javax.swing.JOptionPane;
 
+import excepciones.CodigoRepetidoException;
 import excepciones.ListaTrabajosLlenaException;
 import maquinas.LlistaMaquines;
 import trabajos.LlistaTreballs;
@@ -46,6 +47,8 @@ public class AppInterficieGrafica {
         } catch (ListaTrabajosLlenaException e) {
             mostrarError(e.getMessage());
         } catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+        } catch (CodigoRepetidoException e) {
             mostrarError(e.getMessage());
         }
 
