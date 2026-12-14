@@ -29,6 +29,7 @@ public class ProvesUsuari
     {
         try
         {
+            new Estudiant("prova", "Prova", "prova@estudiants.urv.cat", "GEI", any);
             if (valid)
             {
                 System.out.println("CORRECTE: (any " + any + ")");
