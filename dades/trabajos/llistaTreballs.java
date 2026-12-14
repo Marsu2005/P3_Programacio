@@ -3,6 +3,7 @@ package trabajos;
 import java.time.LocalDateTime;
 import java.io.*;
 
+import excepciones.CodigoRepetidoException;
 import excepciones.EstadoTrabajoIncorrectoException;
 import excepciones.ListaTrabajosLlenaException;
 import excepciones.MaquinaSaturadaException;
@@ -100,7 +101,7 @@ public class LlistaTreballs {
      * @throws ListaTrabajosLlenaException si el taller está lleno de trabajos.
      * @throws IllegalArgumentException si el trabajo es null o si ya hay un trabajo con ese código.
      */
-    public void afegir(Treball t) throws ListaTrabajosLlenaException {
+    public void afegir(Treball t) throws ListaTrabajosLlenaException, IllegalArgumentException, CodigoRepetidoException {
         if(t == null) throw new IllegalArgumentException("trabajo null");
         boolean found = false;
         int i = 0; 
@@ -111,7 +112,7 @@ public class LlistaTreballs {
                 i++;
             }
         }
-        if(found) throw new IllegalArgumentException("ya hay un trabajo con ese codigo");
+        if(found) throw new CodigoRepetidoException("ya hay un trabajo con ese codigo");
         i = 0;
         while(i < numElem && !t.getFechaSolicitud().isBefore(lista[i].getFechaSolicitud())) {
             i++;
