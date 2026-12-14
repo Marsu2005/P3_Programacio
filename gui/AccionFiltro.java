@@ -3,6 +3,11 @@ package gui;
 import java.awt.event.*;
 import javax.swing.*;
 
+/**
+ * Clase AccionFiltro
+ * Es la acción que ocurre al clicar sobre un botón de filtro.
+ * Según el botón de filtro pulsado, cambia el filtro actual a uno nuevo.
+ */
 public class AccionFiltro implements ActionListener{
 
     Ventana ventana;

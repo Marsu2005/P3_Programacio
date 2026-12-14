@@ -9,6 +9,10 @@ import java.awt.*;
 import maquinas.*;
 import trabajos.*;
 
+/**
+ * Clase ventana
+ * Es la ventana de la interfaz gráfica del taller de máquinas.
+ */
 public class Ventana extends JFrame{
 
     private static final long serialVersionUID = 1L;
@@ -26,6 +30,13 @@ public class Ventana extends JFrame{
     private String tipo = "todos";
     private String laboratorio = "";
 
+    /**
+     * Crea la ventana para visualizar el estado de las máquinas del taller, poder filtrarlas
+     * por tipo y por laboratorio, y poder acceder a información detallada de una máquina.
+     * @param titulo es el titulo de la ventana
+     * @param lm es la lista de máquinas
+     * @param lt es la lista de trabajos
+     */
     public Ventana(String titulo, LlistaMaquines lm, LlistaTreballs lt) {
         super(titulo);
         setSize(900, 900);
@@ -67,20 +78,37 @@ public class Ventana extends JFrame{
         setVisible(true);
     }
 
+    /**
+     * Cambia el filtro de tipo al indicado por parámetro y actualiza la cuadrícula de máquinas
+     * @param t es el tipo de máquina que se quiere filtrar
+     */
     public void cambiarFiltroTipo(String t) {
         tipo = t;
         actualizarCuadricula();
     }
 
+    /**
+     * Cambia el filtro de laboratorio al indicado por parámetro y actualiza la cuadrícula de máquinas
+     * @param l es el laboratorio que se quiere filtrar
+     */
     public void cambiarFiltroLab(String l) {
         laboratorio = l;
         actualizarCuadricula();
     }
 
+    /**
+     * Getter del nombre del laboratorio
+     * @return nombre del laboratorio
+     */
     public String getNombreLab() {
         return nombreLab.getText();
     }
 
+    /**
+     * Elimina la cuadrícula de máquinas, y vuelve a crear una nueva según los filtros
+     * de tipo y de laboratorio, además de asignar un color a cada máquina según si tiene
+     * un trabajo en curso o no.
+     */
     public void actualizarCuadricula() {
 
         panelMaquinas.removeAll();                      // vacía todas las maquinas
@@ -118,6 +146,11 @@ public class Ventana extends JFrame{
         panelMaquinas.repaint();
     }
 
+    /**
+     * Muestra la información de la máquina, del trabajo en curso que tiene (si lo tiene) y de 
+     * los trabjos pendientes, en un JTextArea.
+     * @param id
+     */
     public void mostrarDetall(String id) {
 
         String text = "Info de la maquina:\n" +lm.cercarMaquina(id).toString() + "\n";
