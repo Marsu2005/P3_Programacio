@@ -28,28 +28,28 @@ public class AppInterficieGrafica {
             cargado = true;
         }
         catch (FileNotFoundException e) {
-            mostrarError("No existe el fichero de maquinas: " + e.getMessage());
+            mostrarError("No existeix el fitxer de maquines: " + e.getMessage());
         }
         catch (IOException e) {
-            mostrarError("Error abriendo el fichero de maquinas " +e.getMessage());
+            mostrarError("Error obrint el fitxer de maquines " +e.getMessage());
         }
 
         try {
             lt.cargar(FITXER_TREBALLS);
             cargado = true;
         } catch (FileNotFoundException e) {
-            mostrarError("No existe el fichero de trabajos: " +e.getMessage());
+            mostrarError("No existeix el fitxer de treballs: " +e.getMessage());
         } catch (ClassNotFoundException e) {
-            mostrarError("Hay una clase desconocida en el fichero");
+            mostrarError("Hi ha una classe desconeguda al fitxer");
         } catch (IOException e) {
-            mostrarError("Error abriendo el fichero de trabajos");
+            mostrarError("Error obrint el fitxer de treballs");
         } catch (ListaTrabajosLlenaException e) {
             mostrarError(e.getMessage());
         } catch (IllegalArgumentException e) {
             mostrarError(e.getMessage());
         }
 
-        System.out.println(lm.getNumMaquines() + " maquinas, " + lt.getNumTrabajos() + " trabajos.");
+        System.out.println(lm.getNumMaquines() + " maquines, " + lt.getNumTrabajos() + " treballs.");
         if (cargado) {
             new Ventana("Taller", lm, lt);
         }
@@ -60,6 +60,6 @@ public class AppInterficieGrafica {
      * @param msg texto del error a mostrar
      */
     private static void mostrarError(String msg) {
-        JOptionPane.showMessageDialog(null, msg, "Error al cargar los datos", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(null, msg, "Error al carregar les dades", JOptionPane.ERROR_MESSAGE);
     }
 }

@@ -52,9 +52,9 @@ public class Ventana extends JFrame{
         filtroTipo = new JButton[4];                    // hay 4 botones para los filtros por tipo de máquina
         for(int i = 0; i < 4; i++)
             filtroTipo[i] = new JButton();
-        filtroTipo[0].setText("Todos los tipos");
+        filtroTipo[0].setText("Tots els tipus");
         filtroTipo[1].setText("Resina");
-        filtroTipo[2].setText("Filamento");
+        filtroTipo[2].setText("Filament");
         filtroTipo[3].setText("Laser");
         for(int i = 0; i < 4; i++) {
             panelFiltros.add(filtroTipo[i]);            // añade los 4 botones de filtro por tipo al panel
@@ -62,7 +62,7 @@ public class Ventana extends JFrame{
         }
         nombreLab = new JTextField(10);
         panelFiltros.add(nombreLab);                    // añade el campo de texto para indicar el lab que se quiere filtrar
-        filtrarLab = new JButton("Filtrar laboratorio");
+        filtrarLab = new JButton("Filtrar laboratori");
         panelFiltros.add(filtrarLab);
         filtrarLab.addActionListener(accionFiltro);
         add(panelFiltros, BorderLayout.NORTH);
@@ -114,7 +114,7 @@ public class Ventana extends JFrame{
         panelMaquinas.removeAll();                      // vacía todas las maquinas
 
         LlistaMaquines lista = lm;                      // inicialmente, la lista es la misma
-        if(tipo.equals("Filamento")) {                  // si hay algún filtro de tipo de máquina, se aplica
+        if(tipo.equals("Filament")) {                  // si hay algún filtro de tipo de máquina, se aplica
             lista = lista.filtrarFilament();
         } else if(tipo.equals("Resina")) {
             lista = lista.filtrarResina();
@@ -131,7 +131,7 @@ public class Ventana extends JFrame{
             Maquina m = lista.getMaquina(i);
             String id = m.getId();
             int numPendientes = lt.getNumPendientesMaquina(id);
-            JButton boton = new JButton(id+ " - "  +numPendientes+ " pendientes");
+            JButton boton = new JButton(id+ " - "  +numPendientes+ " pendents");
 
             if(lt.getEnCurso(id) != null) {
                 boton.setBackground(Color.GREEN);

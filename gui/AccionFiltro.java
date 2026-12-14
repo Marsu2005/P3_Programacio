@@ -19,15 +19,15 @@ public class AccionFiltro implements ActionListener{
     public void actionPerformed(ActionEvent evt) {
         JButton b = (JButton) evt.getSource();
         String text = b.getText();
-        if(text.equals("Todos los tipos")) {
-            ventana.cambiarFiltroTipo("todos");
-        } else if(text.equals("Filamento")) {
-            ventana.cambiarFiltroTipo("Filamento");
+        if(text.equals("Tots els tipus")) {
+            ventana.cambiarFiltroTipo("tots");
+        } else if(text.equals("Filament")) {
+            ventana.cambiarFiltroTipo("Filament");
         } else if(text.equals("Resina")) {
             ventana.cambiarFiltroTipo("Resina");
         } else if(text.equals("Laser")) {
             ventana.cambiarFiltroTipo("Laser");
-        } else if(text.equals("Filtrar laboratorio")) {
+        } else if(text.equals("Filtrar laboratori")) {
             String nombreLab = ventana.getNombreLab().trim();       // trim() quita todos los espacios que puedan haber al final
             ventana.cambiarFiltroLab(nombreLab);
         }
