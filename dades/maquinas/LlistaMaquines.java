@@ -185,7 +185,8 @@ public class LlistaMaquines {
     }
 
     /**
-     * Carrega la llista de màquines des d'un fitxer de text
+     * Carrega la llista de màquines des d'un fitxer de text. S'utilitza isBlank per evitar que una linia 
+     * en blanc llançi excepció. 
      * @param nomFitxer nom del fitxer a carregar
      * @throws IOException si hi ha un error d'entrada/sortida
      */
@@ -195,7 +196,7 @@ public class LlistaMaquines {
             String linea;
             int numLinia = 0;
             while ((linea = br.readLine()) != null) {
-                if (linea.isBlank()) continue; // evitamos que se lanze una excepción (IOException) cuando hay una línea en blanco
+                if (linea.isBlank()) continue;
                 numLinia++;
                 String[] parts = linea.split(";");
                 if (parts.length < 3) {
