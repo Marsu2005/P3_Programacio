@@ -940,8 +940,8 @@ public class AppConsola {
 
         try {
             if(fin.isBefore(inicio)) throw new IllegalArgumentException("La data final no pot ser abans de la inicial");
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException error) {
+            System.out.println(error.getMessage());
             return;
         }
 
@@ -996,8 +996,8 @@ public class AppConsola {
         }
         System.out.println(String.format("TOTAL: %.2f euros", total));
     }
-
     /**
+     * (Función auxiliar)
      * Solicita los parametros necesarios para obtener una fecha y hace comprobaciones para evitar
      * fechas inválidas
      * @param mensaje información sobre la fecha a solicitar
@@ -1042,8 +1042,8 @@ public class AppConsola {
 
         try {
             if(fin.isBefore(inicio)) throw new IllegalArgumentException("La data final no pot ser abans de la inicial");
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException error) {
+            System.out.println(error.getMessage());
             return;
         }
 
