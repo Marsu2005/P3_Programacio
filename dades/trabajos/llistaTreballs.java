@@ -275,7 +275,7 @@ public class LlistaTreballs {
         double horas = 0;
         int i = 0;
         boolean found = false;
-        while(i < numElem && !found) {
+        while(i < numElem && !found) {      // comprueba que el codigo existe
             if(lista[i].getCodigo() == codigo) {
                 found = true;
             } else {
@@ -284,13 +284,13 @@ public class LlistaTreballs {
         }
         if(!found) throw new TrabajoInexistenteException("No se ha encontrado el trabajo");
         String idMaquina = lista[i].getIdMaquina();
-        for(i = i-1; i >= 0; i--) {
+        for(i = i-1; i >= 0; i--) {     // acumula las duraciones de todos los trabajos en espera de la máquina que van antes del trabajo en cuestión
             if(lista[i].esDeMaquina(idMaquina) && lista[i].estaEnEspera()) {
                 horas += lista[i].getDuracion();
             }
         }
-        Treball enCurso = getEnCurso(idMaquina);
-        if(enCurso != null && enCurso.getCodigo() != codigo) horas += enCurso.getDuracion();
+        Treball enCurso = getEnCurso(idMaquina);        // obtiene el trabajo en curso actual
+        if(enCurso != null && enCurso.getCodigo() != codigo) horas += enCurso.getDuracion();    // si hay un trabajo en curso y no es el trabajo en cuestión, se suma sus horas tamibién
         return horas;
     }
 
