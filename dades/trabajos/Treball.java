@@ -279,6 +279,10 @@ public class Treball implements Serializable{
         return u.calcularImportFinal(calcularCoste(m));
     }
 
+    /**
+     * Hace un String para poder mostrar por pantalla la información del trabajo
+     * @return String con la información del trabajo
+     */
     @Override 
     public String toString() {
         return "Trabajo: " +codigo+ "; Maquina: " +idMaquina+ "; Usuario: " +idUsuario+
@@ -288,12 +292,20 @@ public class Treball implements Serializable{
                "; Fecha de finalizacion: " +(fechaFin == null ? "-" : fechaFin.format(FORMATO));
     }
 
+    /**
+     * Detecta si otro trabajo tiene el mismo código
+     * @return true si tiene el mismo código, false si no
+     */
     @Override 
     public boolean equals(Object o) {
         if(!(o instanceof Treball)) return false;
         return codigo == ((Treball) o).codigo;
     }
 
+    /**
+     * Crea una nueva instancia de Treball idéntica a la actual.
+     * @return nueva instancia de Treball idéntica.
+     */
     public Treball copia() {
         Treball t = new Treball(codigo, idMaquina, idUsuario, material, fechaSolicitud, duracion, cantidadMaterial);
         t.estado = estado;
