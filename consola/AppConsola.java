@@ -963,7 +963,7 @@ public class AppConsola {
             Treball trabajo = acabados.getTrabajo(i);
             Maquina maquina = llistaMaquines.cercarMaquina(trabajo.getIdMaquina());
             if (maquina == null || !llistaUsuaris.existeix(trabajo.getIdUsuario())) {
-                System.out.println("Trabajo " + trabajo.getCodigo() + " no contado: su maquina o su usuario no estan registrados");
+                System.out.println("Traball " + trabajo.getCodigo() + " no contado: maquina o usuari no registrado");
             } else {
                 int tipoMaquina  = -1;
                 try {
