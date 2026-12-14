@@ -99,7 +99,8 @@ public class LlistaTreballs {
      * Añade un nuevo trabajo al taller ordenado según su fecha de solicitud.
      * @param t trabajo
      * @throws ListaTrabajosLlenaException si el taller está lleno de trabajos.
-     * @throws IllegalArgumentException si el trabajo es null o si ya hay un trabajo con ese código.
+     * @throws IllegalArgumentException si el trabajo es null
+     * @throws CodigoRepetidoException si ya hay un trabajo con ese código.
      */
     public void afegir(Treball t) throws ListaTrabajosLlenaException, IllegalArgumentException, CodigoRepetidoException {
         if(t == null) throw new IllegalArgumentException("trabajo null");
