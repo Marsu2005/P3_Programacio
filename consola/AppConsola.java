@@ -20,7 +20,7 @@ public class AppConsola {
         LlistaMaquines llistaMaquines = new LlistaMaquines(100);
         LlistaUsuaris llistaUsuaris = new LlistaUsuaris();
         LlistaTreballs llistaTreballs = new LlistaTreballs(100);
-        LocalDateTime ara = LocalDateTime.now(); // para la opción 1
+        LocalDateTime ara = LocalDateTime.now(); // para la opción 1, 8, 10, 11 y 12
 
         abrirFicheros(llistaMaquines, llistaUsuaris, llistaTreballs);
 
@@ -158,7 +158,7 @@ public class AppConsola {
         System.out.println("\t14. Mostrar la recaptacio del taller entre dues dates");
         System.out.println("\t15. Mostrar, per a cada maquina, les hores d'us entre dues dates");
         System.out.println("\t16. Calcular l'usuari amb més hores de treball d'un tipus concret");
-        System.out.println("\t17. Sortir."); // Se podría añadir una opción para guardar los datos antes de salir
+        System.out.println("\t17. Sortir.");
         System.out.print("\n\t\t\tIndica una opcio vàlida:\n");
     }
 
