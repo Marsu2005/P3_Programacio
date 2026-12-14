@@ -559,17 +559,13 @@ public class AppConsola {
         // primero, pide el alias del usuario
         System.out.println("Indicar alies del usuari:");
         String alias = teclado.nextLine();
-        int i = 0;
-        boolean found = false;
-        while(i < llistaUsuaris.getNumUsuaris() && !found) {
-            if(llistaUsuaris.getUsuari(i).getAlies().equals(alias)) {
-                found = true;
-                usuario = llistaUsuaris.getUsuari(i).copia();
-            } else {
-                i++;
-            }
+        boolean found = true;
+        try {
+            usuario = llistaUsuaris.cercar(alias);
+        } catch(LlistaUsuarisElementNoTrobat e) {
+            found = false;
         }
-        if(!found) {        // si el usuario no esá registrado, pide todos los datos
+        if(!found) {        // si el usuario no está registrado, pide todos los datos
             try {
             System.out.println("Indica el nombre:");       // primero pide datos generales
             String nombre = teclado.nextLine();
