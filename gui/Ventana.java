@@ -149,7 +149,7 @@ public class Ventana extends JFrame{
     /**
      * Muestra la información de la máquina, del trabajo en curso que tiene (si lo tiene) y de 
      * los trabjos pendientes, en un JTextArea.
-     * @param id
+     * @param id es el identificador de la máquina de la que se quiere mostrar la información.
      */
     public void mostrarDetall(String id) {
 
