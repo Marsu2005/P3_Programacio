@@ -238,7 +238,7 @@ public class LlistaTreballs {
      * @throws ListaTrabajosLlenaException si la lista de trabajos pendientes se llena
      * @throws IllegalArgumentException si el identificador de la maquina es null
      */
-    public LlistaTreballs getPendientesDeMaquina(String id) throws ListaTrabajosLlenaException{
+    public LlistaTreballs getPendientesDeMaquina(String id) throws ListaTrabajosLlenaException, CodigoRepetidoException{
         if(id == null) throw new IllegalArgumentException("id de maquina null");
         LlistaTreballs sublista = new LlistaTreballs(lista.length);
         for(int i = 0; i < numElem; i++) {
@@ -338,7 +338,7 @@ public class LlistaTreballs {
      * @throws ListaTrabajosLlenaException si la lista de trabajos pendientes se llena
      * @throws IllegalArgumentException si el alias es null
      */
-    public LlistaTreballs getPendientesDeUsuario(String alias) throws ListaTrabajosLlenaException {
+    public LlistaTreballs getPendientesDeUsuario(String alias) throws ListaTrabajosLlenaException, CodigoRepetidoException {
         if(alias == null) throw new IllegalArgumentException("alias null");
         LlistaTreballs sublista = new LlistaTreballs(lista.length);
         for(int i = 0; i < numElem; i++) {
@@ -358,7 +358,7 @@ public class LlistaTreballs {
      * @throws ListaTrabajosLlenaException si la lista de trabajos acabados se llena
      * @throws IllegalArgumentException si el alias es null, o si el mes o el año son incorrectos
      */
-    public LlistaTreballs getAcabadosUsuarioMes(String alias, int mes, int ano) throws ListaTrabajosLlenaException{
+    public LlistaTreballs getAcabadosUsuarioMes(String alias, int mes, int ano) throws ListaTrabajosLlenaException, CodigoRepetidoException {
         if(alias == null) throw new IllegalArgumentException("alias null");
         LlistaTreballs sublista = new LlistaTreballs(lista.length);
         for(int i = 0; i < numElem; i++) {
@@ -374,7 +374,7 @@ public class LlistaTreballs {
      * @return lista de trabajos pendientes
      * @throws ListaTrabajosLlenaException si la lista de trabajos pendientes se llena
      */
-    public LlistaTreballs getPendientes() throws ListaTrabajosLlenaException{
+    public LlistaTreballs getPendientes() throws ListaTrabajosLlenaException, CodigoRepetidoException {
         LlistaTreballs sublista = new LlistaTreballs(lista.length);
         for(int i = 0; i < numElem; i++) {
             if(lista[i].estaPendiente()) {
@@ -389,7 +389,7 @@ public class LlistaTreballs {
      * @return lista de trabajos en espera
      * @throws ListaTrabajosLlenaException si la lista de trabajos pendientes se llena
      */
-    public LlistaTreballs getEnEspera() throws ListaTrabajosLlenaException {
+    public LlistaTreballs getEnEspera() throws ListaTrabajosLlenaException, CodigoRepetidoException {
         LlistaTreballs sublista = new LlistaTreballs(lista.length);
         for(int i = 0; i < numElem; i++) {
             if(lista[i].estaEnEspera()) {
@@ -407,7 +407,7 @@ public class LlistaTreballs {
      * @throws ListaTrabajosLlenaException si la lista de trabajos acabados se llena
      * @throws IllegalArgumentException si alguna de las fechas y horas es null
      */
-    public LlistaTreballs getAcabadosEntre(LocalDateTime ini, LocalDateTime fin) throws ListaTrabajosLlenaException{
+    public LlistaTreballs getAcabadosEntre(LocalDateTime ini, LocalDateTime fin) throws ListaTrabajosLlenaException, CodigoRepetidoException {
         if(ini == null || fin == null) throw new IllegalArgumentException("fecha null");
         LlistaTreballs sublista = new LlistaTreballs(lista.length);
         for(int i = 0; i < numElem; i++) {
@@ -460,7 +460,7 @@ public class LlistaTreballs {
      * @throws FileNotFoundException si no existe el fichero
      * @throws IllegalArgumentException si el nombre del fichero es null
      */
-    public void cargar(String nomFitxer) throws IOException, FileNotFoundException, ClassNotFoundException, ListaTrabajosLlenaException{
+    public void cargar(String nomFitxer) throws IOException, FileNotFoundException, ClassNotFoundException, ListaTrabajosLlenaException, CodigoRepetidoException {
         if(nomFitxer == null) throw new IllegalArgumentException("nombre del fichero null");
         FileInputStream fis = new FileInputStream(nomFitxer);
         ObjectInputStream fitxer = new ObjectInputStream(fis);

@@ -170,6 +170,9 @@ public class GeneradorFitxers {
         catch (IllegalArgumentException e) { 
             System.out.println("Datos incorrectos: " + e.getMessage()); 
         }
+        catch (CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
+        }
 
         try {
             // ============ USUARIOS ============

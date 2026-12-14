@@ -117,6 +117,8 @@ public class AppConsola {
             System.out.println(e.getMessage());
         } catch(ClassNotFoundException e) {
             System.out.println(e.getMessage());
+        } catch(CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -493,6 +495,8 @@ public class AppConsola {
             }
         } catch (ListaTrabajosLlenaException e) {
             System.out.println("Error: " + e.getMessage());
+        } catch (CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
         }
 
         System.out.println("Temps total estimat per acabar tots els treballs: " + horasAcumuladas + "h");
@@ -537,6 +541,10 @@ public class AppConsola {
         catch (ListaTrabajosLlenaException e)
         {
             System.out.println("Error: " + e.getMessage());
+        }
+        catch (CodigoRepetidoException e)
+        {
+            System.out.println(e.getMessage());
         }
     }
 
@@ -695,8 +703,10 @@ public class AppConsola {
         } catch (ListaTrabajosLlenaException e) {
             System.out.println("Llista de treballs plena");
             return;
-        }       // si el usuario es nuevo, lo añade a la lista de usuarios
-        if(!found) {
+        } catch (CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
+        }
+        if(!found) {    // si el usuario es nuevo, lo añade a la lista de usuarios
             try {
                 llistaUsuaris.afegir(usuario);
             } catch (LlistaUsuarisElementDuplicat e) {
@@ -724,6 +734,8 @@ public class AppConsola {
             listaPendientes = llistaTreballs.getEnEspera();
             System.out.println(listaPendientes);
         } catch (ListaTrabajosLlenaException e) {
+            System.out.println(e.getMessage());
+        } catch (CodigoRepetidoException e) {
             System.out.println(e.getMessage());
         }
         System.out.println("Introdueix el codi del treball a cancelar:");
@@ -813,13 +825,15 @@ public class AppConsola {
      * @param ara fecha y hora actual
      */
     private static void opcion12(LlistaTreballs llistaTreballs, LlistaMaquines llistaMaquines, LocalDateTime ara) {
-        LlistaTreballs enEspera;
+        LlistaTreballs enEspera = null;
 
         try {
             enEspera = llistaTreballs.getPendientes();
         } catch (ListaTrabajosLlenaException error) {
             System.out.println(error.getMessage());
             return;
+        } catch(CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
         }
 
         for (int tipo = 0; tipo < 3; tipo++) {
@@ -828,7 +842,7 @@ public class AppConsola {
             if(tipo == 2) System.out.println("\nTalladoras Làser:");
             boolean hayTrabajos = false;
 
-            for (int i = 0; i <enEspera.getNumTrabajos(); i++) {
+            for (int i = 0; i < enEspera.getNumTrabajos(); i++) {
                 Treball trabajo = enEspera.getTrabajo(i);
                 Maquina maquina = llistaMaquines.cercarMaquina(trabajo.getIdMaquina());
                 if (maquina == null) continue;
@@ -874,12 +888,14 @@ public class AppConsola {
         int mes = leerEntero("Indica el mes (1-12):", 1, 12);
         int ano = leerEntero("Indica el año (1991-2030):", 1991, 2030);
 
-        LlistaTreballs acabados;
+        LlistaTreballs acabados = null;
         try {
             acabados = llistaTreballs.getAcabadosUsuarioMes(alias, mes, ano);
         } catch (ListaTrabajosLlenaException error) {
             System.out.println(error.getMessage());
             return;
+        } catch (CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
         }
 
         System.out.println("\nFactura de "+ usuario + " - " + mes + "/" + ano);
@@ -941,12 +957,14 @@ public class AppConsola {
             return;
         }
 
-        LlistaTreballs acabados;
+        LlistaTreballs acabados = null;
         try {
             acabados = llistaTreballs.getAcabadosEntre(inicio, fin);
         } catch (ListaTrabajosLlenaException error) {
             System.out.println(error.getMessage());
             return;
+        } catch (CodigoRepetidoException e) {
+            System.out.println(e.getMessage());
         }
 
         String[] tiposMaquina = {"Impresoras de filamento", "Impresoras de resina", "Cortadoras láser"};
