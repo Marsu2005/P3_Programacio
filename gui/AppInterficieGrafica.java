@@ -22,11 +22,12 @@ public class AppInterficieGrafica {
 
         LlistaMaquines lm = new LlistaMaquines(CAPACITAT_MAQUINES);
         LlistaTreballs lt = new LlistaTreballs(CAPACITAT_TREBALLS);
-        boolean cargado = false;
+        boolean maquinaCargada = false;
+        boolean treballCargado = false;
 
         try {
             lm.carregarFitxer(FITXER_MAQUINES);
-            cargado = true;
+            maquinaCargada = true;
         }
         catch (FileNotFoundException e) {
             mostrarError("No existeix el fitxer de maquines: " + e.getMessage());
@@ -37,7 +38,7 @@ public class AppInterficieGrafica {
 
         try {
             lt.cargar(FITXER_TREBALLS);
-            cargado = true;
+            treballCargado = true;
         } catch (FileNotFoundException e) {
             mostrarError("No existeix el fitxer de treballs: " +e.getMessage());
         } catch (ClassNotFoundException e) {
@@ -53,7 +54,7 @@ public class AppInterficieGrafica {
         }
 
         System.out.println(lm.getNumMaquines() + " maquines, " + lt.getNumTrabajos() + " treballs.");
-        if (cargado) {
+        if (maquinaCargada && treballCargado) {
             new Ventana("Taller", lm, lt);
         }
     } 

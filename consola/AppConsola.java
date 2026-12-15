@@ -1028,7 +1028,7 @@ public class AppConsola {
 
         int diaMax;
         if(mes == 1 || mes == 3 || mes == 5 || mes == 7 || mes == 8 || mes == 10 || mes == 12) diaMax = 31;
-        else if (mes == 2 & anoBisiesto) diaMax = 29;
+        else if (mes == 2 && anoBisiesto) diaMax = 29;
         else if (mes == 2) diaMax = 28;
         else diaMax = 30;
         int dia = leerEntero("Introdueix el dia", 1, diaMax);
